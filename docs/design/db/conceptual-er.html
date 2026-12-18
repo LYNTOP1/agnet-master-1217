@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>辰光 Agent 平台 · 概念数据模型（ER 概念图）</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --color-paper:   #f5f5f5;
+    --color-ink:     #2d3142;
+    --color-muted:   #4f5d75;
+    --color-soft:    #5a6580;
+    --color-accent:  #bf4520;
+    --font-sans:     'Geist', system-ui, sans-serif;
+    --font-serif:    'Instrument Serif', 'Noto Serif', serif;
+    --font-mono:     'Geist Mono', ui-monospace, monospace;
+  }
+  html, body { background: var(--color-paper); }
+  body {
+    font-family: var(--font-sans);
+    color: var(--color-ink);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem 1.5rem;
+  }
+  .frame { width: 100%; max-width: 1960px; display: flex; flex-direction: column; align-items: center; }
+  .eyebrow {
+    font-family: var(--font-mono);
+    font-size: 0.66rem;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--color-muted);
+    margin-bottom: 0.45rem;
+    text-align: center;
+  }
+  h1 {
+    font-family: var(--font-serif);
+    font-size: clamp(1.6rem, 2vw + 0.8rem, 2.2rem);
+    font-weight: 400;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+    color: var(--color-ink);
+    text-align: center;
+    margin-bottom: 0.4rem;
+  }
+  .sub {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.06em;
+    color: var(--color-soft);
+    text-align: center;
+    margin-bottom: 1.2rem;
+  }
+  .diagram-container { width: 100%; overflow-x: auto; display: flex; justify-content: center; }
+  svg { width: 100%; max-width: 1920px; min-width: 1920px; height: auto; display: block; margin: 0 auto; }
+  @media print { .diagram-container { overflow: visible; } svg { min-width: 0; } }
+</style>
+</head>
+<body>
+<div class="frame">
+  <p class="eyebrow">Conceptual Data Model · ER · Chenguang Agent Platform</p>
+  <h1>辰光 Agent 平台 · 概念数据模型</h1>
+  <p class="sub">6 个业务域 · 13 个实体 · 11 条实体关系 · 字段明细见物理模型</p>
+
+  <div class="diagram-container">
+  <svg viewBox="0 0 1920 1320" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="conceptual-er-title conceptual-er-desc">
+    <title id="conceptual-er-title">辰光 Agent 平台概念数据模型</title>
+    <desc id="conceptual-er-desc">概念实体关系图：认证授权、模型、Prompt、知识库、工具、Agent 六个领域共 13 个实体及其基数关系。</desc>
+
+    <defs>
+      <marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+        <polygon points="0 0, 8 3, 0 6" fill="#4f5d75"/>
+      </marker>
+    </defs>
+
+    <rect width="100%" height="100%" fill="#f5f5f5"/>
+
+    <!-- ===== Domain zones ===== -->
+    <rect x="24" y="24" width="700" height="516" rx="8" fill="rgba(45,49,66,0.02)" stroke="rgba(45,49,66,0.20)" stroke-width="1" stroke-dasharray="4,4"/>
+    <text x="44" y="48" fill="#5a6580" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="1.8">01 · 认证授权域 · IDENTITY &amp; ACCESS</text>
+
+    <rect x="760" y="24" width="580" height="336" rx="8" fill="rgba(45,49,66,0.02)" stroke="rgba(45,49,66,0.20)" stroke-width="1" stroke-dasharray="4,4"/>
+    <text x="780" y="48" fill="#5a6580" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="1.8">02 · 模型域 · MODEL</text>
+
+    <rect x="1376" y="24" width="520" height="336" rx="8" fill="rgba(45,49,66,0.02)" stroke="rgba(45,49,66,0.20)" stroke-width="1" stroke-dasharray="4,4"/>
+    <text x="1396" y="48" fill="#5a6580" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="1.8">03 · PROMPT 域 · PROMPT</text>
+
+    <rect x="24" y="600" width="700" height="500" rx="8" fill="rgba(45,49,66,0.02)" stroke="rgba(45,49,66,0.20)" stroke-width="1" stroke-dasharray="4,4"/>
+    <text x="44" y="624" fill="#5a6580" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="1.8">04 · 知识库域 · KNOWLEDGE</text>
+
+    <rect x="760" y="400" width="580" height="300" rx="8" fill="rgba(45,49,66,0.02)" stroke="rgba(45,49,66,0.20)" stroke-width="1" stroke-dasharray="4,4"/>
+    <text x="780" y="424" fill="#5a6580" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="1.8">05 · 工具域 · TOOL</text>
+
+    <rect x="1376" y="400" width="520" height="560" rx="8" fill="rgba(45,49,66,0.02)" stroke="rgba(45,49,66,0.20)" stroke-width="1" stroke-dasharray="4,4"/>
+    <text x="1396" y="424" fill="#5a6580" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="1.8">06 · AGENT 域 · AGENT</text>
+
+    <!-- ===== Relationship lines (before boxes) ===== -->
+
+    <!-- R1 User -> UserRole -->
+    <line x1="290" y1="182" x2="420" y2="182" stroke="#4f5d75" stroke-width="1"/>
+    <!-- R2 Role -> UserRole (elbow: up, right, up) -->
+    <path d="M 230,300 V 250 Q 230,242 238,242 H 512 Q 520,242 520,234 V 186" fill="none" stroke="#4f5d75" stroke-width="1"/>
+    <!-- R3 Role -> RolePermission -->
+    <line x1="290" y1="340" x2="420" y2="340" stroke="#4f5d75" stroke-width="1"/>
+    <!-- R4 Permission -> RolePermission -->
+    <line x1="520" y1="430" x2="520" y2="376" stroke="#4f5d75" stroke-width="1"/>
+
+    <!-- R5 ModelProvider -> LLMModel -->
+    <line x1="900" y1="190" x2="980" y2="190" stroke="#4f5d75" stroke-width="1"/>
+    <!-- R6 LLMModel -> Agent (right, down, right) -->
+    <path d="M 1220,200 H 1350 Q 1358,200 1358,208 V 552 Q 1358,560 1366,560 H 1420" fill="none" stroke="#4f5d75" stroke-width="1"/>
+
+    <!-- R7 Prompt -> PromptVersion -->
+    <line x1="1610" y1="194" x2="1610" y2="240" stroke="#4f5d75" stroke-width="1"/>
+
+    <!-- R8 KnowledgeBase -> Document -->
+    <line x1="360" y1="760" x2="360" y2="800" stroke="#4f5d75" stroke-width="1"/>
+    <!-- R9 Document -> Segment -->
+    <line x1="360" y1="900" x2="360" y2="940" stroke="#4f5d75" stroke-width="1"/>
+    <!-- R10 KnowledgeBase -> Segment (right route) -->
+    <path d="M 660,670 H 700 V 980 H 660" fill="none" stroke="#4f5d75" stroke-width="1"/>
+
+    <!-- R11 Agent -> AgentVersion -->
+    <line x1="1630" y1="660" x2="1630" y2="740" stroke="#4f5d75" stroke-width="1"/>
+
+    <!-- ===== Cardinality labels ===== -->
+    <!-- R1 y=182 -->
+    <rect x="302" y="168" width="18" height="14" rx="2" fill="#f5f5f5"/>
+    <text x="311" y="178" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" font-weight="600">1</text>
+    <rect x="386" y="168" width="18" height="14" rx="2" fill="#f5f5f5"/>
+    <text x="395" y="178" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" font-weight="600">N</text>
+
+    <!-- R2: labels on vertical x=520 right side -->
+    <rect x="534" y="198" width="18" height="14" rx="2" fill="#f5f5f5"/>
+    <text x="543" y="208" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" font-weight="600">1</text>
+    <rect x="534" y="272" width="18" height="14" rx="2" fill="#f5f5f5"/>
+    <text x="543" y="282" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" font-weight="600">N</text>
+
+    <!-- R3 y=340 -->
+    <rect x="304" y="326" width="18" height="14" rx="2" fill="#f5f5f5"/>
+    <text x="313" y="336" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" font-weight="600">1</text>
+    <rect x="384" y="326" width="18" height="14" rx="2" fill="#f5f5f5"/>
+    <text x="393" y="336" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" font-weight="600">N</text>
+
+    <!-- R4 vertical x=520, labels left -->
+    <rect x="490" y="380" width="18" height="14" rx="2" fill="#f5f5f5"/>
+    <text x="499" y="390" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" font-weight="600">1</text>
+    <rect x="490" y="408" width="18" height="14" rx="2" fill="#f5f5f5"/>
+    <text x="499" y="418" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" font-weight="600">N</text>
+
+    <!-- R5 y=190 -->
+    <rect x="914" y="168" width="18" height="14" rx="2" fill="#f5f5f5"/>
+    <text x="923" y="178" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" font-weight="600">1</text>
+    <rect x="950" y="168" width="18" height="14" rx="2" fill="#f5f5f5"/>
+    <text x="959" y="178" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" font-weight="600">N</text>
+
+    <!-- R6 y=200 segment -->
+    <rect x="1236" y="178" width="18" height="14" rx="2" fill="#f5f5f5"/>
+    <text x="1245" y="188" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" font-weight="600">1</text>
+    <rect x="1306" y="178" width="18" height="14" rx="2" fill="#f5f5f5"/>
+    <text x="1315" y="188" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" font-weight="600">N</text>
+
+    <!-- R7 vertical x=1610, labels right -->
+    <rect x="1624" y="198" width="18" height="14" rx="2" fill="#f5f5f5"/>
+    <text x="1633" y="208" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" font-weight="600">1</text>
+    <rect x="1624" y="218" width="18" height="14" rx="2" fill="#f5f5f5"/>
+    <text x="1633" y="228" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" font-weight="600">N</text>
+
+    <!-- R8 vertical x=360, labels right -->
+    <rect x="372" y="764" width="18" height="14" rx="2" fill="#f5f5f5"/>
+    <text x="381" y="774" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" font-weight="600">1</text>
+    <rect x="372" y="782" width="18" height="14" rx="2" fill="#f5f5f5"/>
+    <text x="381" y="792" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" font-weight="600">N</text>
+
+    <!-- R9 vertical x=360, labels right -->
+    <rect x="372" y="904" width="18" height="14" rx="2" fill="#f5f5f5"/>
+    <text x="381" y="914" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" font-weight="600">1</text>
+    <rect x="372" y="922" width="18" height="14" rx="2" fill="#f5f5f5"/>
+    <text x="381" y="932" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" font-weight="600">N</text>
+
+    <!-- R10 top/bottom horizontal segments y=670 and y=980 -->
+    <rect x="672" y="648" width="18" height="14" rx="2" fill="#f5f5f5"/>
+    <text x="681" y="658" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" font-weight="600">1</text>
+    <rect x="672" y="962" width="18" height="14" rx="2" fill="#f5f5f5"/>
+    <text x="681" y="972" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" font-weight="600">N</text>
+
+    <!-- R11 vertical x=1630, labels right -->
+    <rect x="1644" y="666" width="18" height="14" rx="2" fill="#f5f5f5"/>
+    <text x="1653" y="676" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" font-weight="600">1</text>
+    <rect x="1644" y="696" width="18" height="14" rx="2" fill="#f5f5f5"/>
+    <text x="1653" y="706" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" font-weight="600">N</text>
+
+    <!-- ===== Entity boxes ===== -->
+
+    <!-- User -->
+    <rect x="60" y="110" width="230" height="124" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+    <rect x="60" y="110" width="230" height="44" rx="6" fill="rgba(45,49,66,0.04)"/>
+    <rect x="60" y="146" width="230" height="8" fill="rgba(45,49,66,0.04)"/>
+    <line x1="60" y1="154" x2="290" y2="154" stroke="rgba(45,49,66,0.22)" stroke-width="1"/>
+    <text x="76" y="127" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="1.1">ENTITY</text>
+    <text x="76" y="144" fill="#2d3142" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif">用户 User</text>
+    <text x="76" y="172" fill="#2d3142" font-size="10" font-family="'Geist Mono', ui-monospace, monospace">id · username · email</text>
+    <text x="76" y="192" fill="#4f5d75" font-size="10" font-family="'Geist Mono', ui-monospace, monospace">is_active · is_superuser</text>
+    <text x="76" y="212" fill="#4f5d75" font-size="10" font-family="'Geist Mono', ui-monospace, monospace">last_login</text>
+
+    <!-- UserRole -->
+    <rect x="420" y="110" width="200" height="76" rx="6" fill="rgba(45,49,66,0.04)" stroke="#4f5d75" stroke-width="1" stroke-dasharray="4,3"/>
+    <rect x="420" y="110" width="200" height="44" rx="6" fill="rgba(45,49,66,0.06)"/>
+    <rect x="420" y="146" width="200" height="8" fill="rgba(45,49,66,0.06)"/>
+    <line x1="420" y1="154" x2="620" y2="154" stroke="rgba(45,49,66,0.22)" stroke-width="1"/>
+    <text x="436" y="127" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="1.1">JOIN</text>
+    <text x="436" y="144" fill="#2d3142" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif">用户角色 UserRole</text>
+
+    <!-- Role -->
+    <rect x="60" y="300" width="230" height="80" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+    <rect x="60" y="300" width="230" height="44" rx="6" fill="rgba(45,49,66,0.04)"/>
+    <rect x="60" y="336" width="230" height="8" fill="rgba(45,49,66,0.04)"/>
+    <line x1="60" y1="344" x2="290" y2="344" stroke="rgba(45,49,66,0.22)" stroke-width="1"/>
+    <text x="76" y="317" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="1.1">ENTITY</text>
+    <text x="76" y="334" fill="#2d3142" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif">角色 Role</text>
+    <text x="76" y="362" fill="#4f5d75" font-size="10" font-family="'Geist Mono', ui-monospace, monospace">code · name · description</text>
+
+    <!-- RolePermission -->
+    <rect x="420" y="300" width="200" height="76" rx="6" fill="rgba(45,49,66,0.04)" stroke="#4f5d75" stroke-width="1" stroke-dasharray="4,3"/>
+    <rect x="420" y="300" width="200" height="44" rx="6" fill="rgba(45,49,66,0.06)"/>
+    <rect x="420" y="336" width="200" height="8" fill="rgba(45,49,66,0.06)"/>
+    <line x1="420" y1="344" x2="620" y2="344" stroke="rgba(45,49,66,0.22)" stroke-width="1"/>
+    <text x="436" y="317" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="1.1">JOIN</text>
+    <text x="436" y="334" fill="#2d3142" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif">角色权限 RolePermission</text>
+
+    <!-- Permission -->
+    <rect x="420" y="430" width="200" height="80" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+    <rect x="420" y="430" width="200" height="44" rx="6" fill="rgba(45,49,66,0.04)"/>
+    <rect x="420" y="466" width="200" height="8" fill="rgba(45,49,66,0.04)"/>
+    <line x1="420" y1="474" x2="620" y2="474" stroke="rgba(45,49,66,0.22)" stroke-width="1"/>
+    <text x="436" y="447" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="1.1">ENTITY</text>
+    <text x="436" y="464" fill="#2d3142" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif">权限 Permission</text>
+    <text x="436" y="492" fill="#4f5d75" font-size="10" font-family="'Geist Mono', ui-monospace, monospace">code（模块:动作）</text>
+
+    <!-- ModelProvider -->
+    <rect x="800" y="110" width="100" height="130" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+    <rect x="800" y="110" width="100" height="44" rx="6" fill="rgba(45,49,66,0.04)"/>
+    <rect x="800" y="146" width="100" height="8" fill="rgba(45,49,66,0.04)"/>
+    <line x1="800" y1="154" x2="900" y2="154" stroke="rgba(45,49,66,0.22)" stroke-width="1"/>
+    <text x="812" y="127" fill="#4f5d75" font-size="7.5" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="1">ENTITY</text>
+    <text x="812" y="144" fill="#2d3142" font-size="11" font-weight="600" font-family="'Geist', system-ui, sans-serif">模型供应商</text>
+    <text x="812" y="176" fill="#4f5d75" font-size="8.5" font-family="'Geist Mono', ui-monospace, monospace">type</text>
+    <text x="812" y="196" fill="#4f5d75" font-size="8.5" font-family="'Geist Mono', ui-monospace, monospace">status</text>
+    <text x="812" y="216" fill="#4f5d75" font-size="8.5" font-family="'Geist Mono', ui-monospace, monospace">endpoint</text>
+
+    <!-- LLMModel -->
+    <rect x="980" y="110" width="240" height="170" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+    <rect x="980" y="110" width="240" height="44" rx="6" fill="rgba(45,49,66,0.04)"/>
+    <rect x="980" y="146" width="240" height="8" fill="rgba(45,49,66,0.04)"/>
+    <line x1="980" y1="154" x2="1220" y2="154" stroke="rgba(45,49,66,0.22)" stroke-width="1"/>
+    <text x="996" y="127" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="1.1">ENTITY</text>
+    <text x="996" y="144" fill="#2d3142" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif">大语言模型 LLMModel</text>
+    <text x="996" y="172" fill="#2d3142" font-size="10" font-family="'Geist Mono', ui-monospace, monospace">model_id · capabilities</text>
+    <text x="996" y="192" fill="#4f5d75" font-size="10" font-family="'Geist Mono', ui-monospace, monospace">context_length</text>
+    <text x="996" y="212" fill="#4f5d75" font-size="10" font-family="'Geist Mono', ui-monospace, monospace">input_price / output_price</text>
+    <text x="996" y="232" fill="#4f5d75" font-size="10" font-family="'Geist Mono', ui-monospace, monospace">currency · is_default</text>
+    <text x="996" y="252" fill="#4f5d75" font-size="10" font-family="'Geist Mono', ui-monospace, monospace">status · description</text>
+
+    <!-- Prompt -->
+    <rect x="1420" y="110" width="380" height="84" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+    <rect x="1420" y="110" width="380" height="44" rx="6" fill="rgba(45,49,66,0.04)"/>
+    <rect x="1420" y="146" width="380" height="8" fill="rgba(45,49,66,0.04)"/>
+    <line x1="1420" y1="154" x2="1800" y2="154" stroke="rgba(45,49,66,0.22)" stroke-width="1"/>
+    <text x="1436" y="127" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="1.1">ENTITY</text>
+    <text x="1436" y="144" fill="#2d3142" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif">Prompt 模板</text>
+    <text x="1436" y="172" fill="#4f5d75" font-size="10" font-family="'Geist Mono', ui-monospace, monospace">category · tags · content · variables</text>
+
+    <!-- PromptVersion -->
+    <rect x="1420" y="240" width="380" height="100" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+    <rect x="1420" y="240" width="380" height="44" rx="6" fill="rgba(45,49,66,0.04)"/>
+    <rect x="1420" y="276" width="380" height="8" fill="rgba(45,49,66,0.04)"/>
+    <line x1="1420" y1="284" x2="1800" y2="284" stroke="rgba(45,49,66,0.22)" stroke-width="1"/>
+    <text x="1436" y="257" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="1.1">ENTITY · VERSION</text>
+    <text x="1436" y="274" fill="#2d3142" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif">Prompt 版本 PromptVersion</text>
+    <text x="1436" y="302" fill="#4f5d75" font-size="10" font-family="'Geist Mono', ui-monospace, monospace">version · content · changelog</text>
+    <text x="1436" y="322" fill="#4f5d75" font-size="10" font-family="'Geist Mono', ui-monospace, monospace">is_current · published_by · published_at</text>
+
+    <!-- KnowledgeBase -->
+    <rect x="60" y="640" width="600" height="120" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+    <rect x="60" y="640" width="600" height="44" rx="6" fill="rgba(45,49,66,0.04)"/>
+    <rect x="60" y="676" width="600" height="8" fill="rgba(45,49,66,0.04)"/>
+    <line x1="60" y1="684" x2="660" y2="684" stroke="rgba(45,49,66,0.22)" stroke-width="1"/>
+    <text x="76" y="657" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="1.1">ENTITY</text>
+    <text x="76" y="674" fill="#2d3142" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif">知识库 KnowledgeBase</text>
+    <text x="76" y="702" fill="#4f5d75" font-size="10" font-family="'Geist Mono', ui-monospace, monospace">embedding_model · chunk_method · chunk_size · chunk_overlap</text>
+    <text x="76" y="722" fill="#4f5d75" font-size="10" font-family="'Geist Mono', ui-monospace, monospace">retrieval_strategy · top_k · similarity_threshold</text>
+    <text x="76" y="742" fill="#4f5d75" font-size="10" font-family="'Geist Mono', ui-monospace, monospace">document_count / segment_count · 冗余计数，服务层维护</text>
+
+    <!-- Document -->
+    <rect x="60" y="800" width="600" height="100" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+    <rect x="60" y="800" width="600" height="44" rx="6" fill="rgba(45,49,66,0.04)"/>
+    <rect x="60" y="836" width="600" height="8" fill="rgba(45,49,66,0.04)"/>
+    <line x1="60" y1="844" x2="660" y2="844" stroke="rgba(45,49,66,0.22)" stroke-width="1"/>
+    <text x="76" y="817" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="1.1">ENTITY</text>
+    <text x="76" y="834" fill="#2d3142" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif">文档 Document</text>
+    <text x="76" y="862" fill="#4f5d75" font-size="10" font-family="'Geist Mono', ui-monospace, monospace">file_name · file_type · file_size · minio_path · status · uploaded_by</text>
+    <text x="76" y="882" fill="#4f5d75" font-size="10" font-family="'Geist Mono', ui-monospace, monospace">segment_count · word_count · error_message · processed_at</text>
+
+    <!-- Segment -->
+    <rect x="60" y="940" width="600" height="80" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+    <rect x="60" y="940" width="600" height="44" rx="6" fill="rgba(45,49,66,0.04)"/>
+    <rect x="60" y="976" width="600" height="8" fill="rgba(45,49,66,0.04)"/>
+    <line x1="60" y1="984" x2="660" y2="984" stroke="rgba(45,49,66,0.22)" stroke-width="1"/>
+    <text x="76" y="957" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="1.1">ENTITY</text>
+    <text x="76" y="974" fill="#2d3142" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif">分段 Segment</text>
+    <text x="76" y="1002" fill="#4f5d75" font-size="10" font-family="'Geist Mono', ui-monospace, monospace">position · content · word_count · token_count · hit_count</text>
+
+    <!-- Tool -->
+    <rect x="800" y="460" width="500" height="170" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+    <rect x="800" y="460" width="500" height="44" rx="6" fill="rgba(45,49,66,0.04)"/>
+    <rect x="800" y="496" width="500" height="8" fill="rgba(45,49,66,0.04)"/>
+    <line x1="800" y1="504" x2="1300" y2="504" stroke="rgba(45,49,66,0.22)" stroke-width="1"/>
+    <text x="816" y="477" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="1.1">ENTITY</text>
+    <text x="816" y="494" fill="#2d3142" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif">工具 Tool</text>
+    <text x="816" y="522" fill="#4f5d75" font-size="10" font-family="'Geist Mono', ui-monospace, monospace">type: builtin / http_api / custom_function</text>
+    <text x="816" y="542" fill="#4f5d75" font-size="10" font-family="'Geist Mono', ui-monospace, monospace">config · function_definition（JSON）</text>
+    <text x="816" y="562" fill="#4f5d75" font-size="10" font-family="'Geist Mono', ui-monospace, monospace">call_count_7d · success_rate · avg_latency</text>
+    <text x="816" y="582" fill="#4f5d75" font-size="10" font-family="'Geist Mono', ui-monospace, monospace">status: enabled / disabled / error</text>
+
+    <!-- Agent (focal) -->
+    <rect x="1420" y="460" width="440" height="200" rx="6" fill="rgba(191,69,32,0.06)" stroke="#bf4520" stroke-width="1"/>
+    <rect x="1420" y="460" width="440" height="44" rx="6" fill="rgba(191,69,32,0.10)"/>
+    <rect x="1420" y="496" width="440" height="8" fill="rgba(191,69,32,0.10)"/>
+    <line x1="1420" y1="504" x2="1860" y2="504" stroke="rgba(191,69,32,0.40)" stroke-width="1"/>
+    <text x="1436" y="477" fill="#bf4520" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="1.1">ENTITY · AGGREGATE ROOT</text>
+    <text x="1436" y="494" fill="#2d3142" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif">Agent</text>
+    <text x="1436" y="522" fill="#4f5d75" font-size="10" font-family="'Geist Mono', ui-monospace, monospace">name · description · type · status</text>
+    <text x="1436" y="544" fill="#4f5d75" font-size="10" font-family="'Geist Mono', ui-monospace, monospace">config（JSON）：model / prompt / rag / tools / advanced</text>
+    <text x="1436" y="566" fill="#4f5d75" font-size="10" font-family="'Geist Mono', ui-monospace, monospace">success_rate · call_count_7d · version</text>
+    <text x="1436" y="588" fill="#4f5d75" font-size="10" font-family="'Geist Mono', ui-monospace, monospace">model_id 可为空（模型删除时置空）</text>
+    <text x="1436" y="610" fill="#4f5d75" font-size="10" font-family="'Geist Mono', ui-monospace, monospace">created_by · created_at · updated_at</text>
+
+    <!-- AgentVersion -->
+    <rect x="1420" y="740" width="440" height="100" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+    <rect x="1420" y="740" width="440" height="44" rx="6" fill="rgba(45,49,66,0.04)"/>
+    <rect x="1420" y="776" width="440" height="8" fill="rgba(45,49,66,0.04)"/>
+    <line x1="1420" y1="784" x2="1860" y2="784" stroke="rgba(45,49,66,0.22)" stroke-width="1"/>
+    <text x="1436" y="757" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="1.1">ENTITY · VERSION</text>
+    <text x="1436" y="774" fill="#2d3142" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif">Agent 版本 AgentVersion</text>
+    <text x="1436" y="802" fill="#4f5d75" font-size="10" font-family="'Geist Mono', ui-monospace, monospace">version · config（快照）· changelog</text>
+    <text x="1436" y="822" fill="#4f5d75" font-size="10" font-family="'Geist Mono', ui-monospace, monospace">is_current · published_by · published_at</text>
+
+    <!-- Cross-domain semantic links note -->
+    <text x="40" y="1140" fill="#5a6580" font-size="10" font-family="'Geist Mono', ui-monospace, monospace">跨域语义关联（无外键约束，由 Agent.config JSON 表达）：</text>
+    <text x="40" y="1162" fill="#4f5d75" font-size="10" font-family="'Geist Mono', ui-monospace, monospace">Agent.config.model → LLMModel.model_id（同时由 agents.model_id 外键建模） ｜ Agent.config.knowledge_base → KnowledgeBase ｜ Agent.config.tools → Tool ｜ Agent.config.prompt → Prompt</text>
+
+    <!-- ===== Legend ===== -->
+    <line x1="40" y1="1210" x2="1880" y2="1210" stroke="rgba(45,49,66,0.10)" stroke-width="0.8"/>
+    <text x="40" y="1236" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="1.6">LEGEND</text>
+
+    <rect x="132" y="1226" width="14" height="10" rx="2" fill="rgba(191,69,32,0.06)" stroke="#bf4520" stroke-width="1"/>
+    <text x="154" y="1235" fill="#4f5d75" font-size="10" font-family="'Geist', system-ui, sans-serif">聚合根（Agent）</text>
+
+    <rect x="292" y="1226" width="14" height="10" rx="2" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+    <text x="314" y="1235" fill="#4f5d75" font-size="10" font-family="'Geist', system-ui, sans-serif">实体</text>
+
+    <rect x="372" y="1226" width="14" height="10" rx="2" fill="rgba(45,49,66,0.04)" stroke="#4f5d75" stroke-width="1" stroke-dasharray="3,2"/>
+    <text x="394" y="1235" fill="#4f5d75" font-size="10" font-family="'Geist', system-ui, sans-serif">关联表（多对多）</text>
+
+    <text x="532" y="1235" fill="#2d3142" font-size="11" font-family="'Geist Mono', ui-monospace, monospace" font-weight="600">1 / N</text>
+    <text x="568" y="1235" fill="#4f5d75" font-size="10" font-family="'Geist', system-ui, sans-serif">基数（主表 1 : 明细 N）</text>
+
+    <text x="730" y="1235" fill="#4f5d75" font-size="10" font-family="'Geist', system-ui, sans-serif">领域：01 认证授权 · 02 模型 · 03 Prompt · 04 知识库 · 05 工具 · 06 Agent</text>
+    <text x="1210" y="1235" fill="#4f5d75" font-size="10" font-family="'Geist', system-ui, sans-serif">13 实体 + 2 关联表 = 15 表 ｜ MySQL 8 / SQLite</text>
+  </svg>
+  </div>
+</div>
+</body>
+</html>
