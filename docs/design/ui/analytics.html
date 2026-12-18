@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>数据统计 · 辰光 Agent</title>
+<link rel="stylesheet" href="assets/css/tokens.css">
+<link rel="stylesheet" href="assets/css/app.css">
+</head>
+<body>
+<div id="shell" data-active="analytics" data-crumbs='[{"label":"平台功能"},{"label":"数据统计"}]'>
+
+  <div class="page-head">
+    <div>
+      <h1>数据统计</h1>
+      <p class="lede">汇总平台调用量、成功率、响应时延与费用，按 Agent 与模型维度分析运行状况。</p>
+    </div>
+    <div class="page-actions">
+      <select class="select" aria-label="时间范围" style="width:140px"><option>最近 7 天</option><option>最近 30 天</option><option>最近 90 天</option></select>
+      <a class="btn btn-ghost" href="analytics-eval.html"><span class="i i-check"></span>质量评估</a>
+      <a class="btn btn-primary" href="analytics-costs.html"><span class="i i-chart"></span>成本分析</a>
+    </div>
+  </div>
+
+  <section class="kpi-strip">
+    <div class="kpi">
+      <div class="kpi-label"><span class="i i-activity"></span>总调用量</div>
+      <div class="kpi-value num">72,481</div>
+      <div class="kpi-foot"><span class="delta delta-up"><span class="i i-arrow-up"></span>14.2%</span><span>较上周</span></div>
+      <svg class="kpi-spark" viewBox="0 0 84 30" fill="none" aria-hidden="true"><polyline points="0,24 14,21 28,23 42,15 56,17 70,9 84,5" stroke="#2E6BE6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label"><span class="i i-check"></span>平均成功率</div>
+      <div class="kpi-value num">97.2<span class="unit">%</span></div>
+      <div class="kpi-foot"><span class="delta delta-up"><span class="i i-arrow-up"></span>0.8%</span><span>较上周</span></div>
+      <svg class="kpi-spark" viewBox="0 0 84 30" fill="none" aria-hidden="true"><polyline points="0,18 14,15 28,16 42,12 56,13 70,9 84,8" stroke="#0E9F8A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label"><span class="i i-clock"></span>平均响应时延</div>
+      <div class="kpi-value num">1.24<span class="unit">s</span></div>
+      <div class="kpi-foot"><span class="delta delta-down"><span class="i i-arrow-down"></span>0.12s</span><span>较上周</span></div>
+      <svg class="kpi-spark" viewBox="0 0 84 30" fill="none" aria-hidden="true"><polyline points="0,8 14,10 28,13 42,11 56,16 70,15 84,19" stroke="#2F9BD6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label"><span class="i i-chart"></span>累计费用</div>
+      <div class="kpi-value num">¥8,465<span class="unit">.20</span></div>
+      <div class="kpi-foot"><span class="delta delta-up"><span class="i i-arrow-up"></span>9.6%</span><span>较上周</span></div>
+      <svg class="kpi-spark" viewBox="0 0 84 30" fill="none" aria-hidden="true"><polyline points="0,25 14,20 28,22 42,18 56,19 70,12 84,10" stroke="#5B93F0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </div>
+  </section>
+
+  <section class="grid grid-12 mb-18" style="margin-bottom:18px">
+    <div class="panel col-8 panel-flush">
+      <div class="panel-head">
+        <div><h2>调用量趋势</h2><div class="sub">最近 7 天 · 按日聚合</div></div>
+        <div class="chart-legend">
+          <span class="legend-key">调用量</span>
+          <span class="legend-key legend-key--soft">移动均值</span>
+        </div>
+      </div>
+      <div class="panel-body" style="padding:14px 18px 8px">
+        <svg class="chart" viewBox="0 0 760 238" role="img" aria-label="最近 7 天调用量趋势">
+          <defs>
+            <linearGradient id="ana-area" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#2E6BE6" stop-opacity="0.22"/>
+              <stop offset="100%" stop-color="#2E6BE6" stop-opacity="0"/>
+            </linearGradient>
+          </defs>
+          <g stroke="#E4EDF9" stroke-width="1">
+            <line x1="44" y1="24" x2="744" y2="24"/><line x1="44" y1="70" x2="744" y2="70"/>
+            <line x1="44" y1="116" x2="744" y2="116"/><line x1="44" y1="162" x2="744" y2="162"/>
+            <line x1="44" y1="208" x2="744" y2="208"/>
+          </g>
+          <g fill="#8598B5" font-size="11" text-anchor="end">
+            <text x="34" y="28">12k</text><text x="34" y="74">9k</text><text x="34" y="120">6k</text><text x="34" y="166">3k</text><text x="34" y="212">0</text>
+          </g>
+          <path d="M44,180 L144,164 L244,152 L344,168 L444,126 L544,104 L644,88 L744,58 L744,208 L44,208 Z" fill="url(#ana-area)"/>
+          <polyline points="44,180 144,164 244,152 344,168 444,126 544,104 644,88 744,58" fill="none" stroke="#2E6BE6" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <polyline points="44,170 144,166 244,162 344,150 444,128 544,110 644,96 744,74" fill="none" stroke="#B9D4F8" stroke-width="1.8" stroke-dasharray="5 5" stroke-linecap="round" stroke-linejoin="round"/>
+          <g fill="#2E6BE6">
+            <circle cx="44" cy="180" r="3"/><circle cx="144" cy="164" r="3"/><circle cx="244" cy="152" r="3"/><circle cx="344" cy="168" r="3"/>
+            <circle cx="444" cy="126" r="3"/><circle cx="544" cy="104" r="3"/><circle cx="644" cy="88" r="3"/><circle cx="744" cy="58" r="4" stroke="#fff" stroke-width="2"/>
+          </g>
+          <g fill="#8598B5" font-size="11" text-anchor="middle">
+            <text x="44" y="230">12-12</text><text x="144" y="230">12-13</text><text x="244" y="230">12-14</text><text x="344" y="230">12-15</text>
+            <text x="444" y="230">12-16</text><text x="544" y="230">12-17</text><text x="644" y="230">12-18</text>
+          </g>
+        </svg>
+      </div>
+      <div class="def-grid" style="border-radius:0;border-left:0;border-right:0;border-bottom:0;border-top:1px solid var(--line-soft)">
+        <div class="def-item"><div class="def-k">7 日总调用</div><div class="def-v num">72,481</div></div>
+        <div class="def-item"><div class="def-k">日均调用</div><div class="def-v num">10,354</div></div>
+        <div class="def-item"><div class="def-k">峰值日</div><div class="def-v num">12-18</div></div>
+        <div class="def-item"><div class="def-k">平均成功率</div><div class="def-v num">97.2%</div></div>
+      </div>
+    </div>
+
+    <div class="col-4 panel">
+      <div class="panel-head"><div><h2>模型调用占比</h2><div class="sub">按 Token 消耗</div></div></div>
+      <div class="panel-body stack" style="gap:14px">
+        <div><div class="meter-row"><span class="m-name">GPT-4o</span><span class="m-val num">46.2%</span></div><div class="progress progress--sky"><span style="width:46%"></span></div></div>
+        <div><div class="meter-row"><span class="m-name">GPT-4o-mini</span><span class="m-val num">21.4%</span></div><div class="progress progress--sky"><span style="width:21%"></span></div></div>
+        <div><div class="meter-row"><span class="m-name">Claude-3.5-Sonnet</span><span class="m-val num">17.8%</span></div><div class="progress progress--teal"><span style="width:18%"></span></div></div>
+        <div><div class="meter-row"><span class="m-name">Qwen-72B-Chat</span><span class="m-val num">8.1%</span></div><div class="progress progress--teal"><span style="width:8%"></span></div></div>
+        <div><div class="meter-row"><span class="m-name">其他</span><span class="m-val num">6.5%</span></div><div class="progress progress--amber"><span style="width:7%"></span></div></div>
+        <div class="divider"></div>
+        <div class="row-between"><span class="small muted">查看费用明细</span><a class="link small" href="analytics-costs.html">成本分析</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="grid grid-12">
+    <div class="col-7 panel panel-flush">
+      <div class="panel-head"><div><h2>Agent 调用排行</h2><div class="sub">最近 7 天调用量 Top 6</div></div><a class="link small" href="agents.html">全部 Agent</a></div>
+      <div class="panel-body stack" style="gap:16px">
+        <div><div class="meter-row"><span class="m-name"><a class="link" href="agent-detail.html">智能客服 Agent</a></span><span class="m-val num">12,847 · 98.5%</span></div><div class="rank-bar"><span style="width:100%"></span></div></div>
+        <div><div class="meter-row"><span class="m-name"><a class="link" href="agent-detail.html">代码审查 Agent</a></span><span class="m-val num">8,234 · 97.1%</span></div><div class="rank-bar"><span style="width:64%"></span></div></div>
+        <div><div class="meter-row"><span class="m-name"><a class="link" href="agent-detail.html">数据分析 Agent</a></span><span class="m-val num">5,632 · 95.2%</span></div><div class="rank-bar"><span style="width:44%"></span></div></div>
+        <div><div class="meter-row"><span class="m-name"><a class="link" href="agent-detail.html">翻译助手 Agent</a></span><span class="m-val num">4,521 · 99.1%</span></div><div class="rank-bar"><span style="width:35%"></span></div></div>
+        <div><div class="meter-row"><span class="m-name"><a class="link" href="agent-detail.html">内容生成 Agent</a></span><span class="m-val num">3,876 · 92.8%</span></div><div class="rank-bar"><span style="width:30%"></span></div></div>
+        <div><div class="meter-row"><span class="m-name"><a class="link" href="agent-detail.html">工单处理 Agent</a></span><span class="m-val num">3,654 · 96.3%</span></div><div class="rank-bar"><span style="width:28%"></span></div></div>
+      </div>
+    </div>
+
+    <div class="col-5 stack">
+      <div class="panel">
+        <div class="panel-head"><div><h2>成功率分布</h2><div class="sub">最近 7 天</div></div></div>
+        <div class="panel-body stack" style="gap:14px">
+          <div><div class="meter-row"><span class="m-name">成功</span><span class="m-val num">70,451 · 97.2%</span></div><div class="progress progress--teal"><span style="width:97%"></span></div></div>
+          <div><div class="meter-row"><span class="m-name">工具失败/重试</span><span class="m-val num">1,230 · 1.7%</span></div><div class="progress progress--amber"><span style="width:20%"></span></div></div>
+          <div><div class="meter-row"><span class="m-name">超时/限流</span><span class="m-val num">800 · 1.1%</span></div><div class="progress progress--amber"><span style="width:14%"></span></div></div>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="panel-head"><div><h2>常见问题</h2><div class="sub">高频失败原因</div></div></div>
+        <div class="list">
+          <div class="list-item"><span class="sev sev-warn"></span><div><div class="list-title">工具响应超时</div><div class="list-sub">482 次 · 主要来自订单查询</div></div></div>
+          <div class="list-item"><span class="sev sev-warn"></span><div><div class="list-title">模型限流 429</div><div class="list-sub">296 次 · 已自动重试成功 84%</div></div></div>
+          <div class="list-item"><span class="sev sev-info"></span><div><div class="list-title">上下文超长截断</div><div class="list-sub">205 次 · 自动保留最近 8 轮</div></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/shell.js"></script>
+</body>
+</html>

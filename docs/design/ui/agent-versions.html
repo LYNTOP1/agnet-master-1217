@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>版本历史 · 智能客服 Agent · 辰光 Agent</title>
+<link rel="stylesheet" href="assets/css/tokens.css">
+<link rel="stylesheet" href="assets/css/app.css">
+</head>
+<body>
+<div id="shell" data-active="agent-versions" data-crumbs='[{"label":"平台功能"},{"label":"Agent管理","href":"agents.html"},{"label":"智能客服 Agent","href":"agent-detail.html"},{"label":"版本历史"}]'>
+
+  <div class="page-head">
+    <div>
+      <div class="row" style="gap:10px;margin-bottom:4px">
+        <a class="btn btn-quiet btn-sm" href="agent-detail.html"><span class="i i-arrow-left"></span>返回详情</a>
+        <span class="badge badge-live">当前线上 v1.3</span>
+      </div>
+      <h1>版本历史</h1>
+      <p class="lede">每次发布都会生成一个不可变快照，包含提示词、模型参数与关联资源。可对比差异并回滚到任意历史版本。</p>
+    </div>
+    <div class="page-actions">
+      <button class="btn btn-ghost" type="button" data-toast="差异对比已刷新"><span class="i i-refresh"></span>刷新</button>
+      <button class="btn btn-primary" type="button" data-toast="已创建新版本草稿 v1.4" data-toast-tone="ok"><span class="i i-rocket"></span>发布新版本</button>
+    </div>
+  </div>
+
+  <section class="kpi-strip">
+    <div class="kpi">
+      <div class="kpi-label"><span class="i i-history"></span>版本总数</div>
+      <div class="kpi-value num">4</div>
+      <div class="kpi-foot"><span class="muted">近 30 天发布 2 次</span></div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label"><span class="i i-rocket"></span>当前线上版本</div>
+      <div class="kpi-value num">v1.3</div>
+      <div class="kpi-foot"><span class="muted">发布于 2026-12-17 16:20</span></div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label"><span class="i i-user"></span>最近发布人</div>
+      <div class="kpi-value" style="font-size:24px">admin</div>
+      <div class="kpi-foot"><span class="muted">系统管理员</span></div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label"><span class="i i-clock"></span>平均回滚耗时</div>
+      <div class="kpi-value num">1.8<span class="unit">s</span></div>
+      <div class="kpi-foot"><span class="muted">热切换，无需重启</span></div>
+    </div>
+  </section>
+
+  <div class="grid grid-12">
+    <div class="col-7 stack">
+      <div class="panel panel-flush">
+        <div class="panel-head">
+          <div><h2>版本列表</h2><div class="sub">按发布时间倒序</div></div>
+          <div class="row">
+            <select class="select" aria-label="筛选版本" style="height:34px">
+              <option>全部版本</option>
+              <option>仅线上版本</option>
+              <option>已回滚版本</option>
+            </select>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="table">
+            <thead>
+              <tr><th>版本</th><th>变更摘要</th><th>发布人</th><th>发布时间</th><th>状态</th><th class="align-right">操作</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><div class="cell-main"><span class="cell-icon"><span class="i i-rocket"></span></span><div><div class="cell-title mono">v1.3</div><div class="cell-sub">GPT-4o · Temp 0.3</div></div></div></td>
+                <td><div class="small">新增退款流程知识库分段，收紧转人工触发条件</div></td>
+                <td>admin</td>
+                <td class="num">12-17 16:20</td>
+                <td><span class="badge badge-live">线上</span></td>
+                <td class="align-right"><div class="row-actions"><button class="act" type="button" data-toast="正在对比 v1.2 ↔ v1.3"><span class="i i-eye"></span>对比</button></div></td>
+              </tr>
+              <tr>
+                <td><div class="cell-main"><span class="cell-icon"><span class="i i-rocket"></span></span><div><div class="cell-title mono">v1.2</div><div class="cell-sub">GPT-4o · Temp 0.3</div></div></div></td>
+                <td><div class="small">接入订单查询工具，优化物流类问题回答格式</div></td>
+                <td>zhangsan</td>
+                <td class="num">12-08 11:05</td>
+                <td><span class="badge badge-idle">历史</span></td>
+                <td class="align-right"><div class="row-actions"><button class="act" type="button" data-toast="已选择对比 v1.2 ↔ v1.3"><span class="i i-eye"></span>对比</button><button class="act act--warn" type="button" data-toast="已回滚到 v1.2 的操作已提交确认"><span class="i i-history"></span>回滚</button></div></td>
+              </tr>
+              <tr>
+                <td><div class="cell-main"><span class="cell-icon"><span class="i i-rocket"></span></span><div><div class="cell-title mono">v1.1</div><div class="cell-sub">GPT-4o · Temp 0.5</div></div></div></td>
+                <td><div class="small">引入客服问答库检索，TopK 调整为 5</div></td>
+                <td>zhangsan</td>
+                <td class="num">11-26 09:42</td>
+                <td><span class="badge badge-idle">历史</span></td>
+                <td class="align-right"><div class="row-actions"><button class="act" type="button" data-toast="已选择对比 v1.1 ↔ v1.3"><span class="i i-eye"></span>对比</button><button class="act act--warn" type="button" data-toast="已回滚到 v1.1 的操作已提交确认"><span class="i i-history"></span>回滚</button></div></td>
+              </tr>
+              <tr>
+                <td><div class="cell-main"><span class="cell-icon"><span class="i i-rocket"></span></span><div><div class="cell-title mono">v1.0</div><div class="cell-sub">GPT-4o-mini · Temp 0.7</div></div></div></td>
+                <td><div class="small">初始版本，基础问答能力</div></td>
+                <td>admin</td>
+                <td class="num">11-12 14:30</td>
+                <td><span class="badge badge-idle">历史</span></td>
+                <td class="align-right"><div class="row-actions"><button class="act" type="button" data-toast="已选择对比 v1.0 ↔ v1.3"><span class="i i-eye"></span>对比</button><button class="act act--warn" type="button" data-toast="已回滚到 v1.0 的操作已提交确认"><span class="i i-history"></span>回滚</button></div></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="panel-foot">
+          <span class="small muted">共 4 个版本</span>
+          <div class="pagination">
+            <button class="page-btn" type="button" disabled><span class="i i-chev-right" style="transform:rotate(180deg)"></span></button>
+            <button class="page-btn is-active" type="button">1</button>
+            <button class="page-btn" type="button" disabled><span class="i i-chev-right"></span></button>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <div><h2>变更详情 · v1.3</h2><div class="sub">对比基线 v1.2 · 2026-12-17 16:20 发布</div></div>
+          <span class="tag tag-blue">提示词变更</span>
+        </div>
+        <div class="panel-body stack" style="gap:14px">
+          <div class="grid grid-2" style="gap:12px">
+            <div>
+              <div class="field-label" style="margin-bottom:6px">v1.2</div>
+              <div class="codeblock" style="background:#0B2544"><span class="c"># 规则</span>
+1. 仅依据知识库内容回答，不确定时转人工。
+2. 用户情绪激动时，先共情再给出处理步骤。
+3. 禁止承诺退款金额或赔付时限。</div>
+            </div>
+            <div>
+              <div class="field-label" style="margin-bottom:6px">v1.3</div>
+              <div class="codeblock" style="background:#0B2544"><span class="c"># 规则</span>
+1. 仅依据「客服问答库」中的内容回答，不确定时明确说明并<span class="s">引导人工客服</span>。
+2. 涉及订单查询时，调用 <span class="k">search_order</span> 工具，<span class="s">不要编造订单状态</span>。
+3. 用户情绪激动时，先共情再给出处理步骤。
+4. 禁止承诺退款金额或赔付时限。</div>
+            </div>
+          </div>
+          <div class="def-grid">
+            <div class="def-item"><div class="def-k">模型</div><div class="def-v">GPT-4o <span class="muted" style="font-weight:400">（未变更）</span></div></div>
+            <div class="def-item"><div class="def-k">Temperature</div><div class="def-v">0.3 <span class="muted" style="font-weight:400">（未变更）</span></div></div>
+            <div class="def-item"><div class="def-k">关联工具</div><div class="def-v">2 个 <span class="muted" style="font-weight:400">（新增 create_ticket）</span></div></div>
+            <div class="def-item"><div class="def-k">知识库 TopK</div><div class="def-v">5 <span class="muted" style="font-weight:400">（0.80 → 0.75）</span></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-5 stack">
+      <div class="panel">
+        <div class="panel-head"><div><h2>发布检查单</h2><div class="sub">发布前自动校验</div></div><span class="badge badge-live">全部通过</span></div>
+        <div class="panel-body">
+          <div class="trace">
+            <div class="trace-item is-ok"><div class="list-title">提示词语法校验</div><div class="list-sub">变量 {{customer_name}} {{order_id}} 均已定义</div></div>
+            <div class="trace-item is-ok"><div class="list-title">模型连通性</div><div class="list-sub">GPT-4o 健康 · 平均延迟 720ms</div></div>
+            <div class="trace-item is-ok"><div class="list-title">知识库与工具</div><div class="list-sub">2 个知识库已索引，2 个工具均可用</div></div>
+            <div class="trace-item is-ok"><div class="list-title">离线评测</div><div class="list-sub">120 条用例，平均得分 4.6 / 5.0</div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head"><div><h2>版本回滚说明</h2></div></div>
+        <div class="panel-body stack" style="gap:10px">
+          <p class="small" style="color:var(--ink-600)">回滚会立即把线上流量切换到目标版本，当前正在处理的会话不受影响。回滚操作会写入审计日志，需要 <span class="perm-code">agent:update</span> 权限。</p>
+          <div class="callout">
+            <span class="i i-lock"></span>
+            <span>回滚前会校验目标版本的模型与工具是否仍然可用，校验失败将阻止回滚并提示缺失项。</span>
+          </div>
+          <div class="row" style="gap:8px">
+            <a class="btn btn-ghost btn-sm" href="system-audit.html"><span class="i i-shield"></span>查看审计日志</a>
+            <a class="btn btn-ghost btn-sm" href="agent-monitor.html"><span class="i i-activity"></span>对比指标</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head"><div><h2>版本对比指标</h2><div class="sub">发布后 24 小时</div></div></div>
+        <div class="panel-body">
+          <div class="stack" style="gap:14px">
+            <div>
+              <div class="meter-row"><span class="m-name">v1.3 成功率</span><span class="m-val num">98.5%</span></div>
+              <div class="progress progress--teal"><span style="width:98.5%"></span></div>
+            </div>
+            <div>
+              <div class="meter-row"><span class="m-name">v1.2 成功率</span><span class="m-val num">97.9%</span></div>
+              <div class="progress progress--sky"><span style="width:97.9%"></span></div>
+            </div>
+            <div>
+              <div class="meter-row"><span class="m-name">v1.3 平均延迟</span><span class="m-val num">820ms</span></div>
+              <div class="progress progress--amber"><span style="width:64%"></span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/shell.js"></script>
+</body>
+</html>

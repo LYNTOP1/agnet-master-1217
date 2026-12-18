@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>用户管理 · 辰光 Agent</title>
+<link rel="stylesheet" href="assets/css/tokens.css">
+<link rel="stylesheet" href="assets/css/app.css">
+</head>
+<body>
+<div id="shell" data-active="users" data-crumbs='[{"label":"系统设置"},{"label":"系统管理"},{"label":"用户管理"}]'>
+
+  <div class="page-head">
+    <div>
+      <h1>用户管理</h1>
+      <p class="lede">管理系统账号、角色绑定与启用状态。用户权限由其绑定的角色权限码合并计算。</p>
+    </div>
+    <div class="page-actions">
+      <button class="btn btn-ghost" type="button" data-toast="用户列表已刷新"><span class="i i-refresh"></span>刷新</button>
+      <button class="btn btn-primary" type="button" data-modal-open="#user-modal"><span class="i i-plus"></span>新建用户</button>
+    </div>
+  </div>
+
+  <section class="kpi-strip">
+    <div class="kpi"><div class="kpi-label"><span class="i i-users"></span>用户总数</div><div class="kpi-value num">24</div><div class="kpi-foot"><span class="muted">含 1 个超级管理员</span></div></div>
+    <div class="kpi"><div class="kpi-label"><span class="i i-check"></span>启用中</div><div class="kpi-value num">22</div><div class="kpi-foot"><span class="muted">2 个已停用</span></div></div>
+    <div class="kpi"><div class="kpi-label"><span class="i i-shield"></span>管理员</div><div class="kpi-value num">2</div><div class="kpi-foot"><span class="muted">admin 角色</span></div></div>
+    <div class="kpi"><div class="kpi-label"><span class="i i-clock"></span>今日活跃</div><div class="kpi-value num">11</div><div class="kpi-foot"><span class="muted">最近 24 小时登录</span></div></div>
+  </section>
+
+  <div class="panel panel-flush">
+    <div class="panel-head">
+      <div><h2>用户列表</h2><div class="sub">按创建时间倒序</div></div>
+      <div class="toolbar" style="padding:0">
+        <div class="searchbox"><span class="i i-search"></span><input type="search" placeholder="搜索用户名或邮箱" data-filter="#user-table" aria-label="搜索用户"></div>
+        <select class="select" data-filter-select="#user-table" data-filter-key="role" aria-label="按角色筛选">
+          <option value="">全部角色</option>
+          <option>admin</option>
+          <option>developer</option>
+          <option>operator</option>
+          <option>viewer</option>
+        </select>
+      </div>
+    </div>
+    <div class="table-wrap">
+      <table class="table" id="user-table">
+        <thead><tr><th>用户</th><th>邮箱</th><th>角色</th><th>状态</th><th>最近登录</th><th>创建时间</th><th class="align-right">操作</th></tr></thead>
+        <tbody>
+          <tr data-role="admin">
+            <td><div class="cell-main"><span class="avatar" aria-hidden="true">AD</span><div><div class="cell-title">admin <span class="tag tag-blue" style="margin-left:6px">超管</span></div><div class="cell-sub">系统管理员</div></div></div></td>
+            <td>admin@chenguang.local</td>
+            <td><span class="tag tag-blue">admin</span></td>
+            <td><span class="badge badge-live">启用</span></td>
+            <td class="num small muted">今天 13:40</td>
+            <td class="num small muted">2026-01-08</td>
+            <td class="align-right"><div class="row-actions"><button class="act" type="button" data-toast="已打开编辑用户面板"><span class="i i-edit"></span>编辑</button><button class="act" type="button" data-toast="超管账号不可停用"><span class="i i-lock"></span>受保护</button></div></td>
+          </tr>
+          <tr data-role="developer">
+            <td><div class="cell-main"><span class="avatar" aria-hidden="true">ZS</span><div><div class="cell-title">zhangsan</div><div class="cell-sub">研发工程师</div></div></div></td>
+            <td>zhangsan@chenguang.local</td>
+            <td><span class="tag tag-teal">developer</span></td>
+            <td><span class="badge badge-live">启用</span></td>
+            <td class="num small muted">今天 11:22</td>
+            <td class="num small muted">2026-03-12</td>
+            <td class="align-right"><div class="row-actions"><button class="act" type="button" data-toast="已打开编辑用户面板"><span class="i i-edit"></span>编辑</button><button class="act" type="button" data-toast="已发送密码重置链接"><span class="i i-key"></span>重置密码</button><button class="act act--warn" type="button" data-toast="已停用 zhangsan"><span class="i i-x"></span>停用</button></div></td>
+          </tr>
+          <tr data-role="operator">
+            <td><div class="cell-main"><span class="avatar" aria-hidden="true">LS</span><div><div class="cell-title">lisi</div><div class="cell-sub">平台运营</div></div></div></td>
+            <td>lisi@chenguang.local</td>
+            <td><span class="tag tag-amber">operator</span></td>
+            <td><span class="badge badge-live">启用</span></td>
+            <td class="num small muted">今天 09:15</td>
+            <td class="num small muted">2026-04-02</td>
+            <td class="align-right"><div class="row-actions"><button class="act" type="button" data-toast="已打开编辑用户面板"><span class="i i-edit"></span>编辑</button><button class="act" type="button" data-toast="已发送密码重置链接"><span class="i i-key"></span>重置密码</button><button class="act act--warn" type="button" data-toast="已停用 lisi"><span class="i i-x"></span>停用</button></div></td>
+          </tr>
+          <tr data-role="viewer">
+            <td><div class="cell-main"><span class="avatar" aria-hidden="true">WW</span><div><div class="cell-title">wangwu</div><div class="cell-sub">产品经理</div></div></div></td>
+            <td>wangwu@chenguang.local</td>
+            <td><span class="tag">viewer</span></td>
+            <td><span class="badge badge-live">启用</span></td>
+            <td class="num small muted">昨天 17:48</td>
+            <td class="num small muted">2026-05-20</td>
+            <td class="align-right"><div class="row-actions"><button class="act" type="button" data-toast="已打开编辑用户面板"><span class="i i-edit"></span>编辑</button><button class="act" type="button" data-toast="已发送密码重置链接"><span class="i i-key"></span>重置密码</button><button class="act act--warn" type="button" data-toast="已停用 wangwu"><span class="i i-x"></span>停用</button></div></td>
+          </tr>
+          <tr data-role="viewer">
+            <td><div class="cell-main"><span class="avatar" aria-hidden="true">ZM</span><div><div class="cell-title">zhaomin</div><div class="cell-sub">外部顾问</div></div></div></td>
+            <td>zhaomin@partner.com</td>
+            <td><span class="tag">viewer</span></td>
+            <td><span class="badge badge-idle">已停用</span></td>
+            <td class="num small muted">12-01 10:30</td>
+            <td class="num small muted">2026-06-18</td>
+            <td class="align-right"><div class="row-actions"><button class="act" type="button" data-toast="已打开编辑用户面板"><span class="i i-edit"></span>编辑</button><button class="act" type="button" data-toast="已启用 zhaomin"><span class="i i-check"></span>启用</button><button class="act act--warn" type="button" data-toast="删除操作需二次确认（演示环境）"><span class="i i-trash"></span>删除</button></div></td>
+          </tr>
+          <tr data-filter-empty style="display:none"><td colspan="7" class="align-center muted" style="padding:28px">没有匹配的用户</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="panel-foot">
+      <span class="small muted">本页显示 <span data-visible-count="#user-table">5</span> 条 · 共 24 个用户</span>
+      <div class="pagination"><button class="page-btn is-active" type="button">1</button><button class="page-btn" type="button">2</button><button class="page-btn" type="button"><span class="i i-chev-right"></span></button></div>
+    </div>
+  </div>
+
+  <div class="grid grid-12 mt-18" style="margin-top:18px">
+    <div class="col-6 panel">
+      <div class="panel-head"><div><h2>列表接口与详情接口的区别</h2><div class="sub">UserRead vs UserMeRead</div></div></div>
+      <div class="panel-body stack" style="gap:10px">
+        <p class="small" style="color:var(--ink-600)"><span class="perm-code">GET /users</span> 返回 <span class="perm-code">UserRead</span>（基础资料）；当前登录用户通过 <span class="perm-code">GET /users/me</span> 获取 <span class="perm-code">UserMeRead</span>，额外包含权限码列表与是否超管标识，用于前端菜单与按钮显隐。</p>
+        <div class="callout"><span class="i i-shield"></span><span>前端菜单 / 按钮显隐只是体验优化，<strong>不是安全边界</strong>；每个接口仍由后端 <span class="perm-code">require(Perm.XXX)</span> 校验，越权返回 40301 并停留在当前页提示。</span></div>
+      </div>
+    </div>
+    <div class="col-6 panel">
+      <div class="panel-head"><div><h2>高危操作提示</h2></div><span class="tag tag-amber">需谨慎</span></div>
+      <div class="panel-body stack" style="gap:10px">
+        <div class="row" style="align-items:flex-start;gap:10px"><span class="cell-icon"><span class="i i-key"></span></span><div><div class="strong">分配角色 <span class="perm-code">user:assign_role</span></div><div class="small muted">可将 admin 角色授予任意账号，属于提权路径，当前仅 admin 角色持有。</div></div></div>
+        <div class="row" style="align-items:flex-start;gap:10px"><span class="cell-icon"><span class="i i-trash"></span></span><div><div class="strong">删除用户 <span class="perm-code">user:delete</span></div><div class="small muted">删除前会检查是否仍为唯一管理员，并记录审计日志。</div></div></div>
+        <a class="btn btn-ghost btn-sm" href="system-audit.html"><span class="i i-file"></span>查看审计日志</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="user-modal" role="dialog" aria-modal="true" aria-labelledby="user-modal-title">
+    <div class="modal">
+      <div class="modal-head">
+        <div><h3 id="user-modal-title">新建用户</h3><div class="sub">创建后可为其分配角色与初始密码</div></div>
+        <button class="act" type="button" data-modal-close aria-label="关闭"><span class="i i-x"></span></button>
+      </div>
+      <div class="modal-body">
+        <div class="form-grid">
+          <div class="field"><label for="nu-name">用户名</label><input class="input" id="nu-name" type="text" placeholder="如 chenliu"></div>
+          <div class="field"><label for="nu-nick">显示名称</label><input class="input" id="nu-nick" type="text" placeholder="如 陈六"></div>
+          <div class="field span-2"><label for="nu-mail">邮箱</label><input class="input" id="nu-mail" type="email" placeholder="name@chenguang.local"></div>
+          <div class="field"><label for="nu-role">角色</label><select class="select" id="nu-role"><option>viewer</option><option>operator</option><option>developer</option><option>admin</option></select></div>
+          <div class="field"><label for="nu-pwd">初始密码</label><input class="input" id="nu-pwd" type="password" value="••••••••"></div>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button class="btn btn-ghost" type="button" data-modal-close>取消</button>
+        <button class="btn btn-primary" type="button" data-toast="用户已创建" data-toast-tone="ok" data-modal-close>创建</button>
+      </div>
+    </div>
+  </div>
+
+</div>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/shell.js"></script>
+</body>
+</html>

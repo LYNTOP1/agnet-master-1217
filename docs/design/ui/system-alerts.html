@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>告警规则 · 辰光 Agent</title>
+<link rel="stylesheet" href="assets/css/tokens.css">
+<link rel="stylesheet" href="assets/css/app.css">
+</head>
+<body>
+<div id="shell" data-active="alerts" data-crumbs='[{"label":"系统设置"},{"label":"系统管理"},{"label":"告警规则"}]'>
+
+  <div class="page-head">
+    <div>
+      <h1>告警规则</h1>
+      <p class="lede">为错误率、响应延迟、Token 配额与费用设置阈值，触发后按通知渠道发送提醒。</p>
+    </div>
+    <div class="page-actions">
+      <button class="btn btn-ghost" type="button" data-toast="已测试通知渠道：企业微信发送成功"><span class="i i-bell"></span>测试通知</button>
+      <button class="btn btn-primary" type="button" data-modal-open="#alert-modal"><span class="i i-plus"></span>新建规则</button>
+    </div>
+  </div>
+
+  <section class="grid grid-12 mb-18" style="margin-bottom:18px">
+    <div class="col-7 panel panel-flush">
+      <div class="panel-head">
+        <div><h2>规则列表</h2><div class="sub">当前启用 4 条规则</div></div>
+        <select class="select" data-filter-select="#alert-table" data-filter-key="level" aria-label="按级别筛选" style="height:34px">
+          <option value="">全部级别</option>
+          <option>严重</option>
+          <option>警告</option>
+          <option>提示</option>
+        </select>
+      </div>
+      <div class="table-wrap">
+        <table class="table" id="alert-table">
+          <thead><tr><th>规则</th><th>指标</th><th>阈值</th><th>级别</th><th>通知渠道</th><th>启用</th></tr></thead>
+          <tbody>
+            <tr data-level="严重">
+              <td><div class="cell-main"><span class="cell-icon"><span class="i i-activity"></span></span><div><div class="cell-title">错误率过高</div><div class="cell-sub">任意 Agent · 最近 5 分钟</div></div></div></td>
+              <td class="small">错误率</td>
+              <td class="num">≥ 5%</td>
+              <td><span class="tag tag-amber">严重</span></td>
+              <td class="small">企业微信 · 邮件</td>
+              <td><span class="switch is-on" role="switch" aria-checked="true"></span></td>
+            </tr>
+            <tr data-level="警告">
+              <td><div class="cell-main"><span class="cell-icon"><span class="i i-clock"></span></span><div><div class="cell-title">响应延迟升高</div><div class="cell-sub">任意 Agent · 最近 10 分钟</div></div></div></td>
+              <td class="small">P95 延迟</td>
+              <td class="num">≥ 5.0s</td>
+              <td><span class="tag tag-blue">警告</span></td>
+              <td class="small">企业微信</td>
+              <td><span class="switch is-on" role="switch" aria-checked="true"></span></td>
+            </tr>
+            <tr data-level="严重">
+              <td><div class="cell-main"><span class="cell-icon"><span class="i i-cpu"></span></span><div><div class="cell-title">Token 配额预警</div><div class="cell-sub">平台维度 · 每日</div></div></div></td>
+              <td class="small">配额使用率</td>
+              <td class="num">≥ 80%</td>
+              <td><span class="tag tag-amber">严重</span></td>
+              <td class="small">邮件 · 站内</td>
+              <td><span class="switch is-on" role="switch" aria-checked="true"></span></td>
+            </tr>
+            <tr data-level="提示">
+              <td><div class="cell-main"><span class="cell-icon"><span class="i i-chart"></span></span><div><div class="cell-title">月度费用接近预算</div><div class="cell-sub">平台维度 · 每日</div></div></div></td>
+              <td class="small">预算使用率</td>
+              <td class="num">≥ 80%</td>
+              <td><span class="tag">提示</span></td>
+              <td class="small">邮件</td>
+              <td><span class="switch is-on" role="switch" aria-checked="true"></span></td>
+            </tr>
+            <tr data-level="警告">
+              <td><div class="cell-main"><span class="cell-icon"><span class="i i-tool"></span></span><div><div class="cell-title">工具调用失败率</div><div class="cell-sub">任意工具 · 最近 15 分钟</div></div></div></td>
+              <td class="small">失败率</td>
+              <td class="num">≥ 10%</td>
+              <td><span class="tag tag-blue">警告</span></td>
+              <td class="small">企业微信</td>
+              <td><span class="switch" role="switch" aria-checked="false"></span></td>
+            </tr>
+            <tr data-filter-empty style="display:none"><td colspan="6" class="align-center muted" style="padding:28px">没有匹配的规则</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="col-5 stack">
+      <div class="panel">
+        <div class="panel-head"><div><h2>最近告警</h2><div class="sub">最近 7 天</div></div><span class="badge badge-warn">2 条未恢复</span></div>
+        <div class="list">
+          <div class="list-item"><span class="sev sev-warn"></span><div><div class="list-title">Token 配额使用率达到 78%</div><div class="list-sub">智能客服 Agent · 今天 12:00 · 已通知邮件</div></div><span class="list-time">今天</span></div>
+          <div class="list-item"><span class="sev sev-warn"></span><div><div class="list-title">search_order 超时（5.0s）</div><div class="list-sub">智能客服 Agent · 今天 13:42 · 已自动恢复</div></div><span class="list-time">今天</span></div>
+          <div class="list-item"><span class="sev sev-info"></span><div><div class="list-title">文档摘要 Agent 错误率 6.2%</div><div class="list-sub">昨天 21:10 · 已通知企业微信</div></div><span class="list-time">昨天</span></div>
+          <div class="list-item"><span class="sev sev-ok"></span><div><div class="list-title">P95 延迟恢复至 2.0s</div><div class="list-sub">12-16 16:40 · 已恢复</div></div><span class="list-time">12-16</span></div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head"><div><h2>通知渠道</h2><div class="sub">告警触发后推送至以下渠道</div></div></div>
+        <div class="panel-body stack" style="gap:12px">
+          <label class="row-between" style="cursor:pointer"><span><span class="strong">企业微信群机器人</span><span class="small muted" style="display:block">群：辰光平台运维</span></span><span class="switch is-on" role="switch" aria-checked="true"></span></label>
+          <label class="row-between" style="cursor:pointer"><span><span class="strong">邮件</span><span class="small muted" style="display:block">platform-oncall@chenguang.local</span></span><span class="switch is-on" role="switch" aria-checked="true"></span></label>
+          <label class="row-between" style="cursor:pointer"><span><span class="strong">站内通知</span><span class="small muted" style="display:block">顶栏铃铛消息</span></span><span class="switch is-on" role="switch" aria-checked="true"></span></label>
+          <label class="row-between" style="cursor:pointer"><span><span class="strong">Webhook</span><span class="small muted" style="display:block">POST /internal/alert-hook</span></span><span class="switch" role="switch" aria-checked="false"></span></label>
+          <div class="callout"><span class="i i-bell"></span><span>同一规则 30 分钟内只发送一次提醒，避免通知风暴。</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="modal-backdrop" id="alert-modal" role="dialog" aria-modal="true" aria-labelledby="alert-modal-title">
+    <div class="modal">
+      <div class="modal-head">
+        <div><h3 id="alert-modal-title">新建告警规则</h3><div class="sub">设置监控指标与触发阈值</div></div>
+        <button class="act" type="button" data-modal-close aria-label="关闭"><span class="i i-x"></span></button>
+      </div>
+      <div class="modal-body">
+        <div class="form-grid">
+          <div class="field span-2"><label for="al-name">规则名称</label><input class="input" id="al-name" type="text" placeholder="如：模型限流告警"></div>
+          <div class="field"><label for="al-metric">监控指标</label><select class="select" id="al-metric"><option>错误率</option><option>P95 延迟</option><option>Token 配额使用率</option><option>预算使用率</option><option>工具失败率</option></select></div>
+          <div class="field"><label for="al-op">比较方式</label><select class="select" id="al-op"><option>大于等于 ≥</option><option>大于 &gt;</option><option>小于等于 ≤</option></select></div>
+          <div class="field"><label for="al-val">阈值</label><input class="input num" id="al-val" type="number" value="5"></div>
+          <div class="field"><label for="al-level">级别</label><select class="select" id="al-level"><option>警告</option><option>严重</option><option>提示</option></select></div>
+          <div class="field span-2"><label for="al-window">统计窗口</label><select class="select" id="al-window"><option>最近 5 分钟</option><option>最近 10 分钟</option><option>最近 15 分钟</option><option>每小时</option></select></div>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button class="btn btn-ghost" type="button" data-modal-close>取消</button>
+        <button class="btn btn-primary" type="button" data-toast="告警规则已创建" data-toast-tone="ok" data-modal-close>创建</button>
+      </div>
+    </div>
+  </div>
+
+</div>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/shell.js"></script>
+</body>
+</html>

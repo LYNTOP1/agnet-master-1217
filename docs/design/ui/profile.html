@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>个人资料 · 辰光 Agent</title>
+<link rel="stylesheet" href="assets/css/tokens.css">
+<link rel="stylesheet" href="assets/css/app.css">
+</head>
+<body>
+<div id="shell" data-active="profile" data-crumbs='[{"label":"账号"},{"label":"个人资料"}]'>
+
+  <div class="page-head">
+    <div>
+      <h1>个人资料</h1>
+      <p class="lede">查看当前账号信息、权限码列表与登录记录，修改密码与个人偏好。</p>
+    </div>
+    <div class="page-actions">
+      <a class="btn btn-ghost" href="index.html"><span class="i i-grid"></span>返回工作台</a>
+      <button class="btn btn-primary" type="button" data-toast="个人资料已保存" data-toast-tone="ok"><span class="i i-save"></span>保存更改</button>
+    </div>
+  </div>
+
+  <div class="grid grid-12">
+    <div class="col-8 stack">
+      <div class="panel">
+        <div class="panel-head">
+          <div><h2>基本信息</h2><div class="sub">来源于 <span class="perm-code">GET /users/me</span> 返回的 UserMeRead</div></div>
+          <span class="tag tag-blue">超级管理员</span>
+        </div>
+        <div class="panel-body grid grid-2" style="gap:16px">
+          <div class="row" style="gap:14px;grid-column:span 2">
+            <span class="avatar" style="width:52px;height:52px;font-size:18px" aria-hidden="true">AD</span>
+            <div>
+              <div class="strong" style="font-size:16px">admin</div>
+              <div class="small muted">系统管理员 · 账号 ID: u_0001 · 创建于 2026-01-08</div>
+              <div class="row" style="gap:6px;margin-top:6px">
+                <span class="tag tag-blue">is_superuser = true</span>
+                <span class="tag tag-teal">角色 admin</span>
+              </div>
+            </div>
+          </div>
+          <div class="field"><label for="pf-nick">显示名称</label><input class="input" id="pf-nick" type="text" value="系统管理员"></div>
+          <div class="field"><label for="pf-mail">邮箱</label><input class="input" id="pf-mail" type="email" value="admin@chenguang.local"></div>
+          <div class="field"><label for="pf-phone">手机号</label><input class="input" id="pf-phone" type="tel" value="138****6688"></div>
+          <div class="field"><label for="pf-lang">界面语言</label><select class="select" id="pf-lang"><option selected>简体中文</option><option>English</option></select></div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <div><h2>我的权限码</h2><div class="sub">UserMeRead.permissions · 超管绕过全部权限校验</div></div>
+          <span class="badge badge-live">46 / 46</span>
+        </div>
+        <div class="panel-body">
+          <div class="row wrap" style="gap:8px">
+            <span class="perm-code">user:read</span><span class="perm-code">user:create</span><span class="perm-code">user:update</span><span class="perm-code">user:delete</span><span class="perm-code">user:assign_role</span>
+            <span class="perm-code">role:read</span><span class="perm-code">role:create</span><span class="perm-code">role:update</span><span class="perm-code">role:delete</span><span class="perm-code">role:assign_permission</span>
+            <span class="perm-code">permission:read</span><span class="perm-code">permission:create</span><span class="perm-code">permission:update</span><span class="perm-code">permission:delete</span>
+            <span class="perm-code">agent:read</span><span class="perm-code">agent:create</span><span class="perm-code">agent:update</span><span class="perm-code">agent:delete</span><span class="perm-code">agent:publish</span><span class="perm-code">agent:control</span>
+            <span class="perm-code">prompt:read</span><span class="perm-code">prompt:create</span><span class="perm-code">prompt:update</span><span class="perm-code">prompt:delete</span><span class="perm-code">prompt:publish</span>
+            <span class="perm-code">model:read</span><span class="perm-code">model:create</span><span class="perm-code">model:update</span><span class="perm-code">model:delete</span>
+            <span class="perm-code">provider:read</span><span class="perm-code">provider:create</span><span class="perm-code">provider:update</span><span class="perm-code">provider:delete</span><span class="perm-code">provider:test</span>
+            <span class="perm-code">knowledge:read</span><span class="perm-code">knowledge:create</span><span class="perm-code">knowledge:update</span><span class="perm-code">knowledge:delete</span><span class="perm-code">knowledge:upload</span><span class="perm-code">knowledge:segment</span>
+            <span class="perm-code">tool:read</span><span class="perm-code">tool:create</span><span class="perm-code">tool:update</span><span class="perm-code">tool:delete</span><span class="perm-code">tool:toggle</span><span class="perm-code">tool:test</span>
+          </div>
+          <div class="callout" style="margin-top:14px">
+            <span class="i i-shield"></span>
+            <span>菜单与按钮的显隐依据此列表判断，但真正的安全边界在后端接口的 <span class="perm-code">require()</span> 校验。</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head"><div><h2>登录记录</h2><div class="sub">最近 5 次</div></div></div>
+        <div class="panel-body">
+          <div class="list">
+            <div class="list-item"><span class="sev sev-ok"></span><div><div class="list-title">Web 控制台 · Chrome / Windows</div><div class="list-sub">上海 · 10.0.2.14</div></div><span class="list-time">今天 13:40</span></div>
+            <div class="list-item"><span class="sev sev-ok"></span><div><div class="list-title">Web 控制台 · Edge / Windows</div><div class="list-sub">上海 · 10.0.2.14</div></div><span class="list-time">昨天 09:12</span></div>
+            <div class="list-item"><span class="sev sev-ok"></span><div><div class="list-title">OpenAPI · Python SDK</div><div class="list-sub">杭州 · 10.0.2.21</div></div><span class="list-time">12-16 18:03</span></div>
+            <div class="list-item"><span class="sev sev-warn"></span><div><div class="list-title">Web 控制台 · 密码错误</div><div class="list-sub">上海 · 10.0.2.51</div></div><span class="list-time">12-15 08:40</span></div>
+            <div class="list-item"><span class="sev sev-ok"></span><div><div class="list-title">Web 控制台 · Safari / macOS</div><div class="list-sub">上海 · 10.0.2.14</div></div><span class="list-time">12-14 10:26</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-4 stack">
+      <div class="panel">
+        <div class="panel-head"><div><h2>修改密码</h2></div></div>
+        <div class="panel-body stack" style="gap:14px">
+          <div class="field"><label for="pw-old">当前密码</label><input class="input" id="pw-old" type="password" placeholder="请输入当前密码"></div>
+          <div class="field"><label for="pw-new">新密码</label><input class="input" id="pw-new" type="password" placeholder="至少 8 位，含字母与数字"></div>
+          <div class="field"><label for="pw-confirm">确认新密码</label><input class="input" id="pw-confirm" type="password" placeholder="再次输入新密码"></div>
+          <button class="btn btn-primary btn-block" type="button" data-toast="密码已更新，请重新登录" data-toast-tone="ok"><span class="i i-lock"></span>更新密码</button>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head"><div><h2>通知偏好</h2></div></div>
+        <div class="panel-body stack" style="gap:14px">
+          <label class="row-between" style="cursor:pointer"><span><span class="strong">告警邮件</span><span class="small muted" style="display:block">服务器告警与配额提醒</span></span><span class="switch is-on" role="switch" aria-checked="true"></span></label>
+          <label class="row-between" style="cursor:pointer"><span><span class="strong">Agent 发布通知</span><span class="small muted" style="display:block">团队成员发布新版本时提醒</span></span><span class="switch is-on" role="switch" aria-checked="true"></span></label>
+          <label class="row-between" style="cursor:pointer"><span><span class="strong">周报摘要</span><span class="small muted" style="display:block">每周一发送用量与质量摘要</span></span><span class="switch" role="switch" aria-checked="false"></span></label>
+        </div>
+      </div>
+
+      <div class="callout">
+        <span class="i i-logout"></span>
+        <span>退出登录后需要重新验证。<a class="link" href="login.html">前往登录页</a></span>
+      </div>
+    </div>
+  </div>
+
+</div>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/shell.js"></script>
+</body>
+</html>

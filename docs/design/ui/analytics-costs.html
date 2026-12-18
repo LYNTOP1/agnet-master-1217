@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>成本分析 · 辰光 Agent</title>
+<link rel="stylesheet" href="assets/css/tokens.css">
+<link rel="stylesheet" href="assets/css/app.css">
+</head>
+<body>
+<div id="shell" data-active="analytics-costs" data-crumbs='[{"label":"平台功能"},{"label":"数据统计","href":"analytics.html"},{"label":"成本分析"}]'>
+
+  <div class="page-head">
+    <div>
+      <div class="row" style="gap:10px;margin-bottom:4px">
+        <a class="btn btn-quiet btn-sm" href="analytics.html"><span class="i i-arrow-left"></span>返回统计</a>
+      </div>
+      <h1>成本分析</h1>
+      <p class="lede">按模型、供应商与 Agent 拆分 Token 费用，跟踪月度预算使用情况。</p>
+    </div>
+    <div class="page-actions">
+      <select class="select" aria-label="月份" style="width:140px"><option>2026 年 12 月</option><option>2026 年 11 月</option></select>
+      <button class="btn btn-ghost" type="button" data-toast="账单明细导出已开始"><span class="i i-download"></span>导出账单</button>
+    </div>
+  </div>
+
+  <section class="kpi-strip">
+    <div class="kpi"><div class="kpi-label"><span class="i i-chart"></span>本月已产生费用</div><div class="kpi-value num">¥18,420<span class="unit">.60</span></div><div class="kpi-foot"><span class="delta delta-up"><span class="i i-arrow-up"></span>8.4%</span><span>较上月</span></div></div>
+    <div class="kpi"><div class="kpi-label"><span class="i i-cpu"></span>本月 Token</div><div class="kpi-value num">34.6<span class="unit">M</span></div><div class="kpi-foot"><span class="muted">输入 24.1M / 输出 10.5M</span></div></div>
+    <div class="kpi"><div class="kpi-label"><span class="i i-layers"></span>预算使用率</div><div class="kpi-value num">61.4<span class="unit">%</span></div><div class="kpi-foot"><span class="muted">月度预算 ¥30,000</span></div></div>
+    <div class="kpi"><div class="kpi-label"><span class="i i-clock"></span>单次平均成本</div><div class="kpi-value num">¥0.096</div><div class="kpi-foot"><span class="delta delta-down"><span class="i i-arrow-down"></span>4.1%</span><span>较上月</span></div></div>
+  </section>
+
+  <section class="grid grid-12 mb-18" style="margin-bottom:18px">
+    <div class="col-7 panel panel-flush">
+      <div class="panel-head"><div><h2>每日费用趋势</h2><div class="sub">2026 年 12 月 1 日 – 12 月 18 日</div></div><div class="chart-legend"><span class="legend-key">日费用</span></div></div>
+      <div class="panel-body" style="padding:14px 18px 8px">
+        <svg class="chart" viewBox="0 0 760 236" role="img" aria-label="每日费用趋势">
+          <defs>
+            <linearGradient id="cost-area" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#2E6BE6" stop-opacity="0.2"/>
+              <stop offset="100%" stop-color="#2E6BE6" stop-opacity="0"/>
+            </linearGradient>
+          </defs>
+          <g stroke="#E4EDF9" stroke-width="1">
+            <line x1="44" y1="24" x2="744" y2="24"/><line x1="44" y1="70" x2="744" y2="70"/>
+            <line x1="44" y1="116" x2="744" y2="116"/><line x1="44" y1="162" x2="744" y2="162"/>
+            <line x1="44" y1="208" x2="744" y2="208"/>
+          </g>
+          <g fill="#8598B5" font-size="11" text-anchor="end">
+            <text x="34" y="28">¥1.5k</text><text x="34" y="74">¥1.0k</text><text x="34" y="120">¥500</text><text x="34" y="166">¥0</text>
+          </g>
+          <path d="M44,168 L104,158 L164,146 L224,152 L284,132 L344,120 L404,128 L464,110 L524,96 L584,104 L644,88 L704,76 L744,64 L744,208 L44,208 Z" fill="url(#cost-area)"/>
+          <polyline points="44,168 104,158 164,146 224,152 284,132 344,120 404,128 464,110 524,96 584,104 644,88 704,76 744,64" fill="none" stroke="#2E6BE6" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <g fill="#8598B5" font-size="11" text-anchor="middle">
+            <text x="44" y="228">12-01</text><text x="224" y="228">12-05</text><text x="404" y="228">12-10</text><text x="584" y="228">12-15</text><text x="744" y="228">12-18</text>
+          </g>
+        </svg>
+      </div>
+    </div>
+
+    <div class="col-5 panel">
+      <div class="panel-head"><div><h2>预算执行</h2><div class="sub">2026-12</div></div><span class="tag tag-blue">正常</span></div>
+      <div class="panel-body stack" style="gap:18px">
+        <div>
+          <div class="meter-row"><span class="m-name">月度预算</span><span class="m-val num">¥18,420 / ¥30,000</span></div>
+          <div class="progress"><span style="width:61%"></span></div>
+          <div class="row-between" style="margin-top:6px"><span class="tiny muted">已用 61.4%</span><span class="tiny muted">剩余 ¥11,580</span></div>
+        </div>
+        <div>
+          <div class="meter-row"><span class="m-name">OpenAI</span><span class="m-val num">¥10,842 · 58.9%</span></div>
+          <div class="progress progress--sky"><span style="width:59%"></span></div>
+        </div>
+        <div>
+          <div class="meter-row"><span class="m-name">Anthropic</span><span class="m-val num">¥4,236 · 23.0%</span></div>
+          <div class="progress progress--teal"><span style="width:23%"></span></div>
+        </div>
+        <div>
+          <div class="meter-row"><span class="m-name">阿里云</span><span class="m-val num">¥2,318 · 12.6%</span></div>
+          <div class="progress progress--teal"><span style="width:13%"></span></div>
+        </div>
+        <div>
+          <div class="meter-row"><span class="m-name">本地部署</span><span class="m-val num">¥1,024 · 5.6%</span></div>
+          <div class="progress progress--amber"><span style="width:6%"></span></div>
+        </div>
+        <div class="callout"><span class="i i-bell"></span><span>预算使用达到 80% 时触发告警，可在 <a class="link" href="system-alerts.html">告警规则</a> 中调整阈值。</span></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="panel panel-flush">
+    <div class="panel-head">
+      <div><h2>按模型费用明细</h2><div class="sub">按费用倒序</div></div>
+      <select class="select" aria-label="按供应商筛选" style="height:34px"><option>全部供应商</option><option>OpenAI</option><option>Anthropic</option><option>阿里云</option><option>本地部署</option></select>
+    </div>
+    <div class="table-wrap">
+      <table class="table">
+        <thead><tr><th>模型</th><th>供应商</th><th>调用次数</th><th>输入 Token</th><th>输出 Token</th><th>费用</th><th>占比</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><div class="cell-main"><span class="cell-icon"><span class="i i-sparkle"></span></span><div><div class="cell-title">GPT-4o</div><div class="cell-sub">¥0.018 / ¥0.072 每 1K</div></div></div></td>
+            <td>OpenAI</td><td class="num">26,412</td><td class="num">11.2M</td><td class="num">4.3M</td><td class="num strong">¥8,926.40</td>
+            <td style="width:120px"><div class="progress" style="margin-top:8px"><span style="width:48%"></span></div></td>
+          </tr>
+          <tr>
+            <td><div class="cell-main"><span class="cell-icon"><span class="i i-sparkle"></span></span><div><div class="cell-title">Claude-3.5-Sonnet</div><div class="cell-sub">¥0.021 / ¥0.084 每 1K</div></div></div></td>
+            <td>Anthropic</td><td class="num">12,204</td><td class="num">5.8M</td><td class="num">2.1M</td><td class="num strong">¥4,236.80</td>
+            <td><div class="progress" style="margin-top:8px"><span style="width:23%"></span></div></td>
+          </tr>
+          <tr>
+            <td><div class="cell-main"><span class="cell-icon"><span class="i i-sparkle"></span></span><div><div class="cell-title">GPT-4o-mini</div><div class="cell-sub">¥0.003 / ¥0.012 每 1K</div></div></div></td>
+            <td>OpenAI</td><td class="num">14,882</td><td class="num">4.6M</td><td class="num">2.2M</td><td class="num strong">¥1,915.20</td>
+            <td><div class="progress" style="margin-top:8px"><span style="width:11%"></span></div></td>
+          </tr>
+          <tr>
+            <td><div class="cell-main"><span class="cell-icon"><span class="i i-sparkle"></span></span><div><div class="cell-title">Qwen-72B-Chat</div><div class="cell-sub">¥0.008 / ¥0.024 每 1K</div></div></div></td>
+            <td>阿里云</td><td class="num">8,614</td><td class="num">2.4M</td><td class="num">0.9M</td><td class="num strong">¥1,842.60</td>
+            <td><div class="progress" style="margin-top:8px"><span style="width:10%"></span></div></td>
+          </tr>
+          <tr>
+            <td><div class="cell-main"><span class="cell-icon"><span class="i i-terminal"></span></span><div><div class="cell-title">Llama-3-70B</div><div class="cell-sub">自有算力 · 折旧分摊</div></div></div></td>
+            <td>本地部署</td><td class="num">5,108</td><td class="num">1.8M</td><td class="num">0.6M</td><td class="num strong">¥1,024.00</td>
+            <td><div class="progress" style="margin-top:8px"><span style="width:6%"></span></div></td>
+          </tr>
+          <tr>
+            <td><div class="cell-main"><span class="cell-icon"><span class="i i-sparkle"></span></span><div><div class="cell-title">Qwen-14B-Chat</div><div class="cell-sub">¥0.004 / ¥0.012 每 1K</div></div></div></td>
+            <td>阿里云</td><td class="num">3,924</td><td class="num">1.1M</td><td class="num">0.4M</td><td class="num strong">¥475.60</td>
+            <td><div class="progress" style="margin-top:8px"><span style="width:3%"></span></div></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="panel-foot"><span class="small muted">合计 ¥18,420.60 · 数据按每日 00:00 结算</span></div>
+  </div>
+
+</div>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/shell.js"></script>
+</body>
+</html>

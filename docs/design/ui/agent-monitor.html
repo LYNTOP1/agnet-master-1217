@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>运行监控 · 智能客服 Agent · 辰光 Agent</title>
+<link rel="stylesheet" href="assets/css/tokens.css">
+<link rel="stylesheet" href="assets/css/app.css">
+</head>
+<body>
+<div id="shell" data-active="agent-monitor" data-crumbs='[{"label":"平台功能"},{"label":"Agent管理","href":"agents.html"},{"label":"智能客服 Agent","href":"agent-detail.html"},{"label":"运行监控"}]'>
+
+  <div class="page-head">
+    <div>
+      <div class="row" style="gap:10px;margin-bottom:4px">
+        <a class="btn btn-quiet btn-sm" href="agent-detail.html"><span class="i i-arrow-left"></span>返回详情</a>
+        <span class="badge badge-live">运行中</span>
+        <span class="tag tag-blue">v1.3</span>
+      </div>
+      <h1>运行监控</h1>
+      <p class="lede">实时跟踪智能客服 Agent 的调用量、延迟与错误分布。数据每 30 秒刷新，支持按时间窗口查看。</p>
+    </div>
+    <div class="page-actions">
+      <select class="select" aria-label="时间窗口" style="width:150px"><option>最近 24 小时</option><option>最近 7 天</option><option>最近 30 天</option></select>
+      <button class="btn btn-ghost" type="button" data-toast="监控数据已刷新"><span class="i i-refresh"></span>刷新</button>
+    </div>
+  </div>
+
+  <section class="kpi-strip">
+    <div class="kpi">
+      <div class="kpi-label"><span class="i i-activity"></span>累计调用量</div>
+      <div class="kpi-value num">12,847</div>
+      <div class="kpi-foot"><span class="delta delta-up"><span class="i i-arrow-up"></span>12.5%</span><span>较昨日</span></div>
+      <svg class="kpi-spark" viewBox="0 0 84 30" fill="none" aria-hidden="true"><polyline points="0,24 14,20 28,22 42,14 56,16 70,10 84,5" stroke="#2E6BE6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label"><span class="i i-check"></span>成功率</div>
+      <div class="kpi-value num">98.5<span class="unit">%</span></div>
+      <div class="kpi-foot"><span class="delta delta-up"><span class="i i-arrow-up"></span>0.6%</span><span>较昨日</span></div>
+      <svg class="kpi-spark" viewBox="0 0 84 30" fill="none" aria-hidden="true"><polyline points="0,16 14,12 28,14 42,9 56,11 70,7 84,6" stroke="#0E9F8A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label"><span class="i i-clock"></span>P95 延迟</div>
+      <div class="kpi-value num">2.1<span class="unit">s</span></div>
+      <div class="kpi-foot"><span class="delta delta-down"><span class="i i-arrow-down"></span>0.2s</span><span>较昨日</span></div>
+      <svg class="kpi-spark" viewBox="0 0 84 30" fill="none" aria-hidden="true"><polyline points="0,8 14,10 28,14 42,12 56,18 70,16 84,21" stroke="#5B93F0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label"><span class="i i-x"></span>错误数</div>
+      <div class="kpi-value num">14</div>
+      <div class="kpi-foot"><span class="delta delta-up"><span class="i i-arrow-up"></span>3</span><span>较昨日</span></div>
+      <svg class="kpi-spark" viewBox="0 0 84 30" fill="none" aria-hidden="true"><polyline points="0,22 14,24 28,20 42,22 56,16 70,18 84,12" stroke="#C2851A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </div>
+  </section>
+
+  <section class="grid grid-12">
+    <div class="col-8 panel panel-flush">
+      <div class="panel-head">
+        <div><h2>调用量与延迟趋势</h2><div class="sub">最近 24 小时 · 按小时聚合</div></div>
+        <div class="chart-legend">
+          <span class="legend-key">调用量</span>
+          <span class="legend-key legend-key--soft">P95 延迟</span>
+        </div>
+      </div>
+      <div class="panel-body" style="padding:14px 18px 8px">
+        <svg class="chart" viewBox="0 0 760 240" role="img" aria-label="最近 24 小时调用量与延迟趋势">
+          <defs>
+            <linearGradient id="mon-area" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#2E6BE6" stop-opacity="0.22"/>
+              <stop offset="100%" stop-color="#2E6BE6" stop-opacity="0"/>
+            </linearGradient>
+          </defs>
+          <g stroke="#E4EDF9" stroke-width="1">
+            <line x1="44" y1="30" x2="744" y2="30"/>
+            <line x1="44" y1="76" x2="744" y2="76"/>
+            <line x1="44" y1="122" x2="744" y2="122"/>
+            <line x1="44" y1="168" x2="744" y2="168"/>
+            <line x1="44" y1="214" x2="744" y2="214"/>
+          </g>
+          <g fill="#8598B5" font-size="11" text-anchor="end">
+            <text x="34" y="34">1.2k</text>
+            <text x="34" y="80">900</text>
+            <text x="34" y="126">600</text>
+            <text x="34" y="172">300</text>
+            <text x="34" y="218">0</text>
+          </g>
+          <path d="M44,196 L74,186 L104,172 L134,178 L164,150 L194,142 L224,120 L254,132 L284,104 L314,96 L344,110 L374,82 L404,74 L434,90 L464,70 L494,58 L524,66 L554,48 L584,44 L614,60 L644,52 L674,38 L704,46 L744,34 L744,214 L44,214 Z" fill="url(#mon-area)"/>
+          <polyline points="44,196 74,186 104,172 134,178 164,150 194,142 224,120 254,132 284,104 314,96 344,110 374,82 404,74 434,90 464,70 494,58 524,66 554,48 584,44 614,60 644,52 674,38 704,46 744,34" fill="none" stroke="#2E6BE6" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <polyline points="44,150 74,156 104,146 134,150 164,136 194,140 224,128 254,134 284,118 314,122 344,112 374,116 404,104 434,110 464,98 494,102 524,92 554,96 584,86 614,90 644,80 674,84 704,76 744,72" fill="none" stroke="#B9D4F8" stroke-width="1.8" stroke-dasharray="5 5" stroke-linecap="round" stroke-linejoin="round"/>
+          <g fill="#8598B5" font-size="11" text-anchor="middle">
+            <text x="44" y="234">00:00</text><text x="194" y="234">06:00</text><text x="374" y="234">12:00</text><text x="554" y="234">18:00</text><text x="744" y="234">24:00</text>
+          </g>
+          <circle cx="674" cy="38" r="4" fill="#2E6BE6" stroke="#fff" stroke-width="2"/>
+        </svg>
+      </div>
+      <div class="def-grid" style="border-radius:0;border-left:0;border-right:0;border-bottom:0;border-top:1px solid var(--line-soft)">
+        <div class="def-item"><div class="def-k">峰值时段</div><div class="def-v num">20:00–21:00</div></div>
+        <div class="def-item"><div class="def-k">峰值调用</div><div class="def-v num">1,180 次</div></div>
+        <div class="def-item"><div class="def-k">平均延迟</div><div class="def-v num">820ms</div></div>
+        <div class="def-item"><div class="def-k">平均 Token / 次</div><div class="def-v num">1,104</div></div>
+      </div>
+    </div>
+
+    <div class="col-4 stack">
+      <div class="panel">
+        <div class="panel-head"><div><h2>实例状态</h2><div class="sub">当前运行实例</div></div><span class="badge badge-live">2 / 2 在线</span></div>
+        <div class="panel-body">
+          <div class="list">
+            <div class="list-item">
+              <span class="sev sev-ok"></span>
+              <div><div class="list-title">agent-runtime-01</div><div class="list-sub">并发 24 / 50 · CPU 38% · 内存 1.2GB</div></div>
+              <span class="list-time">健康</span>
+            </div>
+            <div class="list-item">
+              <span class="sev sev-ok"></span>
+              <div><div class="list-title">agent-runtime-02</div><div class="list-sub">并发 16 / 50 · CPU 31% · 内存 1.1GB</div></div>
+              <span class="list-time">健康</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head"><div><h2>延迟分布</h2><div class="sub">最近 24 小时</div></div></div>
+        <div class="panel-body stack" style="gap:14px">
+          <div><div class="meter-row"><span class="m-name">P50</span><span class="m-val num">680ms</span></div><div class="progress progress--teal"><span style="width:34%"></span></div></div>
+          <div><div class="meter-row"><span class="m-name">P90</span><span class="m-val num">1.6s</span></div><div class="progress progress--sky"><span style="width:54%"></span></div></div>
+          <div><div class="meter-row"><span class="m-name">P95</span><span class="m-val num">2.1s</span></div><div class="progress progress--sky"><span style="width:66%"></span></div></div>
+          <div><div class="meter-row"><span class="m-name">P99</span><span class="m-val num">3.8s</span></div><div class="progress progress--amber"><span style="width:88%"></span></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="grid grid-12">
+    <div class="col-7 panel panel-flush">
+      <div class="panel-head">
+        <div><h2>异常记录</h2><div class="sub">最近 10 条错误与超时</div></div>
+        <a class="link small" href="conversations.html">查看相关会话</a>
+      </div>
+      <div class="table-wrap">
+        <table class="table">
+          <thead><tr><th>时间</th><th>错误类型</th><th>摘要</th><th>耗时</th><th>状态</th></tr></thead>
+          <tbody>
+            <tr>
+              <td class="num small muted">12-18 13:42:10</td>
+              <td><span class="tag tag-amber">工具超时</span></td>
+              <td><div class="cell-title">search_order 响应超时（5.0s）</div><div class="cell-sub">会话 conv_9f3a21 · 已自动重试成功</div></td>
+              <td class="num">5.0s</td>
+              <td><span class="badge badge-warn">已恢复</span></td>
+            </tr>
+            <tr>
+              <td class="num small muted">12-18 12:18:03</td>
+              <td><span class="tag tag-amber">模型限流</span></td>
+              <td><div class="cell-title">OpenAI 429 Rate limit，已切换备用模型重试</div><div class="cell-sub">会话 conv_8c1b02</div></td>
+              <td class="num">1.8s</td>
+              <td><span class="badge badge-warn">已恢复</span></td>
+            </tr>
+            <tr>
+              <td class="num small muted">12-18 10:05:47</td>
+              <td><span class="tag tag-amber">知识库检索失败</span></td>
+              <td><div class="cell-title">向量索引短暂不可用</div><div class="cell-sub">自动降级为无检索回答</div></td>
+              <td class="num">2.4s</td>
+              <td><span class="badge badge-idle">已处理</span></td>
+            </tr>
+            <tr>
+              <td class="num small muted">12-18 08:31:22</td>
+              <td><span class="tag tag-amber">请求超时</span></td>
+              <td><div class="cell-title">模型响应超过 10s 超时阈值</div><div class="cell-sub">会话 conv_7a2e11</div></td>
+              <td class="num">10.0s</td>
+              <td><span class="badge badge-warn">已恢复</span></td>
+            </tr>
+            <tr>
+              <td class="num small muted">12-17 22:14:09</td>
+              <td><span class="tag tag-amber">输入过长</span></td>
+              <td><div class="cell-title">上下文超过 128K，已自动截断历史消息</div><div class="cell-sub">会话 conv_5d9c31</div></td>
+              <td class="num">0.4s</td>
+              <td><span class="badge badge-idle">已处理</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="col-5 panel">
+      <div class="panel-head">
+        <div><h2>流量来源</h2><div class="sub">按接入渠道统计</div></div>
+      </div>
+      <div class="panel-body stack" style="gap:16px">
+        <div>
+          <div class="meter-row"><span class="m-name">官网在线客服</span><span class="m-val num">6,412 · 49.9%</span></div>
+          <div class="progress progress--sky"><span style="width:50%"></span></div>
+        </div>
+        <div>
+          <div class="meter-row"><span class="m-name">App 帮助中心</span><span class="m-val num">4,120 · 32.1%</span></div>
+          <div class="progress progress--sky"><span style="width:32%"></span></div>
+        </div>
+        <div>
+          <div class="meter-row"><span class="m-name">OpenAPI</span><span class="m-val num">1,560 · 12.1%</span></div>
+          <div class="progress progress--teal"><span style="width:12%"></span></div>
+        </div>
+        <div>
+          <div class="meter-row"><span class="m-name">内部调试</span><span class="m-val num">755 · 5.9%</span></div>
+          <div class="progress progress--amber"><span style="width:6%"></span></div>
+        </div>
+        <div class="divider"></div>
+        <div class="row-between">
+          <span class="small muted">告警规则</span>
+          <a class="link small" href="system-alerts.html">配置阈值</a>
+        </div>
+        <div class="callout">
+          <span class="i i-bell"></span>
+          <span>错误率超过 5% 或 P95 延迟超过 5s 将触发告警，通知渠道为企业微信与邮件。</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/shell.js"></script>
+</body>
+</html>

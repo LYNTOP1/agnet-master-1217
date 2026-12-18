@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>权限管理 · 辰光 Agent</title>
+<link rel="stylesheet" href="assets/css/tokens.css">
+<link rel="stylesheet" href="assets/css/app.css">
+</head>
+<body>
+<div id="shell" data-active="permissions" data-crumbs='[{"label":"系统设置"},{"label":"系统管理"},{"label":"权限管理"}]'>
+
+  <div class="page-head">
+    <div>
+      <h1>权限管理</h1>
+      <p class="lede">权限码采用「模块:动作」格式，全部 46 条内置权限由代码中的 <span class="perm-code">Perm</span> 常量统一派生，不可在界面删除。</p>
+    </div>
+    <div class="page-actions">
+      <button class="btn btn-ghost" type="button" data-toast="已从 Perm 常量同步权限码" data-toast-tone="ok"><span class="i i-refresh"></span>同步权限码</button>
+      <button class="btn btn-primary" type="button" data-toast="内置权限码由代码维护，不支持界面新增"><span class="i i-plus"></span>新增权限码</button>
+    </div>
+  </div>
+
+  <section class="kpi-strip">
+    <div class="kpi"><div class="kpi-label"><span class="i i-lock"></span>权限码总数</div><div class="kpi-value num">46</div><div class="kpi-foot"><span class="muted">9 个业务模块</span></div></div>
+    <div class="kpi"><div class="kpi-label"><span class="i i-check"></span>标准动作码</div><div class="kpi-value num">29</div><div class="kpi-foot"><span class="muted">read / create / update / delete</span></div></div>
+    <div class="kpi"><div class="kpi-label"><span class="i i-sparkle"></span>特殊动作码</div><div class="kpi-value num">17</div><div class="kpi-foot"><span class="muted">publish / control / upload 等</span></div></div>
+    <div class="kpi"><div class="kpi-label"><span class="i i-shield"></span>高危权限码</div><div class="kpi-value num">4</div><div class="kpi-foot"><span class="muted">仅 admin 角色持有</span></div></div>
+  </section>
+
+  <div class="callout mb-18" style="margin-bottom:18px">
+    <span class="i i-shield"></span>
+    <span>权限码格式为 <span class="perm-code">模块:动作</span>，不使用通配符。「拥有全部权限」由用户表的 <span class="perm-code">is_superuser</span> 标志表达，<span class="perm-code">auth</span> 与 <span class="perm-code">captcha</span> 模块登录前可访问，不设权限码。</span>
+  </div>
+
+  <div class="panel panel-flush">
+    <div class="panel-head">
+      <div><h2>权限码清单</h2><div class="sub">按模块分组 · 内置不可删除</div></div>
+      <div class="toolbar" style="padding:0">
+        <div class="searchbox"><span class="i i-search"></span><input type="search" placeholder="搜索权限码或名称" data-filter="#perm-table" aria-label="搜索权限码"></div>
+      </div>
+    </div>
+    <div class="table-wrap">
+      <table class="table" id="perm-table">
+        <thead><tr><th>模块</th><th>权限码</th><th>名称</th><th>类型</th><th>标识</th><th>操作</th></tr></thead>
+        <tbody>
+          <tr><td rowspan="5"><strong>用户</strong><div class="tiny muted">user</div></td><td><span class="perm-code">user:read</span></td><td>查看用户</td><td><span class="tag">标准动作</span></td><td><span class="badge badge-idle">内置</span></td><td><div class="row-actions"><button class="act" type="button" disabled><span class="i i-trash"></span>不可删除</button></div></td></tr>
+          <tr><td><span class="perm-code">user:create</span></td><td>创建用户</td><td><span class="tag">标准动作</span></td><td><span class="badge badge-idle">内置</span></td><td><div class="row-actions"><button class="act" type="button" disabled><span class="i i-trash"></span>不可删除</button></div></td></tr>
+          <tr><td><span class="perm-code">user:update</span></td><td>编辑用户</td><td><span class="tag">标准动作</span></td><td><span class="badge badge-idle">内置</span></td><td><div class="row-actions"><button class="act" type="button" disabled><span class="i i-trash"></span>不可删除</button></div></td></tr>
+          <tr><td><span class="perm-code">user:delete</span></td><td>删除用户</td><td><span class="tag">标准动作</span></td><td><span class="badge badge-idle">内置</span></td><td><div class="row-actions"><button class="act" type="button" disabled><span class="i i-trash"></span>不可删除</button></div></td></tr>
+          <tr><td><span class="perm-code">user:assign_role</span></td><td>分配角色</td><td><span class="tag tag-amber">高危</span></td><td><span class="badge badge-idle">内置</span></td><td><div class="row-actions"><button class="act" type="button" disabled><span class="i i-trash"></span>不可删除</button></div></td></tr>
+
+          <tr><td rowspan="5"><strong>角色</strong><div class="tiny muted">role</div></td><td><span class="perm-code">role:read</span></td><td>查看角色</td><td><span class="tag">标准动作</span></td><td><span class="badge badge-idle">内置</span></td><td><div class="row-actions"><button class="act" type="button" disabled><span class="i i-trash"></span>不可删除</button></div></td></tr>
+          <tr><td><span class="perm-code">role:create</span></td><td>创建角色</td><td><span class="tag">标准动作</span></td><td><span class="badge badge-idle">内置</span></td><td><div class="row-actions"><button class="act" type="button" disabled><span class="i i-trash"></span>不可删除</button></div></td></tr>
+          <tr><td><span class="perm-code">role:update</span></td><td>编辑角色</td><td><span class="tag">标准动作</span></td><td><span class="badge badge-idle">内置</span></td><td><div class="row-actions"><button class="act" type="button" disabled><span class="i i-trash"></span>不可删除</button></div></td></tr>
+          <tr><td><span class="perm-code">role:delete</span></td><td>删除角色</td><td><span class="tag">标准动作</span></td><td><span class="badge badge-idle">内置</span></td><td><div class="row-actions"><button class="act" type="button" disabled><span class="i i-trash"></span>不可删除</button></div></td></tr>
+          <tr><td><span class="perm-code">role:assign_permission</span></td><td>分配角色权限</td><td><span class="tag tag-amber">高危</span></td><td><span class="badge badge-idle">内置</span></td><td><div class="row-actions"><button class="act" type="button" disabled><span class="i i-trash"></span>不可删除</button></div></td></tr>
+
+          <tr><td rowspan="4"><strong>权限</strong><div class="tiny muted">permission</div></td><td><span class="perm-code">permission:read</span></td><td>查看权限</td><td><span class="tag">标准动作</span></td><td><span class="badge badge-idle">内置</span></td><td><div class="row-actions"><button class="act" type="button" disabled><span class="i i-trash"></span>不可删除</button></div></td></tr>
+          <tr><td><span class="perm-code">permission:create</span></td><td>创建权限</td><td><span class="tag tag-amber">高危</span></td><td><span class="badge badge-idle">内置</span></td><td><div class="row-actions"><button class="act" type="button" disabled><span class="i i-trash"></span>不可删除</button></div></td></tr>
+          <tr><td><span class="perm-code">permission:update</span></td><td>编辑权限</td><td><span class="tag">标准动作</span></td><td><span class="badge badge-idle">内置</span></td><td><div class="row-actions"><button class="act" type="button" disabled><span class="i i-trash"></span>不可删除</button></div></td></tr>
+          <tr><td><span class="perm-code">permission:delete</span></td><td>删除权限</td><td><span class="tag">标准动作</span></td><td><span class="badge badge-idle">内置</span></td><td><div class="row-actions"><button class="act" type="button" disabled><span class="i i-trash"></span>不可删除</button></div></td></tr>
+
+          <tr><td rowspan="6"><strong>Agent</strong><div class="tiny muted">agent</div></td><td><span class="perm-code">agent:read</span></td><td>查看 Agent</td><td><span class="tag">标准动作</span></td><td><span class="badge badge-idle">内置</span></td><td><div class="row-actions"><button class="act" type="button" disabled><span class="i i-trash"></span>不可删除</button></div></td></tr>
+          <tr><td><span class="perm-code">agent:create</span></td><td>创建 Agent</td><td><span class="tag">标准动作</span></td><td><span class="badge badge-idle">内置</span></td><td><div class="row-actions"><button class="act" type="button" disabled><span class="i i-trash"></span>不可删除</button></div></td></tr>
+          <tr><td><span class="perm-code">agent:update</span></td><td>编辑 Agent</td><td><span class="tag">标准动作</span></td><td><span class="badge badge-idle">内置</span></td><td><div class="row-actions"><button class="act" type="button" disabled><span class="i i-trash"></span>不可删除</button></div></td></tr>
+          <tr><td><span class="perm-code">agent:delete</span></td><td>删除 Agent</td><td><span class="tag">标准动作</span></td><td><span class="badge badge-idle">内置</span></td><td><div class="row-actions"><button class="act" type="button" disabled><span class="i i-trash"></span>不可删除</button></div></td></tr>
+          <tr><td><span class="perm-code">agent:publish</span></td><td>发布 / 回滚版本</td><td><span class="tag tag-blue">特殊动作</span></td><td><span class="badge badge-idle">内置</span></td><td><div class="row-actions"><button class="act" type="button" disabled><span class="i i-trash"></span>不可删除</button></div></td></tr>
+          <tr><td><span class="perm-code">agent:control</span></td><td>启动 / 停止 Agent</td><td><span class="tag tag-blue">特殊动作</span></td><td><span class="badge badge-idle">内置</span></td><td><div class="row-actions"><button class="act" type="button" disabled><span class="i i-trash"></span>不可删除</button></div></td></tr>
+
+          <tr><td rowspan="5"><strong>Prompt</strong><div class="tiny muted">prompt</div></td><td><span class="perm-code">prompt:read</span></td><td>查看 Prompt</td><td><span class="tag">标准动作</span></td><td><span class="badge badge-idle">内置</span></td><td><div class="row-actions"><button class="act" type="button" disabled><span class="i i-trash"></span>不可删除</button></div></td></tr>
+          <tr><td><span class="perm-code">prompt:create</span></td><td>创建 Prompt</td><td><span class="tag">标准动作</span></td><td><span class="badge badge-idle">内置</span></td><td><div class="row-actions"><button class="act" type="button" disabled><span class="i i-trash"></span>不可删除</button></div></td></tr>
+          <tr><td><span class="perm-code">prompt:update</span></td><td>编辑 Prompt</td><td><span class="tag">标准动作</span></td><td><span class="badge badge-idle">内置</span></td><td><div class="row-actions"><button class="act" type="button" disabled><span class="i i-trash"></span>不可删除</button></div></td></tr>
+          <tr><td><span class="perm-code">prompt:delete</span></td><td>删除 Prompt</td><td><span class="tag">标准动作</span></td><td><span class="badge badge-idle">内置</span></td><td><div class="row-actions"><button class="act" type="button" disabled><span class="i i-trash"></span>不可删除</button></div></td></tr>
+          <tr><td><span class="perm-code">prompt:publish</span></td><td>发布 / 回滚 Prompt</td><td><span class="tag tag-blue">特殊动作</span></td><td><span class="badge badge-idle">内置</span></td><td><div class="row-actions"><button class="act" type="button" disabled><span class="i i-trash"></span>不可删除</button></div></td></tr>
+
+          <tr><td rowspan="4"><strong>模型</strong><div class="tiny muted">model</div></td><td><span class="perm-code">model:read</span></td><td>查看模型</td><td><span class="tag">标准动作</span></td><td><span class="badge badge-idle">内置</span></td><td><div class="row-actions"><button class="act" type="button" disabled><span class="i i-trash"></span>不可删除</button></div></td></tr>
+          <tr><td><span class="perm-code">model:create</span></td><td>创建模型</td><td><span class="tag">标准动作</span></td><td><span class="badge badge-idle">内置</span></td><td><div class="row-actions"><button class="act" type="button" disabled><span class="i i-trash"></span>不可删除</button></div></td></tr>
+          <tr><td><span class="perm-code">model:update</span></td><td>编辑模型</td><td><span class="tag">标准动作</span></td><td><span class="badge badge-idle">内置</span></td><td><div class="row-actions"><button class="act" type="button" disabled><span class="i i-trash"></span>不可删除</button></div></td></tr>
+          <tr><td><span class="perm-code">model:delete</span></td><td>删除模型</td><td><span class="tag">标准动作</span></td><td><span class="badge badge-idle">内置</span></td><td><div class="row-actions"><button class="act" type="button" disabled><span class="i i-trash"></span>不可删除</button></div></td></tr>
+
+          <tr><td rowspan="5"><strong>供应商</strong><div class="tiny muted">provider</div></td><td><span class="perm-code">provider:read</span></td><td>查看供应商</td><td><span class="tag">标准动作</span></td><td><span class="badge badge-idle">内置</span></td><td><div class="row-actions"><button class="act" type="button" disabled><span class="i i-trash"></span>不可删除</button></div></td></tr>
+          <tr><td><span class="perm-code">provider:create</span></td><td>创建供应商</td><td><span class="tag">标准动作</span></td><td><span class="badge badge-idle">内置</span></td><td><div class="row-actions"><button class="act" type="button" disabled><span class="i i-trash"></span>不可删除</button></div></td></tr>
+          <tr><td><span class="perm-code">provider:update</span></td><td>编辑供应商</td><td><span class="tag">标准动作</span></td><td><span class="badge badge-idle">内置</span></td><td><div class="row-actions"><button class="act" type="button" disabled><span class="i i-trash"></span>不可删除</button></div></td></tr>
+          <tr><td><span class="perm-code">provider:delete</span></td><td>删除供应商</td><td><span class="tag">标准动作</span></td><td><span class="badge badge-idle">内置</span></td><td><div class="row-actions"><button class="act" type="button" disabled><span class="i i-trash"></span>不可删除</button></div></td></tr>
+          <tr><td><span class="perm-code">provider:test</span></td><td>连接测试</td><td><span class="tag tag-blue">特殊动作</span></td><td><span class="badge badge-idle">内置</span></td><td><div class="row-actions"><button class="act" type="button" disabled><span class="i i-trash"></span>不可删除</button></div></td></tr>
+
+          <tr><td rowspan="6"><strong>知识库</strong><div class="tiny muted">knowledge</div></td><td><span class="perm-code">knowledge:read</span></td><td>查看知识库</td><td><span class="tag">标准动作</span></td><td><span class="badge badge-idle">内置</span></td><td><div class="row-actions"><button class="act" type="button" disabled><span class="i i-trash"></span>不可删除</button></div></td></tr>
+          <tr><td><span class="perm-code">knowledge:create</span></td><td>创建知识库</td><td><span class="tag">标准动作</span></td><td><span class="badge badge-idle">内置</span></td><td><div class="row-actions"><button class="act" type="button" disabled><span class="i i-trash"></span>不可删除</button></div></td></tr>
+          <tr><td><span class="perm-code">knowledge:update</span></td><td>编辑知识库</td><td><span class="tag">标准动作</span></td><td><span class="badge badge-idle">内置</span></td><td><div class="row-actions"><button class="act" type="button" disabled><span class="i i-trash"></span>不可删除</button></div></td></tr>
+          <tr><td><span class="perm-code">knowledge:delete</span></td><td>删除知识库</td><td><span class="tag">标准动作</span></td><td><span class="badge badge-idle">内置</span></td><td><div class="row-actions"><button class="act" type="button" disabled><span class="i i-trash"></span>不可删除</button></div></td></tr>
+          <tr><td><span class="perm-code">knowledge:upload</span></td><td>上传 / 删除 / 重试文档</td><td><span class="tag tag-blue">特殊动作</span></td><td><span class="badge badge-idle">内置</span></td><td><div class="row-actions"><button class="act" type="button" disabled><span class="i i-trash"></span>不可删除</button></div></td></tr>
+          <tr><td><span class="perm-code">knowledge:segment</span></td><td>编辑 / 删除分段</td><td><span class="tag tag-blue">特殊动作</span></td><td><span class="badge badge-idle">内置</span></td><td><div class="row-actions"><button class="act" type="button" disabled><span class="i i-trash"></span>不可删除</button></div></td></tr>
+
+          <tr><td rowspan="6"><strong>工具</strong><div class="tiny muted">tool</div></td><td><span class="perm-code">tool:read</span></td><td>查看工具</td><td><span class="tag">标准动作</span></td><td><span class="badge badge-idle">内置</span></td><td><div class="row-actions"><button class="act" type="button" disabled><span class="i i-trash"></span>不可删除</button></div></td></tr>
+          <tr><td><span class="perm-code">tool:create</span></td><td>创建工具</td><td><span class="tag">标准动作</span></td><td><span class="badge badge-idle">内置</span></td><td><div class="row-actions"><button class="act" type="button" disabled><span class="i i-trash"></span>不可删除</button></div></td></tr>
+          <tr><td><span class="perm-code">tool:update</span></td><td>编辑工具</td><td><span class="tag">标准动作</span></td><td><span class="badge badge-idle">内置</span></td><td><div class="row-actions"><button class="act" type="button" disabled><span class="i i-trash"></span>不可删除</button></div></td></tr>
+          <tr><td><span class="perm-code">tool:delete</span></td><td>删除工具</td><td><span class="tag">标准动作</span></td><td><span class="badge badge-idle">内置</span></td><td><div class="row-actions"><button class="act" type="button" disabled><span class="i i-trash"></span>不可删除</button></div></td></tr>
+          <tr><td><span class="perm-code">tool:toggle</span></td><td>启用 / 禁用工具</td><td><span class="tag tag-blue">特殊动作</span></td><td><span class="badge badge-idle">内置</span></td><td><div class="row-actions"><button class="act" type="button" disabled><span class="i i-trash"></span>不可删除</button></div></td></tr>
+          <tr><td><span class="perm-code">tool:test</span></td><td>调用测试</td><td><span class="tag tag-blue">特殊动作</span></td><td><span class="badge badge-idle">内置</span></td><td><div class="row-actions"><button class="act" type="button" disabled><span class="i i-trash"></span>不可删除</button></div></td></tr>
+
+          <tr data-filter-empty style="display:none"><td colspan="6" class="align-center muted" style="padding:28px">没有匹配的权限码</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="panel-foot">
+      <span class="small muted">显示 <span data-visible-count="#perm-table">46</span> 条 · 共 46 条权限码</span>
+      <div class="pagination"><button class="page-btn is-active" type="button">1</button></div>
+    </div>
+  </div>
+
+</div>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/shell.js"></script>
+</body>
+</html>

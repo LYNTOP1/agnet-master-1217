@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>在线调试 · 辰光 Agent</title>
+<link rel="stylesheet" href="assets/css/tokens.css">
+<link rel="stylesheet" href="assets/css/app.css">
+</head>
+<body>
+<div id="shell" data-active="agent-test" data-crumbs='[{"label":"平台功能"},{"label":"Agent管理","href":"agents.html"},{"label":"智能客服 Agent","href":"agent-detail.html"},{"label":"在线调试"}]'>
+
+  <div class="page-head">
+    <div>
+      <div class="row" style="gap:10px;margin-bottom:4px">
+        <a class="btn btn-quiet btn-sm" href="agent-detail.html"><span class="i i-arrow-left"></span>返回详情</a>
+        <span class="tag tag-blue">v1.3</span>
+        <span class="badge badge-live">调试模式</span>
+      </div>
+      <h1>在线调试</h1>
+      <p class="lede">直接与智能客服 Agent 对话，查看检索命中、工具调用与 Token 消耗。调试记录不会进入生产对话日志。</p>
+    </div>
+    <div class="page-actions">
+      <button class="btn btn-ghost" type="button" data-toast="会话已重置"><span class="i i-refresh"></span>重置会话</button>
+      <button class="btn btn-primary" type="button" data-toast="测试结果已保存为评测用例" data-toast-tone="ok"><span class="i i-save"></span>保存为评测用例</button>
+    </div>
+  </div>
+
+  <div class="grid grid-12">
+    <div class="col-8">
+      <div class="panel panel-flush" style="display:flex;flex-direction:column;min-height:640px">
+        <div class="panel-head">
+          <div>
+            <h2>会话窗口</h2>
+            <div class="sub">智能客服 Agent · GPT-4o · 已绑定 2 个知识库、2 个工具</div>
+          </div>
+          <div class="segmented" data-segment>
+            <button type="button" class="is-active">流式输出</button>
+            <button type="button">对比模式</button>
+          </div>
+        </div>
+        <div class="panel-body chat" style="flex:1;padding:20px 22px">
+          <div class="msg msg--user">
+            <div class="msg-bubble">你好，我的订单 A20391 显示已发货，但物流两天没更新了，能帮我查一下吗？</div>
+          </div>
+          <div class="msg">
+            <span class="msg-avatar"><span class="i i-bot"></span></span>
+            <div>
+              <div class="msg-bubble">
+                已为您查询订单 <strong>A20391</strong>：<br>
+                · 当前状态：已发货（12-16 09:12 从上海仓发出）<br>
+                · 承运商：顺丰速运 · 运单号 SF1382•••••421<br>
+                · 最新轨迹：12-16 21:40 到达杭州转运中心<br>
+                物流信息通常会在 24–48 小时内更新，建议再等待一天。如明天仍无更新，您可以回复「转人工」，我为您创建工单跟进。
+              </div>
+              <div class="msg-meta">智能客服 Agent · 1,024 tokens · 860ms · 2 次工具调用</div>
+            </div>
+          </div>
+          <div class="msg msg--user">
+            <div class="msg-bubble">如果我明天要申请退款，流程是怎样的？</div>
+          </div>
+          <div class="msg">
+            <span class="msg-avatar"><span class="i i-bot"></span></span>
+            <div>
+              <div class="msg-bubble">
+                订单签收后 7 天内可申请退款，流程如下：<br>
+                1. 进入「我的订单」选择对应订单，点击「申请退款」；<br>
+                2. 填写退款原因并选择退回方式；<br>
+                3. 审核通过后，款项将在 3–5 个工作日原路退回。<br>
+                如果商品存在质量问题，运费由平台承担。需要我帮您预填退款申请吗？
+              </div>
+              <div class="msg-meta">智能客服 Agent · 1,286 tokens · 1.1s · 检索命中「客服问答库」2 条</div>
+            </div>
+          </div>
+        </div>
+        <div style="border-top:1px solid var(--line-soft);padding:14px 18px">
+          <div class="row" style="align-items:flex-end;gap:10px">
+            <textarea class="textarea" rows="2" placeholder="输入测试消息，Enter 发送，Shift + Enter 换行…" aria-label="测试消息"></textarea>
+            <button class="btn btn-primary" type="button" data-toast="已发送测试消息（演示环境）" style="height:44px"><span class="i i-play"></span>发送</button>
+          </div>
+          <div class="row-between" style="margin-top:8px">
+            <span class="tiny muted">调试会话保留 24 小时</span>
+            <span class="tiny muted">本次累计：3 轮 · 3,210 tokens · ¥0.18</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-4 stack">
+      <div class="panel">
+        <div class="panel-head"><div><h2>调试参数</h2><div class="sub">仅对本次调试生效</div></div></div>
+        <div class="panel-body stack" style="gap:14px">
+          <div class="field">
+            <label for="dbg-model">模型</label>
+            <select class="select" id="dbg-model">
+              <option>GPT-4o · 当前生产版本</option>
+              <option>GPT-4o-mini · 低成本对比</option>
+              <option>Claude-3.5-Sonnet · 效果对比</option>
+            </select>
+          </div>
+          <div>
+            <div class="meter-row"><span class="m-name">Temperature</span><span class="m-val num">0.3</span></div>
+            <div class="progress"><span style="width:30%"></span></div>
+          </div>
+          <div>
+            <div class="meter-row"><span class="m-name">检索 TopK</span><span class="m-val num">5</span></div>
+            <div class="progress progress--sky"><span style="width:50%"></span></div>
+          </div>
+          <label class="row-between" style="cursor:pointer">
+            <span><span class="strong">显示检索片段</span><span class="small muted" style="display:block">在右侧展示命中的知识库分段</span></span>
+            <span class="switch is-on" role="switch" aria-checked="true"></span>
+          </label>
+          <label class="row-between" style="cursor:pointer">
+            <span><span class="strong">允许工具调用</span><span class="small muted" style="display:block">search_order / create_ticket</span></span>
+            <span class="switch is-on" role="switch" aria-checked="true"></span>
+          </label>
+          <label class="row-between" style="cursor:pointer">
+            <span><span class="strong">记录调试日志</span><span class="small muted" style="display:block">保存到调试历史</span></span>
+            <span class="switch" role="switch" aria-checked="false"></span>
+          </label>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <div><h2>调用链</h2><div class="sub">最近一轮执行过程</div></div>
+          <span class="tag tag-teal">成功</span>
+        </div>
+        <div class="panel-body">
+          <div class="trace">
+            <div class="trace-item is-ok">
+              <div class="list-title">检索知识库</div>
+              <div class="list-sub">客服问答库 命中 2 条 · 最高相似度 0.86</div>
+            </div>
+            <div class="trace-item is-ok">
+              <div class="list-title">调用工具 search_order</div>
+              <div class="list-sub">入参 {"order_id":"A20391"} · 214ms</div>
+            </div>
+            <div class="trace-item is-ok">
+              <div class="list-title">生成回答</div>
+              <div class="list-sub">GPT-4o · 输出 286 tokens · 1.1s</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head"><div><h2>命中的知识片段</h2><div class="sub">来源：客服问答库</div></div></div>
+        <div class="panel">
+          <div class="list">
+            <div class="list-item">
+              <span class="sev sev-info"></span>
+              <div>
+                <div class="list-title">退款政策与操作流程</div>
+                <div class="list-sub">签收后 7 天内可申请退款，审核通过后 3–5 个工作日原路退回…</div>
+                <div class="row" style="margin-top:6px"><span class="tag tag-blue">相似度 0.86</span><span class="tag">文档 #42</span></div>
+              </div>
+            </div>
+            <div class="list-item">
+              <span class="sev sev-info"></span>
+              <div>
+                <div class="list-title">质量问题退货运费说明</div>
+                <div class="list-sub">因商品质量问题产生的退货运费由平台承担，用户需保留物流凭证…</div>
+                <div class="row" style="margin-top:6px"><span class="tag tag-blue">相似度 0.81</span><span class="tag">文档 #57</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/shell.js"></script>
+</body>
+</html>

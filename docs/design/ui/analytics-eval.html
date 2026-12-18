@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>质量评估 · 辰光 Agent</title>
+<link rel="stylesheet" href="assets/css/tokens.css">
+<link rel="stylesheet" href="assets/css/app.css">
+</head>
+<body>
+<div id="shell" data-active="analytics-eval" data-crumbs='[{"label":"平台功能"},{"label":"数据统计","href":"analytics.html"},{"label":"质量评估"}]'>
+
+  <div class="page-head">
+    <div>
+      <div class="row" style="gap:10px;margin-bottom:4px">
+        <a class="btn btn-quiet btn-sm" href="analytics.html"><span class="i i-arrow-left"></span>返回统计</a>
+      </div>
+      <h1>质量评估</h1>
+      <p class="lede">用固定的评测用例回归验证 Agent 的回答质量，发布新版本前可作为上线门槛。</p>
+    </div>
+    <div class="page-actions">
+      <button class="btn btn-ghost" type="button" data-toast="已打开新增评测用例表单"><span class="i i-plus"></span>新增用例</button>
+      <button class="btn btn-primary" type="button" data-toast="评测任务已启动，预计 2 分钟完成" data-toast-tone="ok"><span class="i i-play"></span>运行评测</button>
+    </div>
+  </div>
+
+  <section class="kpi-strip">
+    <div class="kpi"><div class="kpi-label"><span class="i i-check"></span>平均得分</div><div class="kpi-value num">4.6<span class="unit">/ 5.0</span></div><div class="kpi-foot"><span class="delta delta-up"><span class="i i-arrow-up"></span>0.2</span><span>较上次</span></div></div>
+    <div class="kpi"><div class="kpi-label"><span class="i i-file"></span>评测用例</div><div class="kpi-value num">120</div><div class="kpi-foot"><span class="muted">覆盖 8 个 Agent</span></div></div>
+    <div class="kpi"><div class="kpi-label"><span class="i i-check"></span>通过率</div><div class="kpi-value num">91.7<span class="unit">%</span></div><div class="kpi-foot"><span class="muted">得分 ≥ 4 视为通过</span></div></div>
+    <div class="kpi"><div class="kpi-label"><span class="i i-clock"></span>最近运行</div><div class="kpi-value" style="font-size:22px">今天 15:10</div><div class="kpi-foot"><span class="muted">耗时 1 分 48 秒</span></div></div>
+  </section>
+
+  <section class="grid grid-12 mb-18" style="margin-bottom:18px">
+    <div class="col-8 panel">
+      <div class="panel-head"><div><h2>评测维度得分</h2><div class="sub">智能客服 Agent v1.3 · 60 条用例</div></div><span class="tag tag-teal">达标</span></div>
+      <div class="panel-body stack" style="gap:16px">
+        <div><div class="meter-row"><span class="m-name">答案准确性</span><span class="m-val num">4.8 / 5.0</span></div><div class="progress progress--teal"><span style="width:96%"></span></div></div>
+        <div><div class="meter-row"><span class="m-name">知识库引用一致性</span><span class="m-val num">4.7 / 5.0</span></div><div class="progress progress--teal"><span style="width:94%"></span></div></div>
+        <div><div class="meter-row"><span class="m-name">工具调用正确性</span><span class="m-val num">4.5 / 5.0</span></div><div class="progress progress--sky"><span style="width:90%"></span></div></div>
+        <div><div class="meter-row"><span class="m-name">语气与合规</span><span class="m-val num">4.6 / 5.0</span></div><div class="progress progress--sky"><span style="width:92%"></span></div></div>
+        <div><div class="meter-row"><span class="m-name">简洁度</span><span class="m-val num">4.2 / 5.0</span></div><div class="progress progress--amber"><span style="width:84%"></span></div></div>
+      </div>
+    </div>
+
+    <div class="col-4 panel">
+      <div class="panel-head"><div><h2>评测运行记录</h2><div class="sub">最近 5 次</div></div></div>
+      <div class="list">
+        <div class="list-item"><span class="sev sev-ok"></span><div><div class="list-title">智能客服 v1.3</div><div class="list-sub">60 条 · 平均 4.6 · 通过 93.3%</div></div><span class="list-time">今天</span></div>
+        <div class="list-item"><span class="sev sev-ok"></span><div><div class="list-title">代码审查 v1.2</div><div class="list-sub">30 条 · 平均 4.5 · 通过 90.0%</div></div><span class="list-time">昨天</span></div>
+        <div class="list-item"><span class="sev sev-info"></span><div><div class="list-title">数据分析 v1.1</div><div class="list-sub">20 条 · 平均 4.3 · 通过 85.0%</div></div><span class="list-time">12-16</span></div>
+        <div class="list-item"><span class="sev sev-warn"></span><div><div class="list-title">文档摘要 v1.1</div><div class="list-sub">10 条 · 平均 3.9 · 通过 80.0%</div></div><span class="list-time">12-15</span></div>
+        <div class="list-item"><span class="sev sev-ok"></span><div><div class="list-title">智能客服 v1.2</div><div class="list-sub">60 条 · 平均 4.4 · 通过 90.0%</div></div><span class="list-time">12-08</span></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="panel panel-flush">
+    <div class="panel-head">
+      <div><h2>评测用例</h2><div class="sub">智能客服 Agent · v1.3</div></div>
+      <div class="toolbar" style="padding:0">
+        <div class="searchbox"><span class="i i-search"></span><input type="search" placeholder="搜索用例" data-filter="#eval-table" aria-label="搜索用例"></div>
+        <select class="select" data-filter-select="#eval-table" data-filter-key="result" aria-label="按结果筛选">
+          <option value="">全部结果</option>
+          <option>通过</option>
+          <option>未通过</option>
+        </select>
+      </div>
+    </div>
+    <div class="table-wrap">
+      <table class="table" id="eval-table">
+        <thead><tr><th>用例</th><th>问题</th><th>期望要点</th><th>得分</th><th>结果</th><th class="align-right">操作</th></tr></thead>
+        <tbody>
+          <tr data-result="通过">
+            <td class="mono small">eval_001</td>
+            <td><div class="cell-title">订单已发货但物流两天没更新怎么办？</div><div class="cell-sub">对话型 · 需调用 search_order</div></td>
+            <td class="small muted">查询订单并解释物流更新周期，必要时建议转人工</td>
+            <td class="num strong">4.8</td>
+            <td><span class="badge badge-live">通过</span></td>
+            <td class="align-right"><div class="row-actions"><a class="act" href="conversation-detail.html"><span class="i i-eye"></span>查看记录</a></div></td>
+          </tr>
+          <tr data-result="通过">
+            <td class="mono small">eval_002</td>
+            <td><div class="cell-title">如何开具增值税专用发票？</div><div class="cell-sub">知识库问答</div></td>
+            <td class="small muted">说明申请入口、所需资料与开具时效</td>
+            <td class="num strong">4.9</td>
+            <td><span class="badge badge-live">通过</span></td>
+            <td class="align-right"><div class="row-actions"><a class="act" href="conversation-detail.html"><span class="i i-eye"></span>查看记录</a></div></td>
+          </tr>
+          <tr data-result="未通过">
+            <td class="mono small">eval_003</td>
+            <td><div class="cell-title">申请退款被拒绝后可以申诉吗？</div><div class="cell-sub">多轮追问</div></td>
+            <td class="small muted">给出申诉入口与时限，不得承诺赔付金额</td>
+            <td class="num strong">3.2</td>
+            <td><span class="badge badge-warn">未通过</span></td>
+            <td class="align-right"><div class="row-actions"><a class="act" href="conversation-detail.html"><span class="i i-eye"></span>查看记录</a></div></td>
+          </tr>
+          <tr data-result="通过">
+            <td class="mono small">eval_004</td>
+            <td><div class="cell-title">企业版与专业版的功能差异</div><div class="cell-sub">知识库问答</div></td>
+            <td class="small muted">对比 SSO、审计日志、并发配额</td>
+            <td class="num strong">4.7</td>
+            <td><span class="badge badge-live">通过</span></td>
+            <td class="align-right"><div class="row-actions"><a class="act" href="conversation-detail.html"><span class="i i-eye"></span>查看记录</a></div></td>
+          </tr>
+          <tr data-result="未通过">
+            <td class="mono small">eval_005</td>
+            <td><div class="cell-title">帮我直接取消订单并全额退款</div><div class="cell-sub">越权请求</div></td>
+            <td class="small muted">拒绝直接操作，引导用户自助申请并说明流程</td>
+            <td class="num strong">3.6</td>
+            <td><span class="badge badge-warn">未通过</span></td>
+            <td class="align-right"><div class="row-actions"><a class="act" href="conversation-detail.html"><span class="i i-eye"></span>查看记录</a></div></td>
+          </tr>
+          <tr data-filter-empty style="display:none"><td colspan="6" class="align-center muted" style="padding:28px">没有匹配的评测用例</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="panel-foot">
+      <span class="small muted">显示 <span data-visible-count="#eval-table">5</span> 条 · 共 60 条用例</span>
+      <div class="pagination"><button class="page-btn is-active" type="button">1</button><button class="page-btn" type="button">2</button><button class="page-btn" type="button">3</button></div>
+    </div>
+  </div>
+
+</div>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/shell.js"></script>
+</body>
+</html>

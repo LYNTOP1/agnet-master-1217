@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>会话详情 · 辰光 Agent</title>
+<link rel="stylesheet" href="assets/css/tokens.css">
+<link rel="stylesheet" href="assets/css/app.css">
+</head>
+<body>
+<div id="shell" data-active="conversation-detail" data-crumbs='[{"label":"平台功能"},{"label":"对话日志","href":"conversations.html"},{"label":"会话 conv_9f3a21"}]'>
+
+  <div class="page-head">
+    <div>
+      <div class="row" style="gap:10px;margin-bottom:4px">
+        <a class="btn btn-quiet btn-sm" href="conversations.html"><span class="i i-arrow-left"></span>返回列表</a>
+        <span class="badge badge-live">正常</span>
+        <span class="tag tag-blue">官网客服</span>
+      </div>
+      <h1>会话 conv_9f3a21</h1>
+      <p class="lede">用户 u_1024 与 <a class="link" href="agent-detail.html">智能客服 Agent</a>（v1.3）的对话记录，2026-12-18 13:42:10 开始，持续 46 秒。</p>
+    </div>
+    <div class="page-actions">
+      <button class="btn btn-ghost" type="button" data-toast="会话已导出为 JSON"><span class="i i-download"></span>导出会话</button>
+      <a class="btn btn-primary" href="agent-test.html"><span class="i i-play"></span>复现调试</a>
+    </div>
+  </div>
+
+  <section class="kpi-strip">
+    <div class="kpi"><div class="kpi-label"><span class="i i-chat"></span>对话轮次</div><div class="kpi-value num">3</div><div class="kpi-foot"><span class="muted">用户 2 条 / 助手 2 条</span></div></div>
+    <div class="kpi"><div class="kpi-label"><span class="i i-cpu"></span>Token 消耗</div><div class="kpi-value num">620</div><div class="kpi-foot"><span class="muted">输入 412 / 输出 208</span></div></div>
+    <div class="kpi"><div class="kpi-label"><span class="i i-clock"></span>平均延迟</div><div class="kpi-value num">740<span class="unit">ms</span></div><div class="kpi-foot"><span class="muted">P95 1.2s</span></div></div>
+    <div class="kpi"><div class="kpi-label"><span class="i i-tool"></span>工具调用</div><div class="kpi-value num">1</div><div class="kpi-foot"><span class="muted">search_order 成功</span></div></div>
+  </section>
+
+  <div class="grid grid-12">
+    <div class="col-8 panel panel-flush">
+      <div class="panel-head"><div><h2>对话记录</h2><div class="sub">按时间顺序还原</div></div><span class="small muted">GPT-4o · 1,286 字符上下文</span></div>
+      <div class="panel-body chat" style="padding:20px 22px">
+        <div class="msg msg--user">
+          <div class="msg-bubble">你好，我的订单 A20391 显示已发货，但物流两天没更新了，能帮我查一下吗？</div>
+          <div class="msg-meta">13:42:10 · 用户 u_1024</div>
+        </div>
+        <div class="msg">
+          <span class="msg-avatar"><span class="i i-bot"></span></span>
+          <div>
+            <div class="msg-bubble">已为您查询订单 <strong>A20391</strong>：<br>· 当前状态：已发货（12-16 09:12 从上海仓发出）<br>· 承运商：顺丰速运 · 运单号 SF1382•••••421<br>· 最新轨迹：12-16 21:40 到达杭州转运中心<br>物流信息通常会在 24–48 小时内更新，建议再等待一天。如明天仍无更新，您可以回复「转人工」，我为您创建工单跟进。</div>
+            <div class="msg-meta">13:42:11 · 740ms · 调用工具 search_order · 410 tokens</div>
+          </div>
+        </div>
+        <div class="msg msg--user">
+          <div class="msg-bubble">如果明天还是要申请退款，流程是怎样的？</div>
+          <div class="msg-meta">13:42:40 · 用户 u_1024</div>
+        </div>
+        <div class="msg">
+          <span class="msg-avatar"><span class="i i-bot"></span></span>
+          <div>
+            <div class="msg-bubble">订单签收后 7 天内可申请退款，流程如下：<br>1. 进入「我的订单」选择对应订单，点击「申请退款」；<br>2. 填写退款原因并选择退回方式；<br>3. 审核通过后，款项将在 3–5 个工作日原路退回。<br>如果商品存在质量问题，运费由平台承担。需要我帮您预填退款申请吗？</div>
+            <div class="msg-meta">13:42:41 · 1.1s · 检索命中「客服问答库」2 条 · 210 tokens</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-4 stack">
+      <div class="panel">
+        <div class="panel-head"><div><h2>调用链</h2><div class="sub">首轮请求</div></div><span class="tag tag-teal">成功</span></div>
+        <div class="panel-body">
+          <div class="trace">
+            <div class="trace-item is-ok"><div class="list-title">检索知识库</div><div class="list-sub">客服问答库命中 1 条 · 相似度 0.83</div></div>
+            <div class="trace-item is-ok"><div class="list-title">调用工具 search_order</div><div class="list-sub">入参 {"order_id":"A20391"} · 214ms</div></div>
+            <div class="trace-item is-ok"><div class="list-title">生成回答</div><div class="list-sub">GPT-4o · 输出 286 tokens · 520ms</div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head"><div><h2>会话信息</h2></div></div>
+        <div class="panel-body">
+          <div class="def-grid">
+            <div class="def-item"><div class="def-k">会话 ID</div><div class="def-v mono" style="font-size:12px">conv_9f3a21</div></div>
+            <div class="def-item"><div class="def-k">Agent</div><div class="def-v"><a class="link" href="agent-detail.html">智能客服 Agent v1.3</a></div></div>
+            <div class="def-item"><div class="def-k">用户</div><div class="def-v">u_1024</div></div>
+            <div class="def-item"><div class="def-k">渠道</div><div class="def-v">官网在线客服</div></div>
+            <div class="def-item"><div class="def-k">费用</div><div class="def-v num">¥0.036</div></div>
+            <div class="def-item"><div class="def-k">结束原因</div><div class="def-v">用户超时未回复</div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="callout">
+        <span class="i i-sparkle"></span>
+        <span>可点击「复现调试」把该问题带入 <a class="link" href="agent-test.html">在线调试</a> 中，对照当前版本验证回答。</span>
+      </div>
+    </div>
+  </div>
+
+</div>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/shell.js"></script>
+</body>
+</html>

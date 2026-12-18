@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>知识库 · 辰光 Agent</title>
+<link rel="stylesheet" href="assets/css/tokens.css">
+<link rel="stylesheet" href="assets/css/app.css">
+</head>
+<body>
+<div id="shell" data-active="knowledge" data-crumbs='[{"label":"平台功能"},{"label":"知识库"}]'>
+
+  <div class="page-head">
+    <div>
+      <h1>知识库</h1>
+      <p class="lede">集中管理机构文档与问答语料，自动切分并生成向量索引，供 Agent 检索增强回答。</p>
+    </div>
+    <div class="page-actions">
+      <button class="btn btn-ghost" type="button" data-toast="索引重建任务已提交"><span class="i i-refresh"></span>重建索引</button>
+      <button class="btn btn-primary" type="button" data-toast="已打开新建知识库表单（演示环境）"><span class="i i-plus"></span>新建知识库</button>
+    </div>
+  </div>
+
+  <section class="kpi-strip">
+    <div class="kpi">
+      <div class="kpi-label"><span class="i i-book"></span>知识库</div>
+      <div class="kpi-value num">3</div>
+      <div class="kpi-foot"><span class="muted">全部已索引</span></div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label"><span class="i i-file"></span>文档数</div>
+      <div class="kpi-value num">214</div>
+      <div class="kpi-foot"><span class="delta delta-up"><span class="i i-arrow-up"></span>12</span><span>本周新增</span></div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label"><span class="i i-layers"></span>分段数</div>
+      <div class="kpi-value num">4,138</div>
+      <div class="kpi-foot"><span class="muted">平均 19 段 / 文档</span></div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label"><span class="i i-search"></span>近 7 日检索</div>
+      <div class="kpi-value num">9,462</div>
+      <div class="kpi-foot"><span class="muted">命中率 86.4%</span></div>
+    </div>
+  </section>
+
+  <section class="grid grid-4 mb-18" style="display:grid;margin-bottom:18px">
+    <div class="panel">
+      <div class="panel-head">
+        <div><h2>客服问答库</h2><div class="sub">售前售后高频问题</div></div>
+        <span class="badge badge-live">已索引</span>
+      </div>
+      <div class="panel-body stack" style="gap:12px">
+        <div class="def-grid">
+          <div class="def-item"><div class="def-k">文档</div><div class="def-v num">42</div></div>
+          <div class="def-item"><div class="def-k">分段</div><div class="def-v num">1,286</div></div>
+        </div>
+        <div><div class="meter-row"><span class="m-name">索引进度</span><span class="m-val num">100%</span></div><div class="progress progress--teal"><span style="width:100%"></span></div></div>
+        <div class="small muted">引用 Agent：智能客服 Agent、工单处理 Agent</div>
+        <div class="row" style="gap:8px">
+          <a class="btn btn-ghost btn-sm" href="knowledge-detail.html"><span class="i i-eye"></span>查看详情</a>
+          <button class="btn btn-ghost btn-sm" type="button" data-toast="检索测试已打开"><span class="i i-search"></span>检索测试</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head">
+        <div><h2>产品文档库</h2><div class="sub">产品手册与 API 文档</div></div>
+        <span class="badge badge-live">已索引</span>
+      </div>
+      <div class="panel-body stack" style="gap:12px">
+        <div class="def-grid">
+          <div class="def-item"><div class="def-k">文档</div><div class="def-v num">156</div></div>
+          <div class="def-item"><div class="def-k">分段</div><div class="def-v num">2,340</div></div>
+        </div>
+        <div><div class="meter-row"><span class="m-name">索引进度</span><span class="m-val num">100%</span></div><div class="progress progress--teal"><span style="width:100%"></span></div></div>
+        <div class="small muted">引用 Agent：智能客服 Agent、文档摘要 Agent</div>
+        <div class="row" style="gap:8px">
+          <a class="btn btn-ghost btn-sm" href="knowledge-detail.html"><span class="i i-eye"></span>查看详情</a>
+          <button class="btn btn-ghost btn-sm" type="button" data-toast="检索测试已打开"><span class="i i-search"></span>检索测试</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head">
+        <div><h2>售后知识库</h2><div class="sub">退换货、维修与赔付政策</div></div>
+        <span class="badge badge-live">已索引</span>
+      </div>
+      <div class="panel-body stack" style="gap:12px">
+        <div class="def-grid">
+          <div class="def-item"><div class="def-k">文档</div><div class="def-v num">16</div></div>
+          <div class="def-item"><div class="def-k">分段</div><div class="def-v num">512</div></div>
+        </div>
+        <div><div class="meter-row"><span class="m-name">索引进度</span><span class="m-val num">100%</span></div><div class="progress progress--teal"><span style="width:100%"></span></div></div>
+        <div class="small muted">引用 Agent：工单处理 Agent</div>
+        <div class="row" style="gap:8px">
+          <a class="btn btn-ghost btn-sm" href="knowledge-detail.html"><span class="i i-eye"></span>查看详情</a>
+          <button class="btn btn-ghost btn-sm" type="button" data-toast="检索测试已打开"><span class="i i-search"></span>检索测试</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel" style="border-style:dashed;display:grid;place-items:center;text-align:center">
+      <div class="stack" style="gap:10px;align-items:center">
+        <span class="cell-icon"><span class="i i-plus"></span></span>
+        <div class="strong">新建知识库</div>
+        <div class="small muted">上传文档后自动切分与向量化</div>
+        <button class="btn btn-soft btn-sm" type="button" data-toast="已打开新建知识库表单（演示环境）"><span class="i i-plus"></span>新建</button>
+      </div>
+    </div>
+  </section>
+
+  <div class="panel panel-flush">
+    <div class="panel-head">
+      <div><h2>最近入库文档</h2><div class="sub">按更新时间倒序</div></div>
+      <div class="toolbar" style="padding:0">
+        <div class="searchbox"><span class="i i-search"></span><input type="search" placeholder="搜索文档名称" data-filter="#doc-table" aria-label="搜索文档"></div>
+        <select class="select" data-filter-select="#doc-table" data-filter-key="kb" aria-label="按知识库筛选">
+          <option value="">全部知识库</option>
+          <option>客服问答库</option>
+          <option>产品文档库</option>
+          <option>售后知识库</option>
+        </select>
+      </div>
+    </div>
+    <div class="table-wrap">
+      <table class="table" id="doc-table">
+        <thead>
+          <tr><th>文档</th><th>所属知识库</th><th>分段数</th><th>大小</th><th>上传人</th><th>更新时间</th><th>状态</th></tr>
+        </thead>
+        <tbody>
+          <tr data-kb="客服问答库">
+            <td><div class="cell-main"><span class="cell-icon"><span class="i i-file"></span></span><div><div class="cell-title"><a href="knowledge-detail.html">退款政策与操作流程.md</a></div><div class="cell-sub">Markdown · 3,210 字</div></div></div></td>
+            <td>客服问答库</td>
+            <td class="num">28</td>
+            <td class="num">126 KB</td>
+            <td>zhangsan</td>
+            <td class="num small muted">今天 15:42</td>
+            <td><span class="badge badge-live">已索引</span></td>
+          </tr>
+          <tr data-kb="产品文档库">
+            <td><div class="cell-main"><span class="cell-icon"><span class="i i-file"></span></span><div><div class="cell-title"><a href="knowledge-detail.html">API 接入指南 v2.4.pdf</a></div><div class="cell-sub">PDF · 48 页</div></div></div></td>
+            <td>产品文档库</td>
+            <td class="num">164</td>
+            <td class="num">2.4 MB</td>
+            <td>admin</td>
+            <td class="num small muted">今天 11:20</td>
+            <td><span class="badge badge-live">已索引</span></td>
+          </tr>
+          <tr data-kb="售后知识库">
+            <td><div class="cell-main"><span class="cell-icon"><span class="i i-file"></span></span><div><div class="cell-title"><a href="knowledge-detail.html">质量问题退换货细则.docx</a></div><div class="cell-sub">Word · 5,800 字</div></div></div></td>
+            <td>售后知识库</td>
+            <td class="num">46</td>
+            <td class="num">310 KB</td>
+            <td>lisi</td>
+            <td class="num small muted">昨天 17:05</td>
+            <td><span class="badge badge-live">已索引</span></td>
+          </tr>
+          <tr data-kb="客服问答库">
+            <td><div class="cell-main"><span class="cell-icon"><span class="i i-file"></span></span><div><div class="cell-title"><a href="knowledge-detail.html">发票开具常见问题.csv</a></div><div class="cell-sub">CSV · 120 条问答</div></div></div></td>
+            <td>客服问答库</td>
+            <td class="num">120</td>
+            <td class="num">64 KB</td>
+            <td>zhangsan</td>
+            <td class="num small muted">12-16 09:30</td>
+            <td><span class="badge badge-live">已索引</span></td>
+          </tr>
+          <tr data-kb="产品文档库">
+            <td><div class="cell-main"><span class="cell-icon"><span class="i i-file"></span></span><div><div class="cell-title"><a href="knowledge-detail.html">发布说明 2026-12.md</a></div><div class="cell-sub">Markdown · 1,800 字</div></div></div></td>
+            <td>产品文档库</td>
+            <td class="num">18</td>
+            <td class="num">42 KB</td>
+            <td>admin</td>
+            <td class="num small muted">12-15 14:12</td>
+            <td><span class="badge badge-warn">切分中</span></td>
+          </tr>
+          <tr data-filter-empty style="display:none"><td colspan="7" class="align-center muted" style="padding:28px">没有匹配的文档</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="panel-foot">
+      <span class="small muted">共 <span data-visible-count="#doc-table">5</span> 条文档</span>
+      <div class="pagination">
+        <button class="page-btn" type="button" disabled><span class="i i-chev-right" style="transform:rotate(180deg)"></span></button>
+        <button class="page-btn is-active" type="button">1</button>
+        <button class="page-btn" type="button"><span class="i i-chev-right"></span></button>
+      </div>
+    </div>
+  </div>
+
+</div>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/shell.js"></script>
+</body>
+</html>

@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>对话日志 · 辰光 Agent</title>
+<link rel="stylesheet" href="assets/css/tokens.css">
+<link rel="stylesheet" href="assets/css/app.css">
+</head>
+<body>
+<div id="shell" data-active="conversations" data-crumbs='[{"label":"平台功能"},{"label":"对话日志"}]'>
+
+  <div class="page-head">
+    <div>
+      <h1>对话日志</h1>
+      <p class="lede">查看 Agent 与用户的全部会话记录，支持按 Agent、状态与关键词筛选，点击进入可查看完整消息与调用链。</p>
+    </div>
+    <div class="page-actions">
+      <button class="btn btn-ghost" type="button" data-toast="日志导出任务已提交"><span class="i i-download"></span>导出日志</button>
+      <button class="btn btn-ghost" type="button" data-toast="列表已刷新"><span class="i i-refresh"></span>刷新</button>
+    </div>
+  </div>
+
+  <section class="kpi-strip">
+    <div class="kpi"><div class="kpi-label"><span class="i i-chat"></span>今日会话</div><div class="kpi-value num">1,284</div><div class="kpi-foot"><span class="delta delta-up"><span class="i i-arrow-up"></span>8.2%</span><span>较昨日</span></div></div>
+    <div class="kpi"><div class="kpi-label"><span class="i i-check"></span>正常完成</div><div class="kpi-value num">1,262</div><div class="kpi-foot"><span class="muted">占比 98.3%</span></div></div>
+    <div class="kpi"><div class="kpi-label"><span class="i i-clock"></span>平均轮次</div><div class="kpi-value num">3.4</div><div class="kpi-foot"><span class="muted">平均时长 46s</span></div></div>
+    <div class="kpi"><div class="kpi-label"><span class="i i-x"></span>异常会话</div><div class="kpi-value num">22</div><div class="kpi-foot"><span class="muted">超时 / 工具失败</span></div></div>
+  </section>
+
+  <div class="panel panel-flush">
+    <div class="panel-head">
+      <div><h2>会话列表</h2><div class="sub">按开始时间倒序</div></div>
+      <div class="toolbar" style="padding:0">
+        <div class="searchbox"><span class="i i-search"></span><input type="search" placeholder="搜索用户提问或会话 ID" data-filter="#conv-table" aria-label="搜索会话"></div>
+        <select class="select" data-filter-select="#conv-table" data-filter-key="agent" aria-label="按 Agent 筛选">
+          <option value="">全部 Agent</option>
+          <option>智能客服 Agent</option>
+          <option>代码审查 Agent</option>
+          <option>工单处理 Agent</option>
+          <option>数据分析 Agent</option>
+        </select>
+        <select class="select" data-filter-select="#conv-table" data-filter-key="status" aria-label="按状态筛选">
+          <option value="">全部状态</option>
+          <option>正常</option>
+          <option>转人工</option>
+          <option>异常</option>
+        </select>
+      </div>
+    </div>
+    <div class="table-wrap">
+      <table class="table" id="conv-table">
+        <thead>
+          <tr><th>会话</th><th>Agent</th><th>渠道</th><th>轮次</th><th>Token</th><th>耗时</th><th>状态</th><th>开始时间</th></tr>
+        </thead>
+        <tbody>
+          <tr data-agent="智能客服 Agent" data-status="正常">
+            <td><div class="cell-main"><span class="cell-icon"><span class="i i-chat"></span></span><div><div class="cell-title"><a href="conversation-detail.html">订单 A20391 物流到哪了？</a></div><div class="cell-sub mono">conv_9f3a21 · 用户 u_1024</div></div></div></td>
+            <td><a class="link" href="agent-detail.html">智能客服 Agent</a></td>
+            <td><span class="tag tag-blue">官网客服</span></td>
+            <td class="num">3</td>
+            <td class="num">620</td>
+            <td class="num">740ms</td>
+            <td><span class="badge badge-live">正常</span></td>
+            <td class="num small muted">2 分钟前</td>
+          </tr>
+          <tr data-agent="智能客服 Agent" data-status="正常">
+            <td><div class="cell-main"><span class="cell-icon"><span class="i i-chat"></span></span><div><div class="cell-title"><a href="conversation-detail.html">如何开具增值税专用发票？</a></div><div class="cell-sub mono">conv_8c1b02 · 用户 u_2048</div></div></div></td>
+            <td><a class="link" href="agent-detail.html">智能客服 Agent</a></td>
+            <td><span class="tag tag-blue">App 帮助中心</span></td>
+            <td class="num">2</td>
+            <td class="num">410</td>
+            <td class="num">690ms</td>
+            <td><span class="badge badge-live">正常</span></td>
+            <td class="num small muted">8 分钟前</td>
+          </tr>
+          <tr data-agent="工单处理 Agent" data-status="转人工">
+            <td><div class="cell-main"><span class="cell-icon"><span class="i i-chat"></span></span><div><div class="cell-title"><a href="conversation-detail.html">退款申请被拒绝，要求人工处理</a></div><div class="cell-sub mono">conv_7a2e11 · 用户 u_3390</div></div></div></td>
+            <td><a class="link" href="agent-detail.html">工单处理 Agent</a></td>
+            <td><span class="tag tag-blue">官网客服</span></td>
+            <td class="num">5</td>
+            <td class="num">1,480</td>
+            <td class="num">1.4s</td>
+            <td><span class="badge badge-warn">转人工</span></td>
+            <td class="num small muted">22 分钟前</td>
+          </tr>
+          <tr data-agent="代码审查 Agent" data-status="正常">
+            <td><div class="cell-main"><span class="cell-icon"><span class="i i-code"></span></span><div><div class="cell-title"><a href="conversation-detail.html">审查 PR #482 的空指针风险</a></div><div class="cell-sub mono">conv_6d4c90 · OpenAPI</div></div></div></td>
+            <td><a class="link" href="agent-detail.html">代码审查 Agent</a></td>
+            <td><span class="tag tag-teal">OpenAPI</span></td>
+            <td class="num">4</td>
+            <td class="num">2,340</td>
+            <td class="num">2.1s</td>
+            <td><span class="badge badge-live">正常</span></td>
+            <td class="num small muted">35 分钟前</td>
+          </tr>
+          <tr data-agent="数据分析 Agent" data-status="异常">
+            <td><div class="cell-main"><span class="cell-icon"><span class="i i-chart"></span></span><div><div class="cell-title"><a href="conversation-detail.html">本月 GMV 环比变化的归因分析</a></div><div class="cell-sub mono">conv_5d9c31 · 用户 u_4821</div></div></div></td>
+            <td><a class="link" href="agent-detail.html">数据分析 Agent</a></td>
+            <td><span class="tag tag-blue">官网客服</span></td>
+            <td class="num">6</td>
+            <td class="num">3,860</td>
+            <td class="num">10.0s</td>
+            <td><span class="badge badge-warn">超时</span></td>
+            <td class="num small muted">1 小时前</td>
+          </tr>
+          <tr data-agent="智能客服 Agent" data-status="正常">
+            <td><div class="cell-main"><span class="cell-icon"><span class="i i-chat"></span></span><div><div class="cell-title"><a href="conversation-detail.html">企业版与专业版功能差异</a></div><div class="cell-sub mono">conv_4b7f28 · 用户 u_5102</div></div></div></td>
+            <td><a class="link" href="agent-detail.html">智能客服 Agent</a></td>
+            <td><span class="tag tag-blue">App 帮助中心</span></td>
+            <td class="num">4</td>
+            <td class="num">880</td>
+            <td class="num">1.1s</td>
+            <td><span class="badge badge-live">正常</span></td>
+            <td class="num small muted">1 小时前</td>
+          </tr>
+          <tr data-filter-empty style="display:none"><td colspan="8" class="align-center muted" style="padding:28px">没有匹配的会话</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="panel-foot">
+      <span class="small muted">共 <span data-visible-count="#conv-table">6</span> 条会话</span>
+      <div class="pagination">
+        <button class="page-btn" type="button" disabled><span class="i i-chev-right" style="transform:rotate(180deg)"></span></button>
+        <button class="page-btn is-active" type="button">1</button>
+        <button class="page-btn" type="button">2</button>
+        <button class="page-btn" type="button"><span class="i i-chev-right"></span></button>
+      </div>
+    </div>
+  </div>
+
+</div>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/shell.js"></script>
+</body>
+</html>

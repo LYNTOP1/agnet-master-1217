@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>工作台 · 辰光 Agent</title>
+<link rel="stylesheet" href="assets/css/tokens.css">
+<link rel="stylesheet" href="assets/css/app.css">
+</head>
+<body>
+<div id="shell" data-active="dashboard" data-crumbs='[{"label":"平台功能"},{"label":"工作台"}]'>
+
+  <div class="page-head">
+    <div>
+      <h1>工作台</h1>
+      <p class="lede">实时掌握平台调用、Token 消耗与 Agent 运行状态。数据截至 2026-12-18 09:40。</p>
+    </div>
+    <div class="page-actions">
+      <div class="segmented" data-segment>
+        <button type="button" class="is-active">今日</button>
+        <button type="button">7 天</button>
+        <button type="button">30 天</button>
+      </div>
+      <button class="btn btn-ghost" type="button" data-toast="报表已生成，可在下载中心查看"><span class="i i-download"></span>导出报表</button>
+    </div>
+  </div>
+
+  <!-- KPI 指标带 -->
+  <section class="kpi-strip" aria-label="核心指标">
+    <div class="kpi">
+      <div class="kpi-label"><span class="i i-activity"></span>今日调用量</div>
+      <div class="kpi-value num">12,847</div>
+      <div class="kpi-foot">
+        <span class="delta delta-up"><span class="i i-arrow-up"></span>12.5%</span>
+        <span>较昨日</span>
+      </div>
+      <svg class="kpi-spark" viewBox="0 0 84 30" fill="none" aria-hidden="true">
+        <polyline points="0,24 14,21 28,23 42,15 56,17 70,9 84,5" stroke="#2E6BE6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label"><span class="i i-cpu"></span>Token 消耗</div>
+      <div class="kpi-value num">2.34<span class="unit">M</span></div>
+      <div class="kpi-foot">
+        <span class="delta delta-up"><span class="i i-arrow-up"></span>8.3%</span>
+        <span>较昨日</span>
+      </div>
+      <svg class="kpi-spark" viewBox="0 0 84 30" fill="none" aria-hidden="true">
+        <polyline points="0,22 14,25 28,19 42,21 56,12 70,14 84,8" stroke="#2F9BD6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label"><span class="i i-chart"></span>费用估算</div>
+      <div class="kpi-value num">¥1,236<span class="unit">.40</span></div>
+      <div class="kpi-foot">
+        <span class="delta delta-up"><span class="i i-arrow-up"></span>5.2%</span>
+        <span>较昨日</span>
+      </div>
+      <svg class="kpi-spark" viewBox="0 0 84 30" fill="none" aria-hidden="true">
+        <polyline points="0,25 14,20 28,22 42,18 56,19 70,12 84,10" stroke="#5B93F0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label"><span class="i i-bot"></span>活跃 Agent</div>
+      <div class="kpi-value num">8<span class="unit">/ 12</span></div>
+      <div class="kpi-foot">
+        <span class="delta delta-down"><span class="i i-arrow-down"></span>1</span>
+        <span>较昨日</span>
+      </div>
+      <svg class="kpi-spark" viewBox="0 0 84 30" fill="none" aria-hidden="true">
+        <polyline points="0,10 14,8 28,12 42,9 56,14 70,11 84,16" stroke="#8FBAF7" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+  </section>
+
+  <!-- 趋势 + 资源 -->
+  <section class="grid grid-12 mb-18">
+    <div class="panel col-8 panel-flush">
+      <div class="panel-head">
+        <div>
+          <h2>调用量趋势</h2>
+          <div class="sub">近 7 天每日调用次数（单位：次）</div>
+        </div>
+        <div class="chart-legend">
+          <span class="legend-key">调用量</span>
+          <span class="legend-key legend-key--soft">移动均值</span>
+        </div>
+      </div>
+      <div class="panel-body" style="padding:14px 18px 8px">
+        <svg class="chart" viewBox="0 0 760 238" role="img" aria-label="近 7 天调用量趋势图">
+          <defs>
+            <linearGradient id="dash-area" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#2E6BE6" stop-opacity="0.22"/>
+              <stop offset="100%" stop-color="#2E6BE6" stop-opacity="0"/>
+            </linearGradient>
+          </defs>
+          <g stroke="#E4EDF9" stroke-width="1">
+            <line x1="44" y1="24" x2="744" y2="24"/>
+            <line x1="44" y1="76" x2="744" y2="76"/>
+            <line x1="44" y1="128" x2="744" y2="128"/>
+            <line x1="44" y1="180" x2="744" y2="180"/>
+            <line x1="44" y1="214" x2="744" y2="214"/>
+          </g>
+          <g fill="#93A9C4" font-size="11" font-family="Segoe UI, sans-serif" text-anchor="end">
+            <text x="36" y="28">16k</text>
+            <text x="36" y="80">12k</text>
+            <text x="36" y="132">8k</text>
+            <text x="36" y="184">4k</text>
+            <text x="36" y="218">0</text>
+          </g>
+          <g fill="#93A9C4" font-size="11" font-family="Segoe UI, sans-serif" text-anchor="middle">
+            <text x="76" y="232">12-12</text>
+            <text x="188" y="232">12-13</text>
+            <text x="300" y="232">12-14</text>
+            <text x="412" y="232">12-15</text>
+            <text x="524" y="232">12-16</text>
+            <text x="636" y="232">12-17</text>
+            <text x="738" y="232">12-18</text>
+          </g>
+          <path d="M76,154 C112,150 150,140 188,138 C226,136 262,146 300,142 C338,138 374,120 412,112 C450,104 488,108 524,98 C560,88 600,92 636,78 C672,64 706,60 738,52 L738,214 L76,214 Z" fill="url(#dash-area)"/>
+          <path d="M76,154 C112,150 150,140 188,138 C226,136 262,146 300,142 C338,138 374,120 412,112 C450,104 488,108 524,98 C560,88 600,92 636,78 C672,64 706,60 738,52" stroke="#C6DBFC" stroke-width="1.6" stroke-dasharray="5 5" fill="none"/>
+          <path d="M76,154 C112,150 150,140 188,138 C226,136 262,146 300,142 C338,138 374,120 412,112 C450,104 488,108 524,98 C560,88 600,92 636,78 C672,64 706,60 738,52" stroke="#2E6BE6" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+          <circle cx="738" cy="52" r="12" fill="#2E6BE6" opacity="0.12"/>
+          <circle cx="738" cy="52" r="4.5" fill="#2E6BE6" stroke="#fff" stroke-width="2"/>
+          <g font-family="Segoe UI, sans-serif" font-size="11.5" font-weight="700" fill="#fff">
+            <rect x="650" y="14" width="88" height="26" rx="7" fill="#0A1B33"/>
+            <text x="694" y="31" text-anchor="middle">12,847 次</text>
+          </g>
+          <g fill="#2E6BE6">
+            <circle cx="76" cy="154" r="3" fill="#fff" stroke="#2E6BE6" stroke-width="2"/>
+            <circle cx="188" cy="138" r="3" fill="#fff" stroke="#2E6BE6" stroke-width="2"/>
+            <circle cx="300" cy="142" r="3" fill="#fff" stroke="#2E6BE6" stroke-width="2"/>
+            <circle cx="412" cy="112" r="3" fill="#fff" stroke="#2E6BE6" stroke-width="2"/>
+            <circle cx="524" cy="98" r="3" fill="#fff" stroke="#2E6BE6" stroke-width="2"/>
+            <circle cx="636" cy="78" r="3" fill="#fff" stroke="#2E6BE6" stroke-width="2"/>
+          </g>
+        </svg>
+      </div>
+      <div class="def-grid" style="border-radius:0;border-left:0;border-right:0;border-bottom:0;border-top:1px solid var(--line-soft)">
+        <div class="def-item"><div class="def-k">7 日总调用</div><div class="def-v num">72,481</div></div>
+        <div class="def-item"><div class="def-k">日均调用</div><div class="def-v num">10,354</div></div>
+        <div class="def-item"><div class="def-k">峰值日</div><div class="def-v num">12-18</div></div>
+        <div class="def-item"><div class="def-k">平均成功率</div><div class="def-v num">97.2%</div></div>
+      </div>
+    </div>
+
+    <div class="panel col-4">
+      <div class="panel-head">
+        <div>
+          <h2>资源用量</h2>
+          <div class="sub">当前计费周期 12/01 – 12/31</div>
+        </div>
+        <a class="link small" href="system-settings.html">管理配额</a>
+      </div>
+      <div class="panel-body stack" style="gap:20px">
+        <div>
+          <div class="meter-row"><span class="m-name">Token 配额</span><span class="m-val num">7.8M / 10M · 78%</span></div>
+          <div class="progress"><span style="width:78%"></span></div>
+        </div>
+        <div>
+          <div class="meter-row"><span class="m-name">对象存储</span><span class="m-val num">6.2 GB / 10 GB · 62%</span></div>
+          <div class="progress progress--sky"><span style="width:62%"></span></div>
+        </div>
+        <div>
+          <div class="meter-row"><span class="m-name">并发请求</span><span class="m-val num">40 / 100 · 40%</span></div>
+          <div class="progress progress--teal"><span style="width:40%"></span></div>
+        </div>
+        <div class="divider" style="margin:2px 0"></div>
+        <div class="row-between">
+          <div>
+            <div class="tiny muted">预计本月费用</div>
+            <div class="strong num" style="font-size:19px;margin-top:2px">¥18,420.60</div>
+          </div>
+          <span class="badge badge-live">预算内</span>
+        </div>
+        <div class="callout">
+          <span class="i i-sparkle"></span>
+          <span>Token 配额按当前速率预计 12-27 用尽，建议提前调整上限。</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 排行榜 + 告警 -->
+  <section class="grid grid-12">
+    <div class="panel col-7 panel-flush">
+      <div class="panel-head">
+        <div>
+          <h2>Agent 调用排行</h2>
+          <div class="sub">近 7 天调用次数与成功率</div>
+        </div>
+        <a class="link small" href="agents.html">查看全部 Agent</a>
+      </div>
+      <div class="table-wrap">
+        <table class="table">
+          <thead>
+            <tr>
+              <th style="width:44px">#</th>
+              <th>Agent</th>
+              <th>调用量</th>
+              <th>成功率</th>
+              <th>状态</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="num muted">01</td>
+              <td>
+                <a class="cell-title" href="agent-detail.html">智能客服 Agent</a>
+                <div class="cell-sub">对话型 · GPT-4o</div>
+              </td>
+              <td>
+                <div class="num strong">12,847</div>
+                <div class="rank-bar" style="width:120px"><span style="width:100%"></span></div>
+              </td>
+              <td class="num">98.5%</td>
+              <td><span class="badge badge-live">运行中</span></td>
+            </tr>
+            <tr>
+              <td class="num muted">02</td>
+              <td>
+                <a class="cell-title" href="agent-detail.html">代码审查 Agent</a>
+                <div class="cell-sub">工具型 · Claude-3.5-Sonnet</div>
+              </td>
+              <td>
+                <div class="num strong">8,234</div>
+                <div class="rank-bar" style="width:120px"><span style="width:64%"></span></div>
+              </td>
+              <td class="num">97.1%</td>
+              <td><span class="badge badge-live">运行中</span></td>
+            </tr>
+            <tr>
+              <td class="num muted">03</td>
+              <td>
+                <a class="cell-title" href="agent-detail.html">数据分析 Agent</a>
+                <div class="cell-sub">分析型 · GPT-4o</div>
+              </td>
+              <td>
+                <div class="num strong">5,632</div>
+                <div class="rank-bar" style="width:120px"><span style="width:44%"></span></div>
+              </td>
+              <td class="num">95.2%</td>
+              <td><span class="badge badge-live">运行中</span></td>
+            </tr>
+            <tr>
+              <td class="num muted">04</td>
+              <td>
+                <a class="cell-title" href="agent-detail.html">翻译助手 Agent</a>
+                <div class="cell-sub">创作型 · Qwen-72B-Chat</div>
+              </td>
+              <td>
+                <div class="num strong">4,521</div>
+                <div class="rank-bar" style="width:120px"><span style="width:35%"></span></div>
+              </td>
+              <td class="num">99.1%</td>
+              <td><span class="badge badge-idle">已停止</span></td>
+            </tr>
+            <tr>
+              <td class="num muted">05</td>
+              <td>
+                <a class="cell-title" href="agent-detail.html">内容生成 Agent</a>
+                <div class="cell-sub">创作型 · GPT-4o</div>
+              </td>
+              <td>
+                <div class="num strong">3,876</div>
+                <div class="rank-bar" style="width:120px"><span style="width:30%"></span></div>
+              </td>
+              <td class="num">92.8%</td>
+              <td><span class="badge badge-live">运行中</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="panel col-5 panel-flush">
+      <div class="panel-head">
+        <div>
+          <h2>最近告警</h2>
+          <div class="sub">近 24 小时 · 3 条待处理</div>
+        </div>
+        <a class="link small" href="system-alerts.html">告警规则</a>
+      </div>
+      <div class="list">
+        <div class="list-item">
+          <span class="sev sev-warn"></span>
+          <div>
+            <div class="list-title">文档摘要 Agent 错误率上升至 11.5%</div>
+            <div class="list-sub">阈值 5% · 最近 30 分钟触发 23 次</div>
+          </div>
+          <span class="list-time">12 分钟前</span>
+        </div>
+        <div class="list-item">
+          <span class="sev sev-warn"></span>
+          <div>
+            <div class="list-title">Token 配额使用率达到 78%</div>
+            <div class="list-sub">当前周期剩余 2.2M Token</div>
+          </div>
+          <span class="list-time">1 小时前</span>
+        </div>
+        <div class="list-item">
+          <span class="sev sev-info"></span>
+          <div>
+            <div class="list-title">知识库「产品文档库」索引重建完成</div>
+            <div class="list-sub">共处理 128 个文档 · 2,340 个分段</div>
+          </div>
+          <span class="list-time">3 小时前</span>
+        </div>
+        <div class="list-item">
+          <span class="sev sev-ok"></span>
+          <div>
+            <div class="list-title">模型供应商 OpenAI 连接健康检查通过</div>
+            <div class="list-sub">平均延迟 620ms · 可用率 100%</div>
+          </div>
+          <span class="list-time">5 小时前</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/shell.js"></script>
+</body>
+</html>

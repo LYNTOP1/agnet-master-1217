@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>工具管理 · 辰光 Agent</title>
+<link rel="stylesheet" href="assets/css/tokens.css">
+<link rel="stylesheet" href="assets/css/app.css">
+</head>
+<body>
+<div id="shell" data-active="tools" data-crumbs='[{"label":"平台功能"},{"label":"工具管理"}]'>
+
+  <div class="page-head">
+    <div>
+      <h1>工具管理</h1>
+      <p class="lede">定义 Agent 可调用的外部能力：HTTP API、Webhook 与内置工具，统一配置入参出参与超时重试策略。</p>
+    </div>
+    <div class="page-actions">
+      <button class="btn btn-ghost" type="button" data-toast="已全部检查工具连通性"><span class="i i-refresh"></span>连通性检查</button>
+      <button class="btn btn-primary" type="button" data-toast="已打开新建工具表单（演示环境）"><span class="i i-plus"></span>新建工具</button>
+    </div>
+  </div>
+
+  <section class="kpi-strip">
+    <div class="kpi"><div class="kpi-label"><span class="i i-tool"></span>工具总数</div><div class="kpi-value num">12</div><div class="kpi-foot"><span class="muted">5 个已被 Agent 绑定</span></div></div>
+    <div class="kpi"><div class="kpi-label"><span class="i i-globe"></span>HTTP API</div><div class="kpi-value num">6</div><div class="kpi-foot"><span class="muted">外部 REST 接口</span></div></div>
+    <div class="kpi"><div class="kpi-label"><span class="i i-webhook"></span>Webhook</div><div class="kpi-value num">4</div><div class="kpi-foot"><span class="muted">事件推送类</span></div></div>
+    <div class="kpi"><div class="kpi-label"><span class="i i-cpu"></span>内置工具</div><div class="kpi-value num">2</div><div class="kpi-foot"><span class="muted">handoff / 计算器</span></div></div>
+  </section>
+
+  <div class="panel panel-flush">
+    <div class="panel-head">
+      <div><h2>工具列表</h2><div class="sub">工具名称即函数名，供模型调用</div></div>
+      <div class="toolbar" style="padding:0">
+        <div class="searchbox"><span class="i i-search"></span><input type="search" placeholder="搜索工具名称" data-filter="#tool-table" aria-label="搜索工具"></div>
+        <select class="select" data-filter-select="#tool-table" data-filter-key="type" aria-label="按类型筛选">
+          <option value="">全部类型</option>
+          <option>HTTP API</option>
+          <option>Webhook</option>
+          <option>内置</option>
+        </select>
+      </div>
+    </div>
+    <div class="table-wrap">
+      <table class="table" id="tool-table">
+        <thead>
+          <tr><th>工具</th><th>类型</th><th>端点</th><th>超时 / 重试</th><th>调用（7 日）</th><th>状态</th><th class="align-right">操作</th></tr>
+        </thead>
+        <tbody>
+          <tr data-type="HTTP API">
+            <td><div class="cell-main"><span class="cell-icon"><span class="i i-tool"></span></span><div><div class="cell-title">订单查询 <span class="perm-code">search_order</span></div><div class="cell-sub">按订单号查询状态与物流</div></div></div></td>
+            <td><span class="tag tag-blue">HTTP API</span></td>
+            <td class="mono small">GET /orders/{id}</td>
+            <td class="num">5s / 1 次</td>
+            <td class="num">4,210</td>
+            <td><span class="badge badge-live">可用</span></td>
+            <td class="align-right"><div class="row-actions"><button class="act" type="button" data-toast="search_order 连通性正常（214ms）"><span class="i i-play"></span>测试</button><button class="act" type="button" data-toast="已打开编辑面板"><span class="i i-edit"></span>编辑</button></div></td>
+          </tr>
+          <tr data-type="Webhook">
+            <td><div class="cell-main"><span class="cell-icon"><span class="i i-webhook"></span></span><div><div class="cell-title">创建工单 <span class="perm-code">create_ticket</span></div><div class="cell-sub">向工单系统推送新工单</div></div></div></td>
+            <td><span class="tag tag-teal">Webhook</span></td>
+            <td class="mono small">POST /tickets</td>
+            <td class="num">8s / 2 次</td>
+            <td class="num">1,286</td>
+            <td><span class="badge badge-live">可用</span></td>
+            <td class="align-right"><div class="row-actions"><button class="act" type="button" data-toast="create_ticket 连通性正常（380ms）"><span class="i i-play"></span>测试</button><button class="act" type="button" data-toast="已打开编辑面板"><span class="i i-edit"></span>编辑</button></div></td>
+          </tr>
+          <tr data-type="内置">
+            <td><div class="cell-main"><span class="cell-icon"><span class="i i-webhook"></span></span><div><div class="cell-title">转人工 <span class="perm-code">handoff</span></div><div class="cell-sub">结束自动回复并转接人工坐席</div></div></div></td>
+            <td><span class="tag">内置</span></td>
+            <td class="mono small">—</td>
+            <td class="num">—</td>
+            <td class="num">312</td>
+            <td><span class="badge badge-idle">未启用</span></td>
+            <td class="align-right"><div class="row-actions"><button class="act" type="button" data-toast="内置工具无需测试"><span class="i i-play"></span>测试</button><button class="act" type="button" data-toast="已打开编辑面板"><span class="i i-edit"></span>编辑</button></div></td>
+          </tr>
+          <tr data-type="HTTP API">
+            <td><div class="cell-main"><span class="cell-icon"><span class="i i-tool"></span></span><div><div class="cell-title">库存查询 <span class="perm-code">check_stock</span></div><div class="cell-sub">查询 SKU 实时库存</div></div></div></td>
+            <td><span class="tag tag-blue">HTTP API</span></td>
+            <td class="mono small">GET /inventory/{sku}</td>
+            <td class="num">3s / 1 次</td>
+            <td class="num">890</td>
+            <td><span class="badge badge-live">可用</span></td>
+            <td class="align-right"><div class="row-actions"><button class="act" type="button" data-toast="check_stock 连通性正常（186ms）"><span class="i i-play"></span>测试</button><button class="act" type="button" data-toast="已打开编辑面板"><span class="i i-edit"></span>编辑</button></div></td>
+          </tr>
+          <tr data-type="Webhook">
+            <td><div class="cell-main"><span class="cell-icon"><span class="i i-webhook"></span></span><div><div class="cell-title">发送通知 <span class="perm-code">send_notice</span></div><div class="cell-sub">向企业微信推送告警或提醒</div></div></div></td>
+            <td><span class="tag tag-teal">Webhook</span></td>
+            <td class="mono small">POST /notify</td>
+            <td class="num">5s / 1 次</td>
+            <td class="num">428</td>
+            <td><span class="badge badge-live">可用</span></td>
+            <td class="align-right"><div class="row-actions"><button class="act" type="button" data-toast="send_notice 连通性正常（240ms）"><span class="i i-play"></span>测试</button><button class="act" type="button" data-toast="已打开编辑面板"><span class="i i-edit"></span>编辑</button></div></td>
+          </tr>
+          <tr data-type="内置">
+            <td><div class="cell-main"><span class="cell-icon"><span class="i i-cpu"></span></span><div><div class="cell-title">计算器 <span class="perm-code">calculator</span></div><div class="cell-sub">执行四则运算与简单公式</div></div></div></td>
+            <td><span class="tag">内置</span></td>
+            <td class="mono small">—</td>
+            <td class="num">—</td>
+            <td class="num">156</td>
+            <td><span class="badge badge-live">可用</span></td>
+            <td class="align-right"><div class="row-actions"><button class="act" type="button" data-toast="内置工具无需测试"><span class="i i-play"></span>测试</button><button class="act" type="button" data-toast="已打开编辑面板"><span class="i i-edit"></span>编辑</button></div></td>
+          </tr>
+          <tr data-filter-empty style="display:none"><td colspan="7" class="align-center muted" style="padding:28px">没有匹配的工具</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="panel-foot">
+      <span class="small muted">共 <span data-visible-count="#tool-table">6</span> 个工具</span>
+      <div class="pagination"><button class="page-btn is-active" type="button">1</button></div>
+    </div>
+  </div>
+
+  <section class="grid grid-12 mt-18" style="margin-top:18px">
+    <div class="col-7 panel">
+      <div class="panel-head"><div><h2>工具定义 · search_order</h2><div class="sub">模型通过 JSON Schema 理解参数</div></div><span class="tag tag-blue">HTTP API</span></div>
+      <div class="panel-body">
+        <div class="codeblock">{
+  <span class="k">"name"</span>: <span class="s">"search_order"</span>,
+  <span class="k">"description"</span>: <span class="s">"按订单号查询订单状态、金额与物流信息"</span>,
+  <span class="k">"parameters"</span>: {
+    <span class="k">"type"</span>: <span class="s">"object"</span>,
+    <span class="k">"properties"</span>: {
+      <span class="k">"order_id"</span>: { <span class="k">"type"</span>: <span class="s">"string"</span>, <span class="k">"description"</span>: <span class="s">"订单编号，如 A20391"</span> }
+    },
+    <span class="k">"required"</span>: [<span class="s">"order_id"</span>]
+  }
+}</div>
+      </div>
+    </div>
+    <div class="col-5 panel">
+      <div class="panel-head"><div><h2>默认执行策略</h2></div></div>
+      <div class="panel-body stack" style="gap:14px">
+        <div class="field">
+          <label for="tool-timeout">默认超时（秒）</label>
+          <input class="input num" id="tool-timeout" type="number" value="5">
+        </div>
+        <div class="field">
+          <label for="tool-retry">失败重试次数</label>
+          <select class="select" id="tool-retry"><option>0 次</option><option selected>1 次</option><option>2 次</option></select>
+        </div>
+        <label class="row-between" style="cursor:pointer">
+          <span><span class="strong">调用前需人工确认</span><span class="small muted" style="display:block">高风险工具（如创建工单）建议开启</span></span>
+          <span class="switch is-on" role="switch" aria-checked="true"></span>
+        </label>
+        <div class="callout">
+          <span class="i i-shield"></span>
+          <span>工具调用失败会自动降级并在 <a class="link" href="agent-monitor.html">运行监控</a> 中记录异常。</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/shell.js"></script>
+</body>
+</html>

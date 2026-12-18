@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>审计日志 · 辰光 Agent</title>
+<link rel="stylesheet" href="assets/css/tokens.css">
+<link rel="stylesheet" href="assets/css/app.css">
+</head>
+<body>
+<div id="shell" data-active="audit" data-crumbs='[{"label":"系统设置"},{"label":"系统管理"},{"label":"审计日志"}]'>
+
+  <div class="page-head">
+    <div>
+      <h1>审计日志</h1>
+      <p class="lede">记录登录、授权变更、Agent 发布与密钥操作等关键行为，支持按操作人、动作与时间范围追溯。</p>
+    </div>
+    <div class="page-actions">
+      <button class="btn btn-ghost" type="button" data-toast="审计日志导出已开始"><span class="i i-download"></span>导出 CSV</button>
+      <button class="btn btn-ghost" type="button" data-toast="日志已刷新"><span class="i i-refresh"></span>刷新</button>
+    </div>
+  </div>
+
+  <section class="kpi-strip">
+    <div class="kpi"><div class="kpi-label"><span class="i i-file"></span>今日记录</div><div class="kpi-value num">128</div><div class="kpi-foot"><span class="muted">关键操作 14 条</span></div></div>
+    <div class="kpi"><div class="kpi-label"><span class="i i-shield"></span>授权变更</div><div class="kpi-value num">6</div><div class="kpi-foot"><span class="muted">角色 / 权限分配</span></div></div>
+    <div class="kpi"><div class="kpi-label"><span class="i i-key"></span>密钥操作</div><div class="kpi-value num">3</div><div class="kpi-foot"><span class="muted">创建 1 / 吊销 2</span></div></div>
+    <div class="kpi"><div class="kpi-label"><span class="i i-x"></span>失败尝试</div><div class="kpi-value num">9</div><div class="kpi-foot"><span class="muted">越权 40301 拦截</span></div></div>
+  </section>
+
+  <div class="panel panel-flush">
+    <div class="panel-head">
+      <div><h2>操作记录</h2><div class="sub">按时间倒序，保留 180 天</div></div>
+      <div class="toolbar" style="padding:0">
+        <div class="searchbox"><span class="i i-search"></span><input type="search" placeholder="搜索操作人或对象" data-filter="#audit-table" aria-label="搜索审计日志"></div>
+        <select class="select" data-filter-select="#audit-table" data-filter-key="action" aria-label="按动作筛选">
+          <option value="">全部动作</option>
+          <option>授权变更</option>
+          <option>Agent</option>
+          <option>密钥</option>
+          <option>登录</option>
+        </select>
+      </div>
+    </div>
+    <div class="table-wrap">
+      <table class="table" id="audit-table">
+        <thead><tr><th>时间</th><th>操作人</th><th>动作</th><th>对象</th><th>详情</th><th>IP</th><th>结果</th></tr></thead>
+        <tbody>
+          <tr data-action="Agent">
+            <td class="num small muted">今天 16:20:08</td>
+            <td><strong>admin</strong></td>
+            <td><span class="tag tag-blue">Agent</span></td>
+            <td><a class="link" href="agent-versions.html">智能客服 Agent</a></td>
+            <td class="small">发布版本 v1.3</td>
+            <td class="mono small">10.0.2.14</td>
+            <td><span class="badge badge-live">成功</span></td>
+          </tr>
+          <tr data-action="授权变更">
+            <td class="num small muted">今天 15:42:11</td>
+            <td><strong>admin</strong></td>
+            <td><span class="tag tag-amber">授权变更</span></td>
+            <td><a class="link" href="system-roles.html">角色 developer</a></td>
+            <td class="small">新增权限 <span class="perm-code">knowledge:segment</span></td>
+            <td class="mono small">10.0.2.14</td>
+            <td><span class="badge badge-live">成功</span></td>
+          </tr>
+          <tr data-action="密钥">
+            <td class="num small muted">今天 14:05:33</td>
+            <td><strong>lisi</strong></td>
+            <td><span class="tag tag-teal">密钥</span></td>
+            <td><a class="link" href="system-apikeys.html">工单系统回调</a></td>
+            <td class="small">更新过期时间为 2027-01-15</td>
+            <td class="mono small">10.0.2.32</td>
+            <td><span class="badge badge-live">成功</span></td>
+          </tr>
+          <tr data-action="授权变更">
+            <td class="num small muted">今天 11:22:47</td>
+            <td><strong>admin</strong></td>
+            <td><span class="tag tag-amber">授权变更</span></td>
+            <td><a class="link" href="system-users.html">用户 zhangsan</a></td>
+            <td class="small">分配角色 admin → developer</td>
+            <td class="mono small">10.0.2.14</td>
+            <td><span class="badge badge-warn">已拒绝</span></td>
+          </tr>
+          <tr data-action="登录">
+            <td class="num small muted">今天 09:15:02</td>
+            <td><strong>lisi</strong></td>
+            <td><span class="tag">登录</span></td>
+            <td>Web 控制台</td>
+            <td class="small">验证码登录 · 上海</td>
+            <td class="mono small">10.0.2.32</td>
+            <td><span class="badge badge-live">成功</span></td>
+          </tr>
+          <tr data-action="登录">
+            <td class="num small muted">今天 08:40:18</td>
+            <td><strong>wangwu</strong></td>
+            <td><span class="tag">登录</span></td>
+            <td>Web 控制台</td>
+            <td class="small">密码错误（连续第 3 次）</td>
+            <td class="mono small">10.0.2.51</td>
+            <td><span class="badge badge-warn">已拒绝</span></td>
+          </tr>
+          <tr data-action="密钥">
+            <td class="num small muted">昨天 18:20:40</td>
+            <td><strong>zhangsan</strong></td>
+            <td><span class="tag tag-teal">密钥</span></td>
+            <td><a class="link" href="system-apikeys.html">临时测试密钥</a></td>
+            <td class="small">吊销密钥</td>
+            <td class="mono small">10.0.2.21</td>
+            <td><span class="badge badge-live">成功</span></td>
+          </tr>
+          <tr data-action="Agent">
+            <td class="num small muted">12-17 16:20:08</td>
+            <td><strong>admin</strong></td>
+            <td><span class="tag tag-blue">Agent</span></td>
+            <td><a class="link" href="agent-versions.html">智能客服 Agent</a></td>
+            <td class="small">回滚 v1.2 → v1.1</td>
+            <td class="mono small">10.0.2.14</td>
+            <td><span class="badge badge-live">成功</span></td>
+          </tr>
+          <tr data-filter-empty style="display:none"><td colspan="7" class="align-center muted" style="padding:28px">没有匹配的审计记录</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="panel-foot">
+      <span class="small muted">显示 <span data-visible-count="#audit-table">8</span> 条 · 共 128 条</span>
+      <div class="pagination"><button class="page-btn is-active" type="button">1</button><button class="page-btn" type="button">2</button><button class="page-btn" type="button">3</button></div>
+    </div>
+  </div>
+
+  <div class="callout mt-18" style="margin-top:18px">
+    <span class="i i-shield"></span>
+    <span>审计日志为追加写入，不支持在界面删除或修改。越权请求统一返回错误码 <span class="perm-code">40301</span>，记录中标记为「已拒绝」。</span>
+  </div>
+
+</div>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/shell.js"></script>
+</body>
+</html>

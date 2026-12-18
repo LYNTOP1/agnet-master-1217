@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>新建 Agent · 辰光 Agent</title>
+<link rel="stylesheet" href="assets/css/tokens.css">
+<link rel="stylesheet" href="assets/css/app.css">
+</head>
+<body>
+<div id="shell" data-active="agent-create" data-crumbs='[{"label":"平台功能"},{"label":"Agent管理","href":"agents.html"},{"label":"新建 Agent"}]'>
+
+  <div class="page-head">
+    <div>
+      <div class="row" style="gap:10px;margin-bottom:4px">
+        <a class="btn btn-quiet btn-sm" href="agents.html"><span class="i i-arrow-left"></span>返回列表</a>
+      </div>
+      <h1>新建 Agent</h1>
+      <p class="lede">按步骤完成基础信息、模型、提示词与资源绑定。保存后可在线调试，确认无误再发布。</p>
+    </div>
+    <div class="page-actions">
+      <button class="btn btn-ghost" type="button" data-toast="草稿已保存"><span class="i i-save"></span>保存草稿</button>
+      <button class="btn btn-primary" type="button" data-toast="Agent 已创建并进入草稿状态" data-toast-tone="ok"><span class="i i-check"></span>创建 Agent</button>
+    </div>
+  </div>
+
+  <div class="grid grid-12">
+    <div class="col-8 stack">
+      <div class="panel">
+        <div class="panel-head"><div><h2>1 · 基本信息</h2><div class="sub">用于列表展示与团队识别</div></div></div>
+        <div class="panel-body">
+          <div class="form-grid">
+            <div class="field">
+              <label for="agent-name">Agent 名称 <span style="color:var(--blue-500)">*</span></label>
+              <input class="input" id="agent-name" type="text" placeholder="例如：售后工单助手" value="售后工单助手">
+              <span class="hint">2–30 个字符，团队内唯一。</span>
+            </div>
+            <div class="field">
+              <label for="agent-type">Agent 类型</label>
+              <select class="select" id="agent-type">
+                <option>对话型 · 多轮会话</option>
+                <option>工具型 · 调用外部 API</option>
+                <option>分析型 · 数据检索与归纳</option>
+                <option>创作型 · 内容生成</option>
+                <option>工作流 · 多步骤编排</option>
+              </select>
+            </div>
+            <div class="field span-2">
+              <label for="agent-desc">描述</label>
+              <textarea class="textarea" id="agent-desc" rows="2">帮助客服团队自动处理售后工单，查询订单状态并给出处理建议。</textarea>
+            </div>
+            <div class="field">
+              <label for="agent-group">所属分组</label>
+              <select class="select" id="agent-group">
+                <option>客户服务组</option>
+                <option>研发效能组</option>
+                <option>数据分析组</option>
+                <option>内容运营组</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>可见范围</label>
+              <div class="row" style="gap:16px;height:38px">
+                <label class="row" style="gap:6px;font-size:13px"><input type="radio" name="scope" checked style="accent-color:var(--blue-500)"> 团队内可见</label>
+                <label class="row" style="gap:6px;font-size:13px"><input type="radio" name="scope" style="accent-color:var(--blue-500)"> 仅自己</label>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <div><h2>2 · 模型与参数</h2><div class="sub">可在发布前通过调试台反复验证</div></div>
+          <a class="link small" href="models.html">查看全部模型</a>
+        </div>
+        <div class="panel-body">
+          <div class="form-grid">
+            <div class="field">
+              <label for="agent-model">模型</label>
+              <select class="select" id="agent-model">
+                <option>GPT-4o — OpenAI · 128K 上下文</option>
+                <option>GPT-4o-mini — OpenAI · 128K 上下文</option>
+                <option>Claude-3.5-Sonnet — Anthropic · 200K 上下文</option>
+                <option>Qwen-72B-Chat — 阿里云 · 32K 上下文</option>
+                <option>Llama-3-70B — 本地部署 · 8K 上下文</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="agent-temp">Temperature</label>
+              <select class="select" id="agent-temp">
+                <option>0.0 — 确定性强</option>
+                <option selected>0.3 — 平衡</option>
+                <option>0.7 — 更有创意</option>
+                <option>1.0 — 发散</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="agent-maxtok">最大输出 Token</label>
+              <input class="input num" id="agent-maxtok" type="number" value="2048">
+            </div>
+            <div class="field">
+              <label for="agent-rounds">最大对话轮次</label>
+              <input class="input num" id="agent-rounds" type="number" value="12">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <div><h2>3 · 系统提示词</h2><div class="sub">支持 {{variable}} 变量，运行时由调用方传入</div></div>
+          <span class="tag tag-blue">Prompt 版本 v1</span>
+        </div>
+        <div class="panel-body stack" style="gap:12px">
+          <div class="field">
+            <label for="agent-prompt">System Prompt</label>
+            <textarea class="textarea mono" id="agent-prompt" rows="8">你是辰光科技的售后工单助手。请依据「售后知识库」回答用户问题，并在需要时调用「订单查询」工具。无法确认时，建议用户联系人工客服。回答简洁，使用中文。</textarea>
+            <span class="hint">建议控制在 2,000 字以内。可从 <a class="link" href="prompts.html">Prompt 管理</a> 导入模板。</span>
+          </div>
+          <div class="row wrap" style="gap:8px">
+            <button class="btn btn-soft btn-sm" type="button" data-toast="已插入变量 {{customer_name}}"><span class="i i-plus"></span>插入变量</button>
+            <span class="tag tag-blue">{{customer_name}}</span>
+            <span class="tag tag-blue">{{order_id}}</span>
+            <span class="tag tag-blue">{{language}}</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <div><h2>4 · 知识库与工具</h2><div class="sub">按需绑定，可稍后在详情页调整</div></div>
+        </div>
+        <div class="panel-body grid grid-2" style="gap:16px">
+          <div>
+            <div class="field-label" style="margin-bottom:8px">知识库</div>
+            <div class="stack" style="gap:8px">
+              <label class="row-between panel" style="padding:10px 12px;cursor:pointer">
+                <span class="row"><span class="i i-book" style="color:var(--blue-500)"></span><span><span class="strong">售后知识库</span><span class="small muted" style="display:block">512 个分段</span></span></span>
+                <input type="checkbox" checked style="width:16px;height:16px;accent-color:var(--blue-500)">
+              </label>
+              <label class="row-between panel" style="padding:10px 12px;cursor:pointer">
+                <span class="row"><span class="i i-book" style="color:var(--blue-500)"></span><span><span class="strong">产品文档库</span><span class="small muted" style="display:block">2,340 个分段</span></span></span>
+                <input type="checkbox" style="width:16px;height:16px;accent-color:var(--blue-500)">
+              </label>
+              <label class="row-between panel" style="padding:10px 12px;cursor:pointer">
+                <span class="row"><span class="i i-book" style="color:var(--blue-500)"></span><span><span class="strong">客服问答库</span><span class="small muted" style="display:block">1,286 个分段</span></span></span>
+                <input type="checkbox" style="width:16px;height:16px;accent-color:var(--blue-500)">
+              </label>
+            </div>
+          </div>
+          <div>
+            <div class="field-label" style="margin-bottom:8px">工具</div>
+            <div class="stack" style="gap:8px">
+              <label class="row-between panel" style="padding:10px 12px;cursor:pointer">
+                <span class="row"><span class="i i-tool" style="color:var(--blue-500)"></span><span><span class="strong">订单查询 search_order</span><span class="small muted" style="display:block">HTTP API</span></span></span>
+                <input type="checkbox" checked style="width:16px;height:16px;accent-color:var(--blue-500)">
+              </label>
+              <label class="row-between panel" style="padding:10px 12px;cursor:pointer">
+                <span class="row"><span class="i i-tool" style="color:var(--blue-500)"></span><span><span class="strong">创建工单 create_ticket</span><span class="small muted" style="display:block">Webhook</span></span></span>
+                <input type="checkbox" checked style="width:16px;height:16px;accent-color:var(--blue-500)">
+              </label>
+              <label class="row-between panel" style="padding:10px 12px;cursor:pointer">
+                <span class="row"><span class="i i-webhook" style="color:var(--blue-500)"></span><span><span class="strong">转人工 handoff</span><span class="small muted" style="display:block">内置工具</span></span></span>
+                <input type="checkbox" style="width:16px;height:16px;accent-color:var(--blue-500)">
+              </label>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-4 stack">
+      <div class="panel">
+        <div class="panel-head"><div><h2>创建向导</h2><div class="sub">4 个步骤</div></div></div>
+        <div class="panel-body">
+          <div class="trace">
+            <div class="trace-item is-ok"><div class="list-title">基本信息</div><div class="list-sub">名称、类型与归属</div></div>
+            <div class="trace-item is-ok"><div class="list-title">模型与参数</div><div class="list-sub">GPT-4o · Temperature 0.3</div></div>
+            <div class="trace-item is-ok"><div class="list-title">系统提示词</div><div class="list-sub">已填写 96 字</div></div>
+            <div class="trace-item"><div class="list-title">知识库与工具</div><div class="list-sub">已选 1 个知识库、2 个工具</div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head"><div><h2>创建后可以做什么</h2></div></div>
+        <div class="panel-body stack" style="gap:12px">
+          <div class="row" style="align-items:flex-start;gap:10px"><span class="cell-icon"><span class="i i-play"></span></span><div><div class="strong">在线调试</div><div class="small muted">在调试台验证回答质量与工具调用。</div></div></div>
+          <div class="row" style="align-items:flex-start;gap:10px"><span class="cell-icon"><span class="i i-rocket"></span></span><div><div class="strong">发布版本</div><div class="small muted">每次发布生成不可变快照，可随时回滚。</div></div></div>
+          <div class="row" style="align-items:flex-start;gap:10px"><span class="cell-icon"><span class="i i-activity"></span></span><div><div class="strong">监控与告警</div><div class="small muted">跟踪调用量、延迟、成功率与费用。</div></div></div>
+        </div>
+      </div>
+
+      <div class="callout">
+        <span class="i i-sparkle"></span>
+        <span>提示：先保存草稿，再到 <a class="link" href="agent-test.html">在线调试</a> 里试跑几轮，确认效果后再发布。</span>
+      </div>
+    </div>
+  </div>
+
+</div>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/shell.js"></script>
+</body>
+</html>

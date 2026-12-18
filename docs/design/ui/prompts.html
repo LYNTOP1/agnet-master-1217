@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Prompt 管理 · 辰光 Agent</title>
+<link rel="stylesheet" href="assets/css/tokens.css">
+<link rel="stylesheet" href="assets/css/app.css">
+</head>
+<body>
+<div id="shell" data-active="prompts" data-crumbs='[{"label":"平台功能"},{"label":"Prompt管理"}]'>
+
+  <div class="page-head">
+    <div>
+      <h1>Prompt 管理</h1>
+      <p class="lede">沉淀团队可复用的提示词模板，支持版本管理与变量声明，在 Agent 中一键引用。</p>
+    </div>
+    <div class="page-actions">
+      <button class="btn btn-ghost" type="button" data-toast="已同步线上模板"><span class="i i-refresh"></span>同步</button>
+      <button class="btn btn-primary" type="button" data-toast="已打开新建模板表单（演示环境）"><span class="i i-plus"></span>新建 Prompt</button>
+    </div>
+  </div>
+
+  <section class="kpi-strip">
+    <div class="kpi">
+      <div class="kpi-label"><span class="i i-chat"></span>模板总数</div>
+      <div class="kpi-value num">18</div>
+      <div class="kpi-foot"><span class="delta delta-up"><span class="i i-arrow-up"></span>3</span><span>本月新增</span></div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label"><span class="i i-link"></span>被引用次数</div>
+      <div class="kpi-value num">12</div>
+      <div class="kpi-foot"><span class="muted">覆盖 8 个 Agent</span></div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label"><span class="i i-history"></span>最近更新</div>
+      <div class="kpi-value" style="font-size:24px">今天 16:20</div>
+      <div class="kpi-foot"><span class="muted">客服系统提示词 v4</span></div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label"><span class="i i-users"></span>维护人</div>
+      <div class="kpi-value num">6</div>
+      <div class="kpi-foot"><span class="muted">跨 3 个团队</span></div>
+    </div>
+  </section>
+
+  <div class="panel panel-flush">
+    <div class="panel-head">
+      <div><h2>Prompt 模板</h2><div class="sub">点击模板查看正文与变量</div></div>
+      <div class="toolbar" style="padding:0">
+        <div class="searchbox"><span class="i i-search"></span><input type="search" placeholder="搜索模板名称或标签" data-filter="#prompt-table" aria-label="搜索模板"></div>
+        <select class="select" data-filter-select="#prompt-table" data-filter-key="category" aria-label="按分类筛选">
+          <option value="">全部分类</option>
+          <option>客服</option>
+          <option>研发</option>
+          <option>内容</option>
+          <option>分析</option>
+        </select>
+      </div>
+    </div>
+    <div class="table-wrap">
+      <table class="table" id="prompt-table">
+        <thead>
+          <tr><th>模板名称</th><th>分类</th><th>变量</th><th>引用 Agent</th><th>版本</th><th>更新时间</th><th class="align-right">操作</th></tr>
+        </thead>
+        <tbody>
+          <tr data-category="客服">
+            <td><div class="cell-main"><span class="cell-icon"><span class="i i-chat"></span></span><div><div class="cell-title">客服系统提示词</div><div class="cell-sub">面向官网与 App 的智能客服，优先依据知识库作答</div></div></div></td>
+            <td><span class="tag tag-blue">客服</span></td>
+            <td class="num">3</td>
+            <td><a class="link" href="agent-detail.html">智能客服 Agent</a></td>
+            <td class="mono">v4</td>
+            <td class="num small muted">今天 16:20</td>
+            <td class="align-right"><div class="row-actions"><button class="act" type="button" data-toast="已复制模板正文"><span class="i i-copy"></span>复制</button><button class="act" type="button" data-toast="已打开编辑面板"><span class="i i-edit"></span>编辑</button></div></td>
+          </tr>
+          <tr data-category="研发">
+            <td><div class="cell-main"><span class="cell-icon"><span class="i i-code"></span></span><div><div class="cell-title">代码审查助手</div><div class="cell-sub">审查变更并给出按严重级别排序的建议</div></div></div></td>
+            <td><span class="tag tag-teal">研发</span></td>
+            <td class="num">2</td>
+            <td><a class="link" href="agent-detail.html">代码审查 Agent</a></td>
+            <td class="mono">v2</td>
+            <td class="num small muted">12-16 10:05</td>
+            <td class="align-right"><div class="row-actions"><button class="act" type="button" data-toast="已复制模板正文"><span class="i i-copy"></span>复制</button><button class="act" type="button" data-toast="已打开编辑面板"><span class="i i-edit"></span>编辑</button></div></td>
+          </tr>
+          <tr data-category="分析">
+            <td><div class="cell-main"><span class="cell-icon"><span class="i i-chart"></span></span><div><div class="cell-title">数据分析报告</div><div class="cell-sub">从数据中提炼结论，输出结构化分析报告</div></div></div></td>
+            <td><span class="tag tag-amber">分析</span></td>
+            <td class="num">2</td>
+            <td><a class="link" href="agent-detail.html">数据分析 Agent</a></td>
+            <td class="mono">v1</td>
+            <td class="num small muted">12-14 09:30</td>
+            <td class="align-right"><div class="row-actions"><button class="act" type="button" data-toast="已复制模板正文"><span class="i i-copy"></span>复制</button><button class="act" type="button" data-toast="已打开编辑面板"><span class="i i-edit"></span>编辑</button></div></td>
+          </tr>
+          <tr data-category="内容">
+            <td><div class="cell-main"><span class="cell-icon"><span class="i i-edit"></span></span><div><div class="cell-title">营销文案生成</div><div class="cell-sub">根据产品卖点生成多风格营销文案</div></div></div></td>
+            <td><span class="tag">内容</span></td>
+            <td class="num">4</td>
+            <td><a class="link" href="agent-detail.html">内容生成 Agent</a></td>
+            <td class="mono">v1</td>
+            <td class="num small muted">12-12 15:48</td>
+            <td class="align-right"><div class="row-actions"><button class="act" type="button" data-toast="已复制模板正文"><span class="i i-copy"></span>复制</button><button class="act" type="button" data-toast="已打开编辑面板"><span class="i i-edit"></span>编辑</button></div></td>
+          </tr>
+          <tr data-category="客服">
+            <td><div class="cell-main"><span class="cell-icon"><span class="i i-chat"></span></span><div><div class="cell-title">工单分派助手</div><div class="cell-sub">判断工单类型并建议处理人</div></div></div></td>
+            <td><span class="tag tag-blue">客服</span></td>
+            <td class="num">1</td>
+            <td><a class="link" href="agent-detail.html">工单处理 Agent</a></td>
+            <td class="mono">v1</td>
+            <td class="num small muted">12-10 11:22</td>
+            <td class="align-right"><div class="row-actions"><button class="act" type="button" data-toast="已复制模板正文"><span class="i i-copy"></span>复制</button><button class="act" type="button" data-toast="已打开编辑面板"><span class="i i-edit"></span>编辑</button></div></td>
+          </tr>
+          <tr data-category="研发">
+            <td><div class="cell-main"><span class="cell-icon"><span class="i i-file"></span></span><div><div class="cell-title">技术文档摘要</div><div class="cell-sub">抽取文档要点，输出分层摘要</div></div></div></td>
+            <td><span class="tag tag-teal">研发</span></td>
+            <td class="num">2</td>
+            <td><a class="link" href="agent-detail.html">文档摘要 Agent</a></td>
+            <td class="mono">v1</td>
+            <td class="num small muted">12-08 14:16</td>
+            <td class="align-right"><div class="row-actions"><button class="act" type="button" data-toast="已复制模板正文"><span class="i i-copy"></span>复制</button><button class="act" type="button" data-toast="已打开编辑面板"><span class="i i-edit"></span>编辑</button></div></td>
+          </tr>
+          <tr data-filter-empty style="display:none"><td colspan="7" class="align-center muted" style="padding:28px">没有匹配的 Prompt 模板</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="panel-foot">
+      <span class="small muted">共 <span data-visible-count="#prompt-table">6</span> 个模板</span>
+      <div class="pagination">
+        <button class="page-btn" type="button" disabled><span class="i i-chev-right" style="transform:rotate(180deg)"></span></button>
+        <button class="page-btn is-active" type="button">1</button>
+        <button class="page-btn" type="button" disabled><span class="i i-chev-right"></span></button>
+      </div>
+    </div>
+  </div>
+
+  <section class="grid grid-12 mt-18" style="margin-top:18px">
+    <div class="col-8 panel">
+      <div class="panel-head">
+        <div><h2>模板正文 · 客服系统提示词 v4</h2><div class="sub">变量由调用方传入，运行时替换</div></div>
+        <span class="tag tag-blue">使用中</span>
+      </div>
+      <div class="panel-body stack" style="gap:14px">
+        <div class="codeblock">你是辰光科技的客服助手「{{assistant_name}}」，服务对象为 {{customer_name}}。
+当前会话关联订单：<span class="k">{order_id}</span>。
+
+<c># 规则</c>
+1. 仅依据「客服问答库」中的内容回答，不确定时明确说明并引导人工客服。
+2. 涉及订单查询时，调用 <span class="k">search_order</span> 工具，不要编造订单状态。
+3. 用户情绪激动时，先共情再给出处理步骤。
+4. 禁止承诺退款金额或赔付时限。
+
+<c># 输出</c>
+使用 {{language}} 回答，超过 3 步操作时用有序列表呈现。</div>
+        <div class="row wrap" style="gap:8px">
+          <span class="tag tag-blue">{{assistant_name}}</span>
+          <span class="tag tag-blue">{{customer_name}}</span>
+          <span class="tag tag-blue">{{order_id}}</span>
+          <span class="tag tag-blue">{{language}}</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-4 stack">
+      <div class="panel">
+        <div class="panel-head"><div><h2>版本记录</h2><div class="sub">最近 4 次修改</div></div></div>
+        <div class="list">
+          <div class="list-item"><span class="sev sev-ok"></span><div><div class="list-title">v4 · 收紧转人工规则</div><div class="list-sub">admin · 1,286 字符</div></div><span class="list-time">今天</span></div>
+          <div class="list-item"><span class="sev sev-info"></span><div><div class="list-title">v3 · 增加变量 assistant_name</div><div class="list-sub">zhangsan · 1,142 字符</div></div><span class="list-time">12-08</span></div>
+          <div class="list-item"><span class="sev sev-info"></span><div><div class="list-title">v2 · 接入订单工具说明</div><div class="list-sub">zhangsan · 980 字符</div></div><span class="list-time">11-26</span></div>
+          <div class="list-item"><span class="sev sev-info"></span><div><div class="list-title">v1 · 初始版本</div><div class="list-sub">admin · 760 字符</div></div><span class="list-time">11-12</span></div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head"><div><h2>使用说明</h2></div></div>
+        <div class="panel-body stack" style="gap:10px">
+          <p class="small" style="color:var(--ink-600)">在 <a class="link" href="agent-detail.html">Agent 详情</a> 或 <a class="link" href="agent-create.html">新建 Agent</a> 时选择「从模板导入」即可引用。修改模板不会自动影响线上 Agent，需要在 Agent 中重新发布版本。</p>
+          <div class="callout">
+            <span class="i i-shield"></span>
+            <span>模板修改需具备 <span class="perm-code">prompt:update</span> 权限，所有变更写入审计日志。</span>
+          </div>
+          <a class="btn btn-ghost btn-sm" href="system-audit.html"><span class="i i-file"></span>查看审计记录</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/shell.js"></script>
+</body>
+</html>

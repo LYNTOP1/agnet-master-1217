@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>客服问答库 · 辰光 Agent</title>
+<link rel="stylesheet" href="assets/css/tokens.css">
+<link rel="stylesheet" href="assets/css/app.css">
+</head>
+<body>
+<div id="shell" data-active="kb-detail" data-crumbs='[{"label":"平台功能"},{"label":"知识库","href":"knowledge.html"},{"label":"客服问答库"}]'>
+
+  <div class="page-head">
+    <div>
+      <div class="row" style="gap:10px;margin-bottom:4px">
+        <a class="btn btn-quiet btn-sm" href="knowledge.html"><span class="i i-arrow-left"></span>返回知识库</a>
+        <span class="badge badge-live">已索引</span>
+        <span class="tag tag-blue">向量检索</span>
+      </div>
+      <h1>客服问答库</h1>
+      <p class="lede">售前售后高频问题的标准答案语料，供智能客服与工单处理 Agent 检索。最近更新 2026-12-18 15:42。</p>
+    </div>
+    <div class="page-actions">
+      <button class="btn btn-ghost" type="button" data-toast="索引重建任务已提交"><span class="i i-refresh"></span>重建索引</button>
+      <button class="btn btn-primary" type="button" data-toast="已打开上传文档对话框"><span class="i i-upload"></span>上传文档</button>
+    </div>
+  </div>
+
+  <section class="kpi-strip">
+    <div class="kpi"><div class="kpi-label"><span class="i i-file"></span>文档数</div><div class="kpi-value num">42</div><div class="kpi-foot"><span class="muted">本周新增 4</span></div></div>
+    <div class="kpi"><div class="kpi-label"><span class="i i-layers"></span>分段数</div><div class="kpi-value num">1,286</div><div class="kpi-foot"><span class="muted">平均 31 段 / 文档</span></div></div>
+    <div class="kpi"><div class="kpi-label"><span class="i i-search"></span>近 7 日检索</div><div class="kpi-value num">4,210</div><div class="kpi-foot"><span class="muted">命中率 88.6%</span></div></div>
+    <div class="kpi"><div class="kpi-label"><span class="i i-bot"></span>引用 Agent</div><div class="kpi-value num">2</div><div class="kpi-foot"><span class="muted">智能客服 / 工单处理</span></div></div>
+  </section>
+
+  <div class="grid grid-12">
+    <div class="col-8 stack">
+      <div class="panel panel-flush">
+        <div class="panel-head">
+          <div><h2>文档列表</h2><div class="sub">点击查看文档分段</div></div>
+          <div class="toolbar" style="padding:0">
+            <div class="searchbox"><span class="i i-search"></span><input type="search" placeholder="搜索文档" data-filter="#kb-doc-table" aria-label="搜索文档"></div>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="table" id="kb-doc-table">
+            <thead><tr><th>文档</th><th>类型</th><th>分段</th><th>大小</th><th>更新时间</th><th>状态</th></tr></thead>
+            <tbody>
+              <tr>
+                <td><div class="cell-main"><span class="cell-icon"><span class="i i-file"></span></span><div><div class="cell-title">退款政策与操作流程.md</div><div class="cell-sub">7 天无理由 / 审核时效 / 原路退回</div></div></div></td>
+                <td><span class="tag">Markdown</span></td>
+                <td class="num">28</td>
+                <td class="num">126 KB</td>
+                <td class="num small muted">今天 15:42</td>
+                <td><span class="badge badge-live">已索引</span></td>
+              </tr>
+              <tr>
+                <td><div class="cell-main"><span class="cell-icon"><span class="i i-file"></span></span><div><div class="cell-title">发票开具常见问题.csv</div><div class="cell-sub">专票 / 普票 / 电子发票</div></div></div></td>
+                <td><span class="tag">CSV</span></td>
+                <td class="num">120</td>
+                <td class="num">64 KB</td>
+                <td class="num small muted">12-16 09:30</td>
+                <td><span class="badge badge-live">已索引</span></td>
+              </tr>
+              <tr>
+                <td><div class="cell-main"><span class="cell-icon"><span class="i i-file"></span></span><div><div class="cell-title">物流配送说明.docx</div><div class="cell-sub">配送范围 / 时效 / 异常件处理</div></div></div></td>
+                <td><span class="tag">Word</span></td>
+                <td class="num">52</td>
+                <td class="num">240 KB</td>
+                <td class="num small muted">12-14 11:08</td>
+                <td><span class="badge badge-live">已索引</span></td>
+              </tr>
+              <tr>
+                <td><div class="cell-main"><span class="cell-icon"><span class="i i-file"></span></span><div><div class="cell-title">会员权益介绍.pdf</div><div class="cell-sub">积分 / 折扣 / 专属客服</div></div></div></td>
+                <td><span class="tag">PDF</span></td>
+                <td class="num">36</td>
+                <td class="num">1.2 MB</td>
+                <td class="num small muted">12-10 16:20</td>
+                <td><span class="badge badge-live">已索引</span></td>
+              </tr>
+              <tr>
+                <td><div class="cell-main"><span class="cell-icon"><span class="i i-file"></span></span><div><div class="cell-title">账号安全常见问题.md</div><div class="cell-sub">密码找回 / 登录保护</div></div></div></td>
+                <td><span class="tag">Markdown</span></td>
+                <td class="num">18</td>
+                <td class="num">86 KB</td>
+                <td class="num small muted">12-06 10:02</td>
+                <td><span class="badge badge-live">已索引</span></td>
+              </tr>
+              <tr data-filter-empty style="display:none"><td colspan="6" class="align-center muted" style="padding:28px">没有匹配的文档</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="panel-foot">
+          <span class="small muted">共 <span data-visible-count="#kb-doc-table">5</span> 条文档</span>
+          <div class="pagination"><button class="page-btn is-active" type="button">1</button></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-4 stack">
+      <div class="panel">
+        <div class="panel-head"><div><h2>检索测试</h2><div class="sub">输入问题验证召回结果</div></div></div>
+        <div class="panel-body stack" style="gap:12px">
+          <div class="field">
+            <label for="kb-query">测试问题</label>
+            <div class="row" style="gap:8px">
+              <input class="input" id="kb-query" type="text" value="退款多久能到账？" aria-label="测试问题">
+              <button class="btn btn-primary" type="button" data-toast="已返回 2 条召回结果"><span class="i i-search"></span>检索</button>
+            </div>
+          </div>
+          <div class="list">
+            <div class="list-item">
+              <span class="sev sev-info"></span>
+              <div>
+                <div class="list-title">退款政策与操作流程 · 第 3 段</div>
+                <div class="list-sub">审核通过后，款项将在 3–5 个工作日原路退回…</div>
+                <div class="row" style="margin-top:6px"><span class="tag tag-blue">相似度 0.91</span></div>
+              </div>
+            </div>
+            <div class="list-item">
+              <span class="sev sev-info"></span>
+              <div>
+                <div class="list-title">质量问题退换货细则 · 第 2 段</div>
+                <div class="list-sub">因商品质量问题产生的退货运费由平台承担…</div>
+                <div class="row" style="margin-top:6px"><span class="tag tag-blue">相似度 0.78</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head"><div><h2>索引配置</h2></div></div>
+        <div class="panel-body stack" style="gap:12px">
+          <div class="def-grid">
+            <div class="def-item"><div class="def-k">向量模型</div><div class="def-v">text-embedding-3-small</div></div>
+            <div class="def-item"><div class="def-k">分段长度</div><div class="def-v num">512 tokens</div></div>
+            <div class="def-item"><div class="def-k">重叠</div><div class="def-v num">64 tokens</div></div>
+            <div class="def-item"><div class="def-k">分块方式</div><div class="def-v">按语义边界</div></div>
+          </div>
+          <a class="btn btn-ghost btn-sm" href="system-settings.html"><span class="i i-sliders"></span>调整默认参数</a>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head"><div><h2>引用此知识库的 Agent</h2></div></div>
+        <div class="list">
+          <div class="list-item">
+            <span class="sev sev-ok"></span>
+            <div><div class="list-title"><a href="agent-detail.html">智能客服 Agent</a></div><div class="list-sub">TopK 5 · 阈值 0.75</div></div>
+            <span class="list-time">运行中</span>
+          </div>
+          <div class="list-item">
+            <span class="sev sev-ok"></span>
+            <div><div class="list-title"><a href="agent-detail.html">工单处理 Agent</a></div><div class="list-sub">TopK 3 · 阈值 0.80</div></div>
+            <span class="list-time">运行中</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/shell.js"></script>
+</body>
+</html>

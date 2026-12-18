@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>系统配置 · 辰光 Agent</title>
+<link rel="stylesheet" href="assets/css/tokens.css">
+<link rel="stylesheet" href="assets/css/app.css">
+</head>
+<body>
+<div id="shell" data-active="settings" data-crumbs='[{"label":"系统设置"},{"label":"系统管理"},{"label":"系统配置"}]'>
+
+  <div class="page-head">
+    <div>
+      <h1>系统配置</h1>
+      <p class="lede">配置平台级默认参数：默认模型、Token 配额、并发上限与安全策略。</p>
+    </div>
+    <div class="page-actions">
+      <button class="btn btn-ghost" type="button" data-toast="已恢复为上次保存的配置"><span class="i i-refresh"></span>重置</button>
+      <button class="btn btn-primary" type="button" data-toast="系统配置已保存" data-toast-tone="ok"><span class="i i-save"></span>保存更改</button>
+    </div>
+  </div>
+
+  <div class="grid grid-12">
+    <div class="col-8 stack">
+      <div class="panel">
+        <div class="panel-head"><div><h2>默认模型设置</h2><div class="sub">新建 Agent 时自动填充</div></div></div>
+        <div class="panel-body">
+          <div class="form-grid">
+            <div class="field">
+              <label for="set-model">默认对话模型</label>
+              <select class="select" id="set-model">
+                <option selected>GPT-4o</option><option>GPT-4o-mini</option><option>Claude-3.5-Sonnet</option><option>Qwen-72B-Chat</option>
+              </select>
+              <span class="hint">可在 <a class="link" href="models.html">模型管理</a> 中调整可用模型。</span>
+            </div>
+            <div class="field">
+              <label for="set-embed">默认向量模型</label>
+              <select class="select" id="set-embed"><option selected>text-embedding-3-small</option><option>text-embedding-3-large</option><option>bge-m3（本地）</option></select>
+            </div>
+            <div class="field">
+              <label for="set-temp">默认 Temperature</label>
+              <input class="input num" id="set-temp" type="number" step="0.1" value="0.3">
+            </div>
+            <div class="field">
+              <label for="set-maxtok">默认最大输出 Token</label>
+              <input class="input num" id="set-maxtok" type="number" value="2048">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head"><div><h2>配额与并发</h2><div class="sub">用于成本控制与稳定性保护</div></div></div>
+        <div class="panel-body stack" style="gap:16px">
+          <div class="grid grid-2" style="gap:16px">
+            <div class="field">
+              <label for="set-quota">每日 Token 配额（万）</label>
+              <input class="input num" id="set-quota" type="number" value="80">
+              <span class="hint">当前已用 78%，超出后新请求将被拒绝。</span>
+            </div>
+            <div class="field">
+              <label for="set-concurrent">最大并发请求</label>
+              <input class="input num" id="set-concurrent" type="number" value="100">
+              <span class="hint">当前峰值 40 / 100。</span>
+            </div>
+            <div class="field">
+              <label for="set-daybudget">每日费用预算（元）</label>
+              <input class="input num" id="set-daybudget" type="number" value="1500">
+            </div>
+            <div class="field">
+              <label for="set-retention">日志保留天数</label>
+              <select class="select" id="set-retention"><option>30 天</option><option selected>90 天</option><option>180 天</option></select>
+            </div>
+          </div>
+          <div>
+            <div class="meter-row"><span class="m-name">今日 Token 配额使用</span><span class="m-val num">62.4 万 / 80 万（78%）</span></div>
+            <div class="progress progress--amber"><span style="width:78%"></span></div>
+          </div>
+          <div>
+            <div class="meter-row"><span class="m-name">当前并发使用</span><span class="m-val num">40 / 100</span></div>
+            <div class="progress progress--sky"><span style="width:40%"></span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head"><div><h2>安全与访问</h2><div class="sub">登录与接口防护策略</div></div></div>
+        <div class="panel-body stack" style="gap:14px">
+          <label class="row-between" style="cursor:pointer">
+            <span><span class="strong">开启图形验证码</span><span class="small muted" style="display:block">登录失败 3 次后强制校验</span></span>
+            <span class="switch is-on" role="switch" aria-checked="true"></span>
+          </label>
+          <label class="row-between" style="cursor:pointer">
+            <span><span class="strong">登录失败锁定</span><span class="small muted" style="display:block">连续 5 次失败锁定账号 15 分钟</span></span>
+            <span class="switch is-on" role="switch" aria-checked="true"></span>
+          </label>
+          <label class="row-between" style="cursor:pointer">
+            <span><span class="strong">仅允许内网访问管理后台</span><span class="small muted" style="display:block">限制 /api/v1/system/* 来源网段</span></span>
+            <span class="switch" role="switch" aria-checked="false"></span>
+          </label>
+          <label class="row-between" style="cursor:pointer">
+            <span><span class="strong">记录越权请求详情</span><span class="small muted" style="display:block">40301 响应同时写入应用日志</span></span>
+            <span class="switch is-on" role="switch" aria-checked="true"></span>
+          </label>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-4 stack">
+      <div class="panel">
+        <div class="panel-head"><div><h2>最近变更</h2><div class="sub">配置修改记录</div></div></div>
+        <div class="list">
+          <div class="list-item"><span class="sev sev-info"></span><div><div class="list-title">默认模型 → GPT-4o</div><div class="list-sub">admin · 12-10 09:20</div></div><span class="list-time">12-10</span></div>
+          <div class="list-item"><span class="sev sev-info"></span><div><div class="list-title">并发上限 80 → 100</div><div class="list-sub">admin · 11-28 14:02</div></div><span class="list-time">11-28</span></div>
+          <div class="list-item"><span class="sev sev-info"></span><div><div class="list-title">开启图形验证码</div><div class="list-sub">admin · 11-15 10:44</div></div><span class="list-time">11-15</span></div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head"><div><h2>运行信息</h2></div></div>
+        <div class="panel-body">
+          <div class="def-grid">
+            <div class="def-item"><div class="def-k">平台版本</div><div class="def-v">v3.0.0</div></div>
+            <div class="def-item"><div class="def-k">API 版本</div><div class="def-v">/api/v1</div></div>
+            <div class="def-item"><div class="def-k">数据库</div><div class="def-v">SQLite（本地开发）</div></div>
+            <div class="def-item"><div class="def-k">缓存</div><div class="def-v">fakeredis</div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="callout">
+        <span class="i i-lock"></span>
+        <span>修改系统配置需要 <span class="perm-code">system:config</span> 级别的管理权限，所有变更写入 <a class="link" href="system-audit.html">审计日志</a>。</span>
+      </div>
+    </div>
+  </div>
+
+</div>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/shell.js"></script>
+</body>
+</html>

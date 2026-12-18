@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>模型管理 · 辰光 Agent</title>
+<link rel="stylesheet" href="assets/css/tokens.css">
+<link rel="stylesheet" href="assets/css/app.css">
+</head>
+<body>
+<div id="shell" data-active="models" data-crumbs='[{"label":"平台功能"},{"label":"模型管理"}]'>
+
+  <div class="page-head">
+    <div>
+      <h1>模型管理</h1>
+      <p class="lede">统一接入与管理大模型供应商和模型版本，支持连通性测试、默认模型设置与调用配额查看。</p>
+    </div>
+    <div class="page-actions">
+      <button class="btn btn-ghost" type="button" data-toast="全部模型连通性测试已开始"><span class="i i-refresh"></span>全部测试</button>
+      <button class="btn btn-primary" type="button" data-toast="已打开新增模型表单（演示环境）"><span class="i i-plus"></span>添加模型</button>
+    </div>
+  </div>
+
+  <section class="kpi-strip">
+    <div class="kpi">
+      <div class="kpi-label"><span class="i i-cpu"></span>可用模型</div>
+      <div class="kpi-value num">8</div>
+      <div class="kpi-foot"><span class="delta delta-up"><span class="i i-check"></span>全部健康</span></div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label"><span class="i i-layers"></span>供应商</div>
+      <div class="kpi-value num">4</div>
+      <div class="kpi-foot"><span class="muted">OpenAI / Anthropic / 阿里云 / 本地部署</span></div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label"><span class="i i-clock"></span>平均首字延迟</div>
+      <div class="kpi-value num">420<span class="unit">ms</span></div>
+      <div class="kpi-foot"><span class="delta delta-down"><span class="i i-arrow-down"></span>35ms</span><span>较昨日</span></div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label"><span class="i i-chart"></span>今日模型费用</div>
+      <div class="kpi-value num">¥1,236<span class="unit">.40</span></div>
+      <div class="kpi-foot"><span class="delta delta-up"><span class="i i-arrow-up"></span>5.2%</span><span>较昨日</span></div>
+    </div>
+  </section>
+
+  <section class="grid grid-4 mb-18" style="display:grid;margin-bottom:18px">
+    <div class="panel" style="padding:16px 18px">
+      <div class="row-between" style="margin-bottom:10px">
+        <div class="row" style="gap:10px"><span class="cell-icon"><span class="i i-cube"></span></span><div><div class="strong">OpenAI</div><div class="tiny muted">sk-••••4f2a</div></div></div>
+        <span class="badge badge-live">已连接</span>
+      </div>
+      <div class="small muted">3 个模型 · 平均延迟 610ms · 配额 78% 已用</div>
+      <div class="progress" style="margin-top:10px"><span style="width:78%"></span></div>
+    </div>
+    <div class="panel" style="padding:16px 18px">
+      <div class="row-between" style="margin-bottom:10px">
+        <div class="row" style="gap:10px"><span class="cell-icon"><span class="i i-cube"></span></span><div><div class="strong">Anthropic</div><div class="tiny muted">sk-ant-••••9c1e</div></div></div>
+        <span class="badge badge-live">已连接</span>
+      </div>
+      <div class="small muted">2 个模型 · 平均延迟 540ms · 配额 42% 已用</div>
+      <div class="progress" style="margin-top:10px"><span style="width:42%"></span></div>
+    </div>
+    <div class="panel" style="padding:16px 18px">
+      <div class="row-between" style="margin-bottom:10px">
+        <div class="row" style="gap:10px"><span class="cell-icon"><span class="i i-cube"></span></span><div><div class="strong">阿里云</div><div class="tiny muted">sk-••••d7b3</div></div></div>
+        <span class="badge badge-live">已连接</span>
+      </div>
+      <div class="small muted">2 个模型 · 平均延迟 480ms · 配额 31% 已用</div>
+      <div class="progress" style="margin-top:10px"><span style="width:31%"></span></div>
+    </div>
+    <div class="panel" style="padding:16px 18px">
+      <div class="row-between" style="margin-bottom:10px">
+        <div class="row" style="gap:10px"><span class="cell-icon"><span class="i i-terminal"></span></span><div><div class="strong">本地部署</div><div class="tiny muted">vLLM · 10.0.2.14:8000</div></div></div>
+        <span class="badge badge-live">已连接</span>
+      </div>
+      <div class="small muted">1 个模型 · 平均延迟 320ms · 配额 18% 已用</div>
+      <div class="progress" style="margin-top:10px"><span style="width:18%"></span></div>
+    </div>
+  </section>
+
+  <div class="panel panel-flush">
+    <div class="panel-head">
+      <div><h2>模型列表</h2><div class="sub">按供应商与用途配置</div></div>
+      <div class="toolbar" style="padding:0">
+        <div class="searchbox"><span class="i i-search"></span><input type="search" placeholder="搜索模型名称或供应商" data-filter="#models-table" aria-label="搜索模型"></div>
+        <select class="select" data-filter-select="#models-table" data-filter-key="provider" aria-label="按供应商筛选">
+          <option value="">全部供应商</option>
+          <option>OpenAI</option>
+          <option>Anthropic</option>
+          <option>阿里云</option>
+          <option>本地部署</option>
+        </select>
+      </div>
+    </div>
+    <div class="table-wrap">
+      <table class="table" id="models-table">
+        <thead>
+          <tr><th>模型</th><th>供应商</th><th>上下文</th><th>输入 / 输出价格（每 1K tokens）</th><th>今日调用</th><th>状态</th><th class="align-right">操作</th></tr>
+        </thead>
+        <tbody>
+          <tr data-provider="OpenAI">
+            <td><div class="cell-main"><span class="cell-icon"><span class="i i-sparkle"></span></span><div><div class="cell-title">GPT-4o <span class="tag tag-blue" style="margin-left:6px">默认</span></div><div class="cell-sub">gpt-4o-2026-01</div></div></div></td>
+            <td>OpenAI</td>
+            <td class="num">128K</td>
+            <td class="num">¥0.018 / ¥0.072</td>
+            <td class="num">5,120</td>
+            <td><span class="badge badge-live">可用</span></td>
+            <td class="align-right"><div class="row-actions"><button class="act" type="button" data-toast="GPT-4o 连通性正常，延迟 720ms"><span class="i i-play"></span>测试</button><button class="act" type="button" data-toast="已打开 GPT-4o 配置"><span class="i i-sliders"></span>配置</button></div></td>
+          </tr>
+          <tr data-provider="OpenAI">
+            <td><div class="cell-main"><span class="cell-icon"><span class="i i-sparkle"></span></span><div><div class="cell-title">GPT-4o-mini</div><div class="cell-sub">gpt-4o-mini</div></div></div></td>
+            <td>OpenAI</td>
+            <td class="num">128K</td>
+            <td class="num">¥0.003 / ¥0.012</td>
+            <td class="num">3,860</td>
+            <td><span class="badge badge-live">可用</span></td>
+            <td class="align-right"><div class="row-actions"><button class="act" type="button" data-toast="GPT-4o-mini 连通性正常，延迟 410ms"><span class="i i-play"></span>测试</button><button class="act" type="button" data-toast="已打开 GPT-4o-mini 配置"><span class="i i-sliders"></span>配置</button></div></td>
+          </tr>
+          <tr data-provider="OpenAI">
+            <td><div class="cell-main"><span class="cell-icon"><span class="i i-sparkle"></span></span><div><div class="cell-title">GPT-3.5-turbo</div><div class="cell-sub">gpt-3.5-turbo</div></div></div></td>
+            <td>OpenAI</td>
+            <td class="num">16K</td>
+            <td class="num">¥0.001 / ¥0.004</td>
+            <td class="num">1,204</td>
+            <td><span class="badge badge-live">可用</span></td>
+            <td class="align-right"><div class="row-actions"><button class="act" type="button" data-toast="GPT-3.5-turbo 连通性正常，延迟 380ms"><span class="i i-play"></span>测试</button><button class="act" type="button" data-toast="已打开 GPT-3.5-turbo 配置"><span class="i i-sliders"></span>配置</button></div></td>
+          </tr>
+          <tr data-provider="Anthropic">
+            <td><div class="cell-main"><span class="cell-icon"><span class="i i-sparkle"></span></span><div><div class="cell-title">Claude-3.5-Sonnet</div><div class="cell-sub">claude-3-5-sonnet</div></div></div></td>
+            <td>Anthropic</td>
+            <td class="num">200K</td>
+            <td class="num">¥0.021 / ¥0.084</td>
+            <td class="num">3,412</td>
+            <td><span class="badge badge-live">可用</span></td>
+            <td class="align-right"><div class="row-actions"><button class="act" type="button" data-toast="Claude-3.5-Sonnet 连通性正常，延迟 640ms"><span class="i i-play"></span>测试</button><button class="act" type="button" data-toast="已打开 Claude-3.5-Sonnet 配置"><span class="i i-sliders"></span>配置</button></div></td>
+          </tr>
+          <tr data-provider="Anthropic">
+            <td><div class="cell-main"><span class="cell-icon"><span class="i i-sparkle"></span></span><div><div class="cell-title">Claude-3-Haiku</div><div class="cell-sub">claude-3-haiku</div></div></div></td>
+            <td>Anthropic</td>
+            <td class="num">200K</td>
+            <td class="num">¥0.004 / ¥0.016</td>
+            <td class="num">1,890</td>
+            <td><span class="badge badge-live">可用</span></td>
+            <td class="align-right"><div class="row-actions"><button class="act" type="button" data-toast="Claude-3-Haiku 连通性正常，延迟 360ms"><span class="i i-play"></span>测试</button><button class="act" type="button" data-toast="已打开 Claude-3-Haiku 配置"><span class="i i-sliders"></span>配置</button></div></td>
+          </tr>
+          <tr data-provider="阿里云">
+            <td><div class="cell-main"><span class="cell-icon"><span class="i i-sparkle"></span></span><div><div class="cell-title">Qwen-72B-Chat</div><div class="cell-sub">qwen-72b-chat</div></div></div></td>
+            <td>阿里云</td>
+            <td class="num">32K</td>
+            <td class="num">¥0.008 / ¥0.024</td>
+            <td class="num">2,764</td>
+            <td><span class="badge badge-live">可用</span></td>
+            <td class="align-right"><div class="row-actions"><button class="act" type="button" data-toast="Qwen-72B-Chat 连通性正常，延迟 520ms"><span class="i i-play"></span>测试</button><button class="act" type="button" data-toast="已打开 Qwen-72B-Chat 配置"><span class="i i-sliders"></span>配置</button></div></td>
+          </tr>
+          <tr data-provider="阿里云">
+            <td><div class="cell-main"><span class="cell-icon"><span class="i i-sparkle"></span></span><div><div class="cell-title">Qwen-14B-Chat</div><div class="cell-sub">qwen-14b-chat</div></div></div></td>
+            <td>阿里云</td>
+            <td class="num">32K</td>
+            <td class="num">¥0.004 / ¥0.012</td>
+            <td class="num">2,765</td>
+            <td><span class="badge badge-live">可用</span></td>
+            <td class="align-right"><div class="row-actions"><button class="act" type="button" data-toast="Qwen-14B-Chat 连通性正常，延迟 430ms"><span class="i i-play"></span>测试</button><button class="act" type="button" data-toast="已打开 Qwen-14B-Chat 配置"><span class="i i-sliders"></span>配置</button></div></td>
+          </tr>
+          <tr data-provider="本地部署">
+            <td><div class="cell-main"><span class="cell-icon"><span class="i i-terminal"></span></span><div><div class="cell-title">Llama-3-70B</div><div class="cell-sub">meta-llama/Llama-3-70B-Instruct</div></div></div></td>
+            <td>本地部署</td>
+            <td class="num">8K</td>
+            <td class="num">自有算力</td>
+            <td class="num">1,567</td>
+            <td><span class="badge badge-live">可用</span></td>
+            <td class="align-right"><div class="row-actions"><button class="act" type="button" data-toast="Llama-3-70B 连通性正常，延迟 320ms"><span class="i i-play"></span>测试</button><button class="act" type="button" data-toast="已打开 Llama-3-70B 配置"><span class="i i-sliders"></span>配置</button></div></td>
+          </tr>
+          <tr data-filter-empty style="display:none"><td colspan="7" class="align-center muted" style="padding:28px">没有匹配的模型</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="panel-foot">
+      <span class="small muted">共 <span data-visible-count="#models-table">8</span> 个模型</span>
+      <div class="pagination">
+        <button class="page-btn" type="button" disabled><span class="i i-chev-right" style="transform:rotate(180deg)"></span></button>
+        <button class="page-btn is-active" type="button">1</button>
+        <button class="page-btn" type="button" disabled><span class="i i-chev-right"></span></button>
+      </div>
+    </div>
+  </div>
+
+  <div class="callout mt-18" style="margin-top:18px">
+    <span class="i i-lock"></span>
+    <span>API Key 由管理员在 <a class="link" href="system-apikeys.html">API 密钥</a> 中统一管理，模型列表仅展示脱敏后的密钥前缀。默认模型可在 <a class="link" href="system-settings.html">系统配置</a> 中修改。</span>
+  </div>
+
+</div>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/shell.js"></script>
+</body>
+</html>

@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>API 密钥 · 辰光 Agent</title>
+<link rel="stylesheet" href="assets/css/tokens.css">
+<link rel="stylesheet" href="assets/css/app.css">
+</head>
+<body>
+<div id="shell" data-active="api-keys" data-crumbs='[{"label":"系统设置"},{"label":"系统管理"},{"label":"API密钥"}]'>
+
+  <div class="page-head">
+    <div>
+      <h1>API 密钥</h1>
+      <p class="lede">用于外部系统调用 Agent 接口。密钥仅在创建时完整展示一次，请妥善保存。</p>
+    </div>
+    <div class="page-actions">
+      <button class="btn btn-ghost" type="button" data-toast="密钥列表已刷新"><span class="i i-refresh"></span>刷新</button>
+      <button class="btn btn-primary" type="button" data-modal-open="#key-modal"><span class="i i-plus"></span>创建密钥</button>
+    </div>
+  </div>
+
+  <section class="kpi-strip">
+    <div class="kpi"><div class="kpi-label"><span class="i i-key"></span>密钥总数</div><div class="kpi-value num">5</div><div class="kpi-foot"><span class="muted">4 个有效</span></div></div>
+    <div class="kpi"><div class="kpi-label"><span class="i i-check"></span>今日调用</div><div class="kpi-value num">2,318</div><div class="kpi-foot"><span class="delta delta-up"><span class="i i-arrow-up"></span>6.4%</span><span>较昨日</span></div></div>
+    <div class="kpi"><div class="kpi-label"><span class="i i-clock"></span>即将过期</div><div class="kpi-value num">1</div><div class="kpi-foot"><span class="muted">30 天内过期</span></div></div>
+    <div class="kpi"><div class="kpi-label"><span class="i i-shield"></span>已吊销</div><div class="kpi-value num">1</div><div class="kpi-foot"><span class="muted">立即失效</span></div></div>
+  </section>
+
+  <div class="panel panel-flush">
+    <div class="panel-head">
+      <div><h2>密钥列表</h2><div class="sub">密钥值已脱敏，仅显示前缀</div></div>
+      <div class="toolbar" style="padding:0">
+        <select class="select" data-filter-select="#key-table" data-filter-key="status" aria-label="按状态筛选">
+          <option value="">全部状态</option>
+          <option>有效</option>
+          <option>已吊销</option>
+        </select>
+      </div>
+    </div>
+    <div class="table-wrap">
+      <table class="table" id="key-table">
+        <thead><tr><th>名称</th><th>密钥</th><th>权限范围</th><th>过期时间</th><th>最近使用</th><th>状态</th><th class="align-right">操作</th></tr></thead>
+        <tbody>
+          <tr data-status="有效">
+            <td><div class="cell-main"><span class="cell-icon"><span class="i i-key"></span></span><div><div class="cell-title">官网客服接入</div><div class="cell-sub">由 admin 创建</div></div></div></td>
+            <td class="mono small">sk-cg-••••••••4f2a</td>
+            <td><span class="tag tag-blue">agent:read</span> <span class="tag tag-blue">conversation:read</span></td>
+            <td class="num small">2027-06-30</td>
+            <td class="num small muted">2 分钟前</td>
+            <td><span class="badge badge-live">有效</span></td>
+            <td class="align-right"><div class="row-actions"><button class="act" type="button" data-toast="已复制密钥前缀（完整值仅在创建时可见）"><span class="i i-copy"></span>复制</button><button class="act act--warn" type="button" data-toast="已吊销密钥「官网客服接入」"><span class="i i-x"></span>吊销</button></div></td>
+          </tr>
+          <tr data-status="有效">
+            <td><div class="cell-main"><span class="cell-icon"><span class="i i-key"></span></span><div><div class="cell-title">数据同步服务</div><div class="cell-sub">由 zhangshan 创建</div></div></div></td>
+            <td class="mono small">sk-cg-••••••••9c1e</td>
+            <td><span class="tag tag-blue">knowledge:read</span> <span class="tag tag-blue">analytics:read</span></td>
+            <td class="num small">2027-03-01</td>
+            <td class="num small muted">1 小时前</td>
+            <td><span class="badge badge-live">有效</span></td>
+            <td class="align-right"><div class="row-actions"><button class="act" type="button" data-toast="已复制密钥前缀"><span class="i i-copy"></span>复制</button><button class="act act--warn" type="button" data-toast="已吊销密钥「数据同步服务」"><span class="i i-x"></span>吊销</button></div></td>
+          </tr>
+          <tr data-status="有效">
+            <td><div class="cell-main"><span class="cell-icon"><span class="i i-key"></span></span><div><div class="cell-title">工单系统回调</div><div class="cell-sub">由 lisi 创建</div></div></div></td>
+            <td class="mono small">sk-cg-••••••••d7b3</td>
+            <td><span class="tag tag-blue">agent:read</span></td>
+            <td class="num small"><span class="tag tag-amber">2027-01-15 · 28 天后</span></td>
+            <td class="num small muted">昨天 18:20</td>
+            <td><span class="badge badge-live">有效</span></td>
+            <td class="align-right"><div class="row-actions"><button class="act" type="button" data-toast="已复制密钥前缀"><span class="i i-copy"></span>复制</button><button class="act act--warn" type="button" data-toast="已吊销密钥「工单系统回调」"><span class="i i-x"></span>吊销</button></div></td>
+          </tr>
+          <tr data-status="有效">
+            <td><div class="cell-main"><span class="cell-icon"><span class="i i-key"></span></span><div><div class="cell-title">本地评测脚本</div><div class="cell-sub">由 admin 创建</div></div></div></td>
+            <td class="mono small">sk-cg-••••••••1b8d</td>
+            <td><span class="tag tag-blue">agent:read</span> <span class="tag tag-blue">prompt:read</span></td>
+            <td class="num small">2027-12-31</td>
+            <td class="num small muted">12-15 10:04</td>
+            <td><span class="badge badge-live">有效</span></td>
+            <td class="align-right"><div class="row-actions"><button class="act" type="button" data-toast="已复制密钥前缀"><span class="i i-copy"></span>复制</button><button class="act act--warn" type="button" data-toast="已吊销密钥「本地评测脚本」"><span class="i i-x"></span>吊销</button></div></td>
+          </tr>
+          <tr data-status="已吊销">
+            <td><div class="cell-main"><span class="cell-icon"><span class="i i-key"></span></span><div><div class="cell-title">临时测试密钥</div><div class="cell-sub">由 zhangshan 创建</div></div></div></td>
+            <td class="mono small">sk-cg-••••••••0a5f</td>
+            <td><span class="tag tag-blue">agent:read</span></td>
+            <td class="num small muted">—</td>
+            <td class="num small muted">11-20 14:32</td>
+            <td><span class="badge badge-idle">已吊销</span></td>
+            <td class="align-right"><div class="row-actions"><button class="act" type="button" disabled><span class="i i-x"></span>已失效</button></div></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="callout mt-18" style="margin-top:18px">
+    <span class="i i-lock"></span>
+    <span>密钥对应的权限范围受角色权限约束，<strong>不会超过创建人自身权限</strong>。吊销立即生效，所有使用该密钥的请求将返回 401。</span>
+  </div>
+
+  <div class="modal-backdrop" id="key-modal" role="dialog" aria-modal="true" aria-labelledby="key-modal-title">
+    <div class="modal">
+      <div class="modal-head">
+        <div><h3 id="key-modal-title">创建 API 密钥</h3><div class="sub">创建后请立即复制保存完整密钥</div></div>
+        <button class="act" type="button" data-modal-close aria-label="关闭"><span class="i i-x"></span></button>
+      </div>
+      <div class="modal-body stack" style="gap:14px">
+        <div class="field"><label for="k-name">密钥名称</label><input class="input" id="k-name" type="text" placeholder="如：官网客服接入"></div>
+        <div class="field">
+          <label>权限范围</label>
+          <div class="stack" style="gap:8px">
+            <label class="row" style="gap:8px;font-size:13px"><input type="checkbox" checked style="accent-color:var(--blue-500)"> agent:read — 读取 Agent 列表与详情</label>
+            <label class="row" style="gap:8px;font-size:13px"><input type="checkbox" style="accent-color:var(--blue-500)"> conversation:read — 读取对话日志</label>
+            <label class="row" style="gap:8px;font-size:13px"><input type="checkbox" style="accent-color:var(--blue-500)"> knowledge:read — 读取知识库</label>
+            <label class="row" style="gap:8px;font-size:13px"><input type="checkbox" style="accent-color:var(--blue-500)"> analytics:read — 读取统计数据</label>
+          </div>
+        </div>
+        <div class="field"><label for="k-exp">过期时间</label><select class="select" id="k-exp"><option>90 天后</option><option>180 天后</option><option>1 年后</option><option>永不过期</option></select></div>
+      </div>
+      <div class="modal-foot">
+        <button class="btn btn-ghost" type="button" data-modal-close>取消</button>
+        <button class="btn btn-primary" type="button" data-toast="密钥已创建：sk-cg-••••••••7e4d，请及时保存" data-toast-tone="ok" data-modal-close>创建</button>
+      </div>
+    </div>
+  </div>
+
+</div>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/shell.js"></script>
+</body>
+</html>

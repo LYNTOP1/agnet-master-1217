@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>登录 · 辰光 Agent</title>
+<link rel="stylesheet" href="assets/css/tokens.css">
+<link rel="stylesheet" href="assets/css/app.css">
+</head>
+<body>
+<div class="login">
+  <section class="login-art">
+    <div class="login-brand">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none">
+          <path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/>
+          <path d="M12 12l8-4.5M12 12v9M12 12L4 7.5" stroke="#fff" stroke-width="1.2" opacity=".65"/>
+          <circle cx="12" cy="12" r="2.1" fill="#fff"/>
+        </svg>
+      </span>
+      <span><span class="name">辰光 Agent</span><span class="sub">Enterprise Platform</span></span>
+    </div>
+
+    <div class="login-hero">
+      <span class="eyebrow">企业级 AI Agent 管理平台</span>
+      <h1>让每一个 <em>Agent</em><br>都运行在清晰可见的轨道上。</h1>
+      <p>统一管理 Agent 生命周期、模型接入、Prompt 工程与知识库检索。调用量、成本、质量，一块面板看清。</p>
+    </div>
+
+    <svg class="login-figure" viewBox="0 0 420 360" fill="none" aria-hidden="true">
+      <g stroke="#6FA9F0" stroke-opacity=".38" stroke-width="1">
+        <line x1="72" y1="96" x2="180" y2="54"/>
+        <line x1="180" y1="54" x2="296" y2="98"/>
+        <line x1="296" y1="98" x2="368" y2="182"/>
+        <line x1="72" y1="96" x2="126" y2="206"/>
+        <line x1="126" y1="206" x2="228" y2="186"/>
+        <line x1="228" y1="186" x2="296" y2="98"/>
+        <line x1="228" y1="186" x2="318" y2="262"/>
+        <line x1="126" y1="206" x2="194" y2="296"/>
+        <line x1="194" y1="296" x2="318" y2="262"/>
+        <line x1="368" y1="182" x2="318" y2="262"/>
+        <line x1="180" y1="54" x2="228" y2="186"/>
+      </g>
+      <g>
+        <circle cx="72" cy="96" r="7" fill="#0B2544" stroke="#7CC4EC" stroke-width="2"/>
+        <circle cx="180" cy="54" r="9" fill="#1E52C4" stroke="#8FD0FF" stroke-width="2"/>
+        <circle cx="296" cy="98" r="6" fill="#0B2544" stroke="#7CC4EC" stroke-width="2"/>
+        <circle cx="368" cy="182" r="8" fill="#0B2544" stroke="#8FD0FF" stroke-width="2"/>
+        <circle cx="126" cy="206" r="5" fill="#0B2544" stroke="#5B93F0" stroke-width="2"/>
+        <circle cx="228" cy="186" r="12" fill="#2E6BE6" stroke="#BFE1FF" stroke-width="2.5"/>
+        <circle cx="228" cy="186" r="22" stroke="#7CC4EC" stroke-opacity=".45" stroke-width="1"/>
+        <circle cx="318" cy="262" r="6" fill="#0B2544" stroke="#7CC4EC" stroke-width="2"/>
+        <circle cx="194" cy="296" r="5" fill="#0B2544" stroke="#5B93F0" stroke-width="2"/>
+      </g>
+      <g fill="#BFE1FF" font-family="Segoe UI, sans-serif" font-size="11" opacity=".82">
+        <text x="250" y="150">Agent runtime</text>
+        <text x="40" y="300">Knowledge</text>
+        <text x="300" y="316">Toolbus</text>
+      </g>
+    </svg>
+
+    <div class="login-stats">
+      <div class="login-stat"><div class="v">12</div><div class="k">在线 Agent</div></div>
+      <div class="login-stat"><div class="v">72,481</div><div class="k">7 日调用次数</div></div>
+      <div class="login-stat"><div class="v">97.2%</div><div class="k">平均成功率</div></div>
+      <div class="login-stat"><div class="v">99.95%</div><div class="k">平台可用性</div></div>
+    </div>
+  </section>
+
+  <section class="login-panel">
+    <form class="login-form" id="login-form" novalidate>
+      <h2>登录控制台</h2>
+      <p class="lede">使用企业账号登录辰光 Agent 管理平台</p>
+
+      <div class="field">
+        <label for="username">用户名</label>
+        <input class="input" id="username" name="username" type="text" value="admin" autocomplete="username" placeholder="请输入用户名">
+      </div>
+
+      <div class="field">
+        <label for="password">密码</label>
+        <input class="input" id="password" name="password" type="password" value="123456" autocomplete="current-password" placeholder="请输入密码">
+      </div>
+
+      <div class="field">
+        <label for="captcha">验证码</label>
+        <div class="captcha-row">
+          <input class="input" id="captcha" name="captcha" type="text" placeholder="请输入右侧 4 位字符" autocomplete="off">
+          <button class="captcha-img" id="captcha-code" type="button" aria-label="点击刷新验证码">K7M2</button>
+        </div>
+        <span class="hint">验证码 5 分钟内有效，点击图片可刷新。</span>
+      </div>
+
+      <div class="row-between" style="margin:4px 0 18px">
+        <label class="row" style="gap:7px;font-size:12.5px;color:var(--ink-500);cursor:pointer">
+          <input type="checkbox" checked style="width:14px;height:14px;accent-color:var(--blue-500)"> 记住登录状态
+        </label>
+        <a class="link small" href="#" data-toast="请联系平台管理员重置密码">忘记密码？</a>
+      </div>
+
+      <button class="btn btn-primary btn-lg btn-block" type="submit">登录</button>
+
+      <div class="login-hint">
+        <span class="i i-lock"></span>
+        <span>演示环境：账号 <strong>admin</strong> / 密码 <strong>123456</strong>，验证码任意 4 位即可。</span>
+      </div>
+
+      <p class="login-copy">辰光 Agent Platform · v3.0 · 仅限授权人员使用</p>
+    </form>
+  </section>
+</div>
+<script src="assets/js/app.js"></script>
+</body>
+</html>

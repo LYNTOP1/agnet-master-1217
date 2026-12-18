@@ -1,0 +1,83 @@
+/* ============================================================
+   辰光 Agent — Design Tokens
+   商用科技主题 · 浅蓝 / 冰蓝 / 深海军蓝
+   ============================================================ */
+:root {
+  /* 墨色（正文层级） */
+  --ink-900: #08182E;
+  --ink-800: #10284A;
+  --ink-700: #1B3559;
+  --ink-600: #33507A;
+  --ink-500: #4C6A92;
+  --ink-400: #6C86A8;
+  --ink-300: #93A9C4;
+  --ink-200: #BCCDE2;
+
+  /* 浅蓝主色阶 */
+  --blue-700: #173F9E;
+  --blue-600: #1E52C4;
+  --blue-500: #2E6BE6;
+  --blue-400: #5B93F0;
+  --blue-300: #8FBAF7;
+  --blue-200: #C6DBFC;
+  --blue-100: #DDE9FF;
+  --blue-050: #EEF5FF;
+  --sky-500: #2F9BD6;
+  --sky-300: #7CC4EC;
+
+  /* 界面底色 */
+  --canvas: #F2F7FD;
+  --canvas-deep: #E8F1FB;
+  --surface: #FFFFFF;
+  --surface-tint: #F8FBFF;
+  --line: #DCE8F6;
+  --line-strong: #C2D5EC;
+  --line-soft: #EAF2FB;
+
+  /* 侧栏（深海军蓝） */
+  --side-900: #071B34;
+  --side-800: #0B2544;
+  --side-700: #102F55;
+  --side-line: rgba(140, 190, 255, 0.14);
+  --side-text: #A8C2DE;
+  --side-text-dim: #6F8FB4;
+  --side-active: #EAF4FF;
+
+  /* 语义色（无红/粉） */
+  --ok-600: #0B7F6B;
+  --ok-500: #0E9F8A;
+  --ok-100: #DDF5F0;
+  --warn-600: #98650D;
+  --warn-500: #C2851A;
+  --warn-100: #FBF0DA;
+  --coral-600: #9A5B1A;
+  --coral-100: #FBEFDF;
+
+  /* 圆角 */
+  --r-xs: 6px;
+  --r-sm: 8px;
+  --r-md: 10px;
+  --r-lg: 12px;
+  --r-xl: 16px;
+  --r-pill: 999px;
+
+  /* 阴影 */
+  --sh-1: 0 1px 2px rgba(13, 49, 97, 0.05), 0 0 0 1px rgba(13, 49, 97, 0.02);
+  --sh-2: 0 10px 28px -12px rgba(13, 49, 97, 0.18);
+  --sh-pop: 0 16px 40px -12px rgba(8, 34, 74, 0.28);
+
+  /* 字体 */
+  --font-sans: "Segoe UI Variable Text", "Segoe UI", "Microsoft YaHei UI", "Microsoft YaHei",
+    "PingFang SC", "Noto Sans SC", system-ui, -apple-system, sans-serif;
+  --font-display: "Segoe UI Variable Display", "Segoe UI", "Microsoft YaHei UI", "Microsoft YaHei",
+    "PingFang SC", system-ui, sans-serif;
+
+  /* 布局 */
+  --sidebar-w: 248px;
+  --topbar-h: 64px;
+  --content-pad: 28px 32px 44px;
+
+  /* 动效 */
+  --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --dur: 160ms;
+}
